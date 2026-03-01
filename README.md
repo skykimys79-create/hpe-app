@@ -1,11 +1,16 @@
-# H.P.E. (Human Position Evaluation)
+# hpe
 
-AI 기반 자세 분석 데스크톱 앱
+A new Flutter project.
 
-## 다운로드
-[최신 버전 다운로드](https://github.com/skykimys79-create/hpe-app/releases/latest)
+## Getting Started
 
-## 시스템 요구사항
-- Windows 10/11 (64-bit)
-- 8GB RAM 이상
-- FFmpeg (동영상 분석 시 필요)
+This project is a starting point for a Flutter application.
+
+A few resources to get you started if this is your first Flutter project:
+
+- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.

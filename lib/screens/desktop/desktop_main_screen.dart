@@ -1,0 +1,228 @@
+// lib/screens/desktop/desktop_main_screen.dart
+// 데스크톱(Windows/macOS) 전용 메인 화면
+// NavigationRail 기반 좌측 메뉴 + 우측 콘텐츠 Split Screen 구조
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:hpe/l10n/app_localizations.dart';
+import 'package:hpe/services/server_connection_service.dart';
+import 'package:hpe/screens/report_screen.dart';
+import 'package:hpe/screens/setting_screen.dart';
+import 'package:hpe/screens/desktop/desktop_analysis_screen.dart';
+import 'package:hpe/screens/desktop/desktop_movement_screen.dart';
+
+class DesktopMainScreen extends StatefulWidget {
+  const DesktopMainScreen({super.key});
+
+  @override
+  State<DesktopMainScreen> createState() => _DesktopMainScreenState();
+}
+
+class _DesktopMainScreenState extends State<DesktopMainScreen> {
+  int _selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final serverStatus = context.watch<ServerConnectionService>();
+
+    return Scaffold(
+      body: Row(
+        children: [
+          // =============================================
+          // 좌측 NavigationRail (데스크톱 메뉴)
+          // =============================================
+          NavigationRail(
+            selectedIndex: _selectedIndex,
+            onDestinationSelected: (index) {
+              setState(() => _selectedIndex = index);
+            },
+            extended: MediaQuery.of(context).size.width > 1100,
+            minWidth: 72,
+            minExtendedWidth: 200,
+            leading: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Column(
+                children: [
+                  // 로고
+                  Image.asset(
+                    'assets/images/logo.png',
+                    width: 48,
+                    height: 48,
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'H.P.E.',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  // 서버 연결 상태 표시
+                  _buildServerStatus(serverStatus, l10n),
+                ],
+              ),
+            ),
+            destinations: [
+              NavigationRailDestination(
+                icon: const Icon(Icons.accessibility_new),
+                selectedIcon: const Icon(Icons.accessibility_new, color: Colors.deepPurple),
+                label: Text(l10n.postureAnalysis),
+              ),
+              NavigationRailDestination(
+                icon: const Icon(Icons.face),
+                selectedIcon: const Icon(Icons.face, color: Colors.deepPurple),
+                label: Text(l10n.headAndNeck),
+              ),
+              NavigationRailDestination(
+                icon: const Icon(Icons.airline_seat_legroom_normal),
+                selectedIcon: const Icon(Icons.airline_seat_legroom_normal, color: Colors.deepPurple),
+                label: Text(l10n.pelvisAndLegs),
+              ),
+              NavigationRailDestination(
+                icon: const Icon(Icons.straighten),
+                selectedIcon: const Icon(Icons.straighten, color: Colors.deepPurple),
+                label: Text(l10n.scoliosisAnalysis),
+              ),
+              NavigationRailDestination(
+                icon: const Icon(Icons.fitness_center),
+                selectedIcon: const Icon(Icons.fitness_center, color: Colors.deepPurple),
+                label: Text(l10n.overheadSquat),
+              ),
+              NavigationRailDestination(
+                icon: const Icon(Icons.swap_vert),
+                selectedIcon: const Icon(Icons.swap_vert, color: Colors.deepPurple),
+                label: Text(l10n.slrTest),
+              ),
+              NavigationRailDestination(
+                icon: const Icon(Icons.directions_run),
+                selectedIcon: const Icon(Icons.directions_run, color: Colors.deepPurple),
+                label: Text(l10n.movementAnalysis),
+              ),
+              NavigationRailDestination(
+                icon: const Icon(Icons.directions_walk),
+                selectedIcon: const Icon(Icons.directions_walk, color: Colors.deepPurple),
+                label: Text(l10n.gaitAnalysis),
+              ),
+              NavigationRailDestination(
+                icon: const Icon(Icons.sports_golf),
+                selectedIcon: const Icon(Icons.sports_golf, color: Colors.deepPurple),
+                label: Text(l10n.golfAnalysis),
+              ),
+              NavigationRailDestination(
+                icon: const Icon(Icons.description),
+                selectedIcon: const Icon(Icons.description, color: Colors.deepPurple),
+                label: Text(l10n.report),
+              ),
+              NavigationRailDestination(
+                icon: const Icon(Icons.settings),
+                selectedIcon: const Icon(Icons.settings, color: Colors.deepPurple),
+                label: Text(l10n.settings),
+              ),
+            ],
+          ),
+
+          // 구분선
+          const VerticalDivider(thickness: 1, width: 1),
+
+          // =============================================
+          // 우측 콘텐츠 영역
+          // =============================================
+          Expanded(
+            child: _buildContent(l10n),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 서버 연결 상태 인디케이터
+  Widget _buildServerStatus(ServerConnectionService serverStatus, AppLocalizations l10n) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: serverStatus.isConnected
+            ? Colors.green.withOpacity(0.1)
+            : Colors.red.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: serverStatus.isConnected ? Colors.green : Colors.red,
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            serverStatus.isConnected ? Icons.cloud_done : Icons.cloud_off,
+            size: 14,
+            color: serverStatus.isConnected ? Colors.green : Colors.red,
+          ),
+          const SizedBox(width: 4),
+          Text(
+            serverStatus.isConnected ? l10n.desktopServerOn : l10n.desktopServerOff,
+            style: TextStyle(
+              fontSize: 11,
+              color: serverStatus.isConnected ? Colors.green : Colors.red,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 선택된 메뉴에 따른 콘텐츠 빌드
+  Widget _buildContent(AppLocalizations l10n) {
+    switch (_selectedIndex) {
+      case 0:
+        // 정적 자세 분석 (파일 기반 + 랜드마크 보정)
+        return const DesktopAnalysisScreen(
+          analysisMode: DesktopAnalysisMode.static,
+          analysisType: 'posture',
+        );
+      case 1:
+        // 보행 분석
+        return const DesktopAnalysisScreen(
+          analysisMode: DesktopAnalysisMode.static,
+          analysisType: 'headneck',
+        );
+      case 2:
+        // 골프 스윙 분석
+        return const DesktopAnalysisScreen(
+          analysisMode: DesktopAnalysisMode.static,
+          analysisType: 'hipleg',
+        );
+      case 3:
+        // 리포트 목록 (기존 화면 재사용)
+        return const DesktopAnalysisScreen(
+          analysisMode: DesktopAnalysisMode.static,
+          analysisType: 'scoliosis',
+        );
+      case 4:
+        // 설정 (기존 화면 재사용)
+        return const DesktopAnalysisScreen(
+          analysisMode: DesktopAnalysisMode.static,
+          analysisType: 'overheadSquat',
+        );
+      case 5:
+        return const DesktopAnalysisScreen(
+          analysisMode: DesktopAnalysisMode.static,
+          analysisType: 'slr',
+        );
+      case 6:
+        return const DesktopMovementScreen();
+      case 7:
+        return const DesktopAnalysisScreen(analysisMode: DesktopAnalysisMode.gait);
+      case 8:
+        return const DesktopAnalysisScreen(analysisMode: DesktopAnalysisMode.golf);
+      case 9:
+        return const ReportScreen();
+      case 10:
+        return const SettingScreen();
+      default:
+        return const Center(child: Text('Unknown'));
+    }
+  }
+}

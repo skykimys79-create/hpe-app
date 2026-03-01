@@ -1,0 +1,872 @@
+[ +143 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[        ] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[        ] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[        ] executing: [C:\src\flutter/] git -c log.showSignature=false log HEAD -n 1 --pretty=format:%ad --date=iso
+[  +81 ms] Exit code 0 from: git -c log.showSignature=false log HEAD -n 1 --pretty=format:%ad --date=iso
+[        ] 2025-12-11 11:50:07 -0500
+[  +10 ms] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[   +2 ms] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[  +62 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[        ] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[   +2 ms] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[  +12 ms] Skipping pub get: version match.
+[  +88 ms] Found plugin flutter_inappwebview at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview-6.1.5\
+[   +4 ms] Found plugin flutter_inappwebview_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_windows-0.6.0\
+[   +5 ms] Found plugin flutter_inappwebview_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_web-1.1.2\
+[   +4 ms] Found plugin flutter_inappwebview_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_macos-1.1.2\
+[   +2 ms] Found plugin flutter_inappwebview_ios at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_ios-1.1.2\
+[   +1 ms] Found plugin flutter_inappwebview_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_android-1.1.3\
+[   +2 ms] Found plugin window_manager at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\window_manager-0.4.3\
+[   +2 ms] Found plugin screen_retriever at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever-0.2.0\
+[   +1 ms] Found plugin screen_retriever_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever_windows-0.2.0\
+[   +2 ms] Found plugin screen_retriever_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever_macos-0.2.0\
+[   +1 ms] Found plugin screen_retriever_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever_linux-0.2.0\
+[   +4 ms] Found plugin video_player at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player-2.10.1\
+[   +2 ms] Found plugin video_player_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player_web-2.4.0\
+[   +4 ms] Found plugin video_player_avfoundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player_avfoundation-2.8.4\
+[   +1 ms] Found plugin video_player_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player_android-2.8.15\
+[   +4 ms] Found plugin path_provider at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider-2.1.5\
+[   +3 ms] Found plugin path_provider_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_windows-2.3.0\
+[   +4 ms] Found plugin path_provider_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_linux-2.2.1\
+[   +3 ms] Found plugin path_provider_foundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_foundation-2.4.2\
+[   +1 ms] Found plugin path_provider_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_android-2.2.19\
+[   +3 ms] Found plugin get_thumbnail_video at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\get_thumbnail_video-0.7.3\
+[   +3 ms] Found plugin flutter_native_video_trimmer at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_native_video_trimmer-1.1.9\
+[   +1 ms] Found plugin video_thumbnail at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_thumbnail-0.5.6\
+[   +1 ms] Found plugin url_launcher at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher-6.3.2\
+[   +1 ms] Found plugin url_launcher_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_windows-3.1.5\
+[   +2 ms] Found plugin url_launcher_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_web-2.4.1\
+[   +1 ms] Found plugin url_launcher_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_macos-3.2.3\
+[   +1 ms] Found plugin url_launcher_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_linux-3.2.2\
+[   +1 ms] Found plugin url_launcher_ios at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_ios-6.3.4\
+[   +1 ms] Found plugin url_launcher_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_android-6.3.20\
+[   +1 ms] Found plugin sqlite3_flutter_libs at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3_flutter_libs-0.5.41\
+[  +11 ms] Found plugin sqflite at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqflite-2.4.2\
+[   +2 ms] Found plugin sqflite_darwin at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqflite_darwin-2.4.2\
+[   +1 ms] Found plugin sqflite_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqflite_android-2.4.1\
+[   +2 ms] Found plugin speech_to_text at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\speech_to_text-7.3.0\
+[   +2 ms] Found plugin speech_to_text_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\speech_to_text_windows-1.0.0+beta.8\
+[   +3 ms] Found plugin shared_preferences at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences-2.5.3\
+[   +1 ms] Found plugin shared_preferences_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_windows-2.4.1\
+[   +1 ms] Found plugin shared_preferences_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_web-2.4.3\
+[   +1 ms] Found plugin shared_preferences_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_linux-2.4.1\
+[   +1 ms] Found plugin shared_preferences_foundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_foundation-2.5.4\
+[   +1 ms] Found plugin shared_preferences_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.4.13\
+[   +1 ms] Found plugin share_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\share_plus-12.0.1\
+[   +7 ms] Found plugin sensors_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sensors_plus-6.1.2\
+[   +2 ms] Found plugin purchases_ui_flutter at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\purchases_ui_flutter-9.10.3\
+[   +1 ms] Found plugin purchases_flutter at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\purchases_flutter-9.10.3\
+[   +4 ms] Found plugin printing at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\printing-5.14.2\
+[   +9 ms] Found plugin open_filex at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\open_filex-4.7.0\
+[   +2 ms] Found plugin package_info_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.0\
+[   +2 ms] Found plugin device_info_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\device_info_plus-10.1.2\
+[   +2 ms] Found plugin image_picker at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker-1.2.1\
+[   +1 ms] Found plugin image_picker_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_windows-0.2.2\
+[   +2 ms] Found plugin file_selector_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_windows-0.9.3+5\
+[   +3 ms] Found plugin image_picker_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_macos-0.2.2\
+[   +1 ms] Found plugin file_selector_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_macos-0.9.4+4\
+[   +1 ms] Found plugin image_picker_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_linux-0.2.2\
+[   +1 ms] Found plugin file_selector_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_linux-0.9.4\
+[   +1 ms] Found plugin image_picker_ios at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_ios-0.8.13\
+[   +1 ms] Found plugin image_picker_for_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_for_web-3.1.1\
+[   +1 ms] Found plugin image_picker_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_android-0.8.13+1\
+[   +1 ms] Found plugin flutter_plugin_android_lifecycle at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.31\
+[   +1 ms] Found plugin image_cropper at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_cropper-11.0.0\
+[   +2 ms] Found plugin image_cropper_for_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_cropper_for_web-7.0.0\
+[   +1 ms] Found plugin google_mlkit_selfie_segmentation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_selfie_segmentation-0.10.0\
+[   +2 ms] Found plugin google_mlkit_commons at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_commons-0.11.0\
+[   +1 ms] Found plugin google_mlkit_pose_detection at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_pose_detection-0.14.0\
+[   +1 ms] Found plugin google_mlkit_face_detection at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_face_detection-0.13.1\
+[   +1 ms] Found plugin gal at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\gal-2.3.2\
+[   +1 ms] Found plugin flutter_tts at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_tts-4.2.3\
+[   +6 ms] Found plugin file_picker at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_picker-8.3.7\
+[   +2 ms] Found plugin camera at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera-0.11.2+1\
+[   +1 ms] Found plugin camera_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera_web-0.3.5+2\
+[   +5 ms] Found plugin camera_avfoundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera_avfoundation-0.9.21+2\
+[   +1 ms] Found plugin camera_android_camerax at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera_android_camerax-0.6.19+1\
+[   +1 ms] Found plugin app_settings at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\app_settings-7.0.0\
+[  +62 ms] Found plugin flutter_inappwebview at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview-6.1.5\
+[   +1 ms] Found plugin flutter_inappwebview_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_windows-0.6.0\
+[   +4 ms] Found plugin flutter_inappwebview_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_web-1.1.2\
+[   +2 ms] Found plugin flutter_inappwebview_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_macos-1.1.2\
+[   +1 ms] Found plugin flutter_inappwebview_ios at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_ios-1.1.2\
+[   +1 ms] Found plugin flutter_inappwebview_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_android-1.1.3\
+[   +1 ms] Found plugin window_manager at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\window_manager-0.4.3\
+[   +1 ms] Found plugin screen_retriever at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever-0.2.0\
+[   +1 ms] Found plugin screen_retriever_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever_windows-0.2.0\
+[   +1 ms] Found plugin screen_retriever_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever_macos-0.2.0\
+[   +1 ms] Found plugin screen_retriever_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever_linux-0.2.0\
+[   +2 ms] Found plugin video_player at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player-2.10.1\
+[   +1 ms] Found plugin video_player_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player_web-2.4.0\
+[   +1 ms] Found plugin video_player_avfoundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player_avfoundation-2.8.4\
+[   +1 ms] Found plugin video_player_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player_android-2.8.15\
+[   +3 ms] Found plugin path_provider at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider-2.1.5\
+[        ] Found plugin path_provider_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_windows-2.3.0\
+[   +3 ms] Found plugin path_provider_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_linux-2.2.1\
+[   +1 ms] Found plugin path_provider_foundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_foundation-2.4.2\
+[   +1 ms] Found plugin path_provider_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_android-2.2.19\
+[   +1 ms] Found plugin get_thumbnail_video at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\get_thumbnail_video-0.7.3\
+[   +1 ms] Found plugin flutter_native_video_trimmer at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_native_video_trimmer-1.1.9\
+[        ] Found plugin video_thumbnail at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_thumbnail-0.5.6\
+[   +1 ms] Found plugin url_launcher at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher-6.3.2\
+[   +1 ms] Found plugin url_launcher_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_windows-3.1.5\
+[   +1 ms] Found plugin url_launcher_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_web-2.4.1\
+[        ] Found plugin url_launcher_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_macos-3.2.3\
+[   +1 ms] Found plugin url_launcher_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_linux-3.2.2\
+[   +2 ms] Found plugin url_launcher_ios at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_ios-6.3.4\
+[   +1 ms] Found plugin url_launcher_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_android-6.3.20\
+[   +1 ms] Found plugin sqlite3_flutter_libs at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3_flutter_libs-0.5.41\
+[   +9 ms] Found plugin sqflite at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqflite-2.4.2\
+[   +1 ms] Found plugin sqflite_darwin at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqflite_darwin-2.4.2\
+[   +1 ms] Found plugin sqflite_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqflite_android-2.4.1\
+[   +1 ms] Found plugin speech_to_text at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\speech_to_text-7.3.0\
+[   +1 ms] Found plugin speech_to_text_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\speech_to_text_windows-1.0.0+beta.8\
+[   +2 ms] Found plugin shared_preferences at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences-2.5.3\
+[   +1 ms] Found plugin shared_preferences_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_windows-2.4.1\
+[   +1 ms] Found plugin shared_preferences_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_web-2.4.3\
+[   +1 ms] Found plugin shared_preferences_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_linux-2.4.1\
+[   +1 ms] Found plugin shared_preferences_foundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_foundation-2.5.4\
+[   +1 ms] Found plugin shared_preferences_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.4.13\
+[   +1 ms] Found plugin share_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\share_plus-12.0.1\
+[   +5 ms] Found plugin sensors_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sensors_plus-6.1.2\
+[   +1 ms] Found plugin purchases_ui_flutter at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\purchases_ui_flutter-9.10.3\
+[   +1 ms] Found plugin purchases_flutter at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\purchases_flutter-9.10.3\
+[   +3 ms] Found plugin printing at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\printing-5.14.2\
+[   +6 ms] Found plugin open_filex at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\open_filex-4.7.0\
+[   +3 ms] Found plugin package_info_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.0\
+[   +2 ms] Found plugin device_info_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\device_info_plus-10.1.2\
+[   +2 ms] Found plugin image_picker at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker-1.2.1\
+[   +1 ms] Found plugin image_picker_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_windows-0.2.2\
+[   +1 ms] Found plugin file_selector_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_windows-0.9.3+5\
+[   +1 ms] Found plugin image_picker_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_macos-0.2.2\
+[   +1 ms] Found plugin file_selector_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_macos-0.9.4+4\
+[   +1 ms] Found plugin image_picker_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_linux-0.2.2\
+[   +1 ms] Found plugin file_selector_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_linux-0.9.4\
+[   +1 ms] Found plugin image_picker_ios at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_ios-0.8.13\
+[   +1 ms] Found plugin image_picker_for_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_for_web-3.1.1\
+[   +1 ms] Found plugin image_picker_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_android-0.8.13+1\
+[   +1 ms] Found plugin flutter_plugin_android_lifecycle at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.31\
+[        ] Found plugin image_cropper at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_cropper-11.0.0\
+[   +1 ms] Found plugin image_cropper_for_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_cropper_for_web-7.0.0\
+[        ] Found plugin google_mlkit_selfie_segmentation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_selfie_segmentation-0.10.0\
+[   +1 ms] Found plugin google_mlkit_commons at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_commons-0.11.0\
+[   +1 ms] Found plugin google_mlkit_pose_detection at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_pose_detection-0.14.0\
+[   +1 ms] Found plugin google_mlkit_face_detection at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_face_detection-0.13.1\
+[        ] Found plugin gal at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\gal-2.3.2\
+[        ] Found plugin flutter_tts at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_tts-4.2.3\
+[   +5 ms] Found plugin file_picker at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_picker-8.3.7\
+[   +1 ms] Found plugin camera at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera-0.11.2+1\
+[        ] Found plugin camera_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera_web-0.3.5+2\
+[   +2 ms] Found plugin camera_avfoundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera_avfoundation-0.9.21+2\
+[        ] Found plugin camera_android_camerax at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera_android_camerax-0.6.19+1\
+[   +1 ms] Found plugin app_settings at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\app_settings-7.0.0\
+[  +11 ms] Skipping generating web_plugin_registrant.dart because it is up-to-date.
+[  +41 ms] Found plugin flutter_inappwebview at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview-6.1.5\
+[   +1 ms] Found plugin flutter_inappwebview_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_windows-0.6.0\
+[   +3 ms] Found plugin flutter_inappwebview_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_web-1.1.2\
+[   +2 ms] Found plugin flutter_inappwebview_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_macos-1.1.2\
+[   +1 ms] Found plugin flutter_inappwebview_ios at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_ios-1.1.2\
+[   +1 ms] Found plugin flutter_inappwebview_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_inappwebview_android-1.1.3\
+[   +1 ms] Found plugin window_manager at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\window_manager-0.4.3\
+[        ] Found plugin screen_retriever at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever-0.2.0\
+[        ] Found plugin screen_retriever_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever_windows-0.2.0\
+[   +1 ms] Found plugin screen_retriever_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever_macos-0.2.0\
+[   +1 ms] Found plugin screen_retriever_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\screen_retriever_linux-0.2.0\
+[   +2 ms] Found plugin video_player at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player-2.10.1\
+[   +1 ms] Found plugin video_player_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player_web-2.4.0\
+[   +1 ms] Found plugin video_player_avfoundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player_avfoundation-2.8.4\
+[        ] Found plugin video_player_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_player_android-2.8.15\
+[   +3 ms] Found plugin path_provider at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider-2.1.5\
+[        ] Found plugin path_provider_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_windows-2.3.0\
+[   +2 ms] Found plugin path_provider_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_linux-2.2.1\
+[   +1 ms] Found plugin path_provider_foundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_foundation-2.4.2\
+[        ] Found plugin path_provider_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_android-2.2.19\
+[   +1 ms] Found plugin get_thumbnail_video at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\get_thumbnail_video-0.7.3\
+[   +1 ms] Found plugin flutter_native_video_trimmer at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_native_video_trimmer-1.1.9\
+[        ] Found plugin video_thumbnail at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\video_thumbnail-0.5.6\
+[   +1 ms] Found plugin url_launcher at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher-6.3.2\
+[        ] Found plugin url_launcher_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_windows-3.1.5\
+[   +1 ms] Found plugin url_launcher_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_web-2.4.1\
+[   +1 ms] Found plugin url_launcher_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_macos-3.2.3\
+[   +1 ms] Found plugin url_launcher_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_linux-3.2.2\
+[   +1 ms] Found plugin url_launcher_ios at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_ios-6.3.4\
+[   +1 ms] Found plugin url_launcher_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\url_launcher_android-6.3.20\
+[        ] Found plugin sqlite3_flutter_libs at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3_flutter_libs-0.5.41\
+[   +8 ms] Found plugin sqflite at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqflite-2.4.2\
+[   +1 ms] Found plugin sqflite_darwin at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqflite_darwin-2.4.2\
+[   +1 ms] Found plugin sqflite_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sqflite_android-2.4.1\
+[   +1 ms] Found plugin speech_to_text at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\speech_to_text-7.3.0\
+[        ] Found plugin speech_to_text_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\speech_to_text_windows-1.0.0+beta.8\
+[   +2 ms] Found plugin shared_preferences at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences-2.5.3\
+[   +1 ms] Found plugin shared_preferences_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_windows-2.4.1\
+[   +1 ms] Found plugin shared_preferences_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_web-2.4.3\
+[        ] Found plugin shared_preferences_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_linux-2.4.1\
+[   +1 ms] Found plugin shared_preferences_foundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_foundation-2.5.4\
+[        ] Found plugin shared_preferences_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.4.13\
+[        ] Found plugin share_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\share_plus-12.0.1\
+[   +4 ms] Found plugin sensors_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\sensors_plus-6.1.2\
+[   +2 ms] Found plugin purchases_ui_flutter at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\purchases_ui_flutter-9.10.3\
+[   +1 ms] Found plugin purchases_flutter at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\purchases_flutter-9.10.3\
+[   +3 ms] Found plugin printing at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\printing-5.14.2\
+[   +6 ms] Found plugin open_filex at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\open_filex-4.7.0\
+[   +1 ms] Found plugin package_info_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.0\
+[   +2 ms] Found plugin device_info_plus at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\device_info_plus-10.1.2\
+[   +2 ms] Found plugin image_picker at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker-1.2.1\
+[        ] Found plugin image_picker_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_windows-0.2.2\
+[   +1 ms] Found plugin file_selector_windows at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_windows-0.9.3+5\
+[   +1 ms] Found plugin image_picker_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_macos-0.2.2\
+[        ] Found plugin file_selector_macos at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_macos-0.9.4+4\
+[        ] Found plugin image_picker_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_linux-0.2.2\
+[        ] Found plugin file_selector_linux at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_linux-0.9.4\
+[        ] Found plugin image_picker_ios at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_ios-0.8.13\
+[        ] Found plugin image_picker_for_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_for_web-3.1.1\
+[        ] Found plugin image_picker_android at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_android-0.8.13+1\
+[        ] Found plugin flutter_plugin_android_lifecycle at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.31\
+[        ] Found plugin image_cropper at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_cropper-11.0.0\
+[   +3 ms] Found plugin image_cropper_for_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\image_cropper_for_web-7.0.0\
+[   +2 ms] Found plugin google_mlkit_selfie_segmentation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_selfie_segmentation-0.10.0\
+[   +1 ms] Found plugin google_mlkit_commons at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_commons-0.11.0\
+[   +1 ms] Found plugin google_mlkit_pose_detection at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_pose_detection-0.14.0\
+[        ] Found plugin google_mlkit_face_detection at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\google_mlkit_face_detection-0.13.1\
+[        ] Found plugin gal at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\gal-2.3.2\
+[        ] Found plugin flutter_tts at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_tts-4.2.3\
+[   +5 ms] Found plugin file_picker at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\file_picker-8.3.7\
+[   +2 ms] Found plugin camera at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera-0.11.2+1\
+[   +1 ms] Found plugin camera_web at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera_web-0.3.5+2\
+[   +2 ms] Found plugin camera_avfoundation at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera_avfoundation-0.9.21+2\
+[        ] Found plugin camera_android_camerax at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\camera_android_camerax-0.6.19+1\
+[        ] Found plugin app_settings at C:\Users\skyki\AppData\Local\Pub\Cache\hosted\pub.dev\app_settings-7.0.0\
+[  +33 ms] Generating C:\hpe\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegistrant.java
+[   +1 ms] Skipping generating GeneratedPluginRegistrant.java because it is up-to-date.
+[   +4 ms] Skipping generating generated_plugin_registrant.h because it is up-to-date.
+[        ] Skipping generating generated_plugin_registrant.cc because it is up-to-date.
+[   +1 ms] Skipping generating generated_plugins.cmake because it is up-to-date.
+[   +1 ms] Skipping generating generated_plugin_registrant.h because it is up-to-date.
+[        ] Skipping generating generated_plugin_registrant.cc because it is up-to-date.
+[   +2 ms] Skipping generating generated_plugins.cmake because it is up-to-date.
+[   +2 ms] Skipping generating GeneratedPluginRegistrant.h because it is up-to-date.
+[   +1 ms] Skipping generating GeneratedPluginRegistrant.m because it is up-to-date.
+[   +1 ms] Skipping generating GeneratedPluginRegistrant.swift because it is up-to-date.
+[ +118 ms] executing: C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe -format json -products * -utf8 -latest -version 16 -requires Microsoft.VisualStudio.Workload.NativeDesktop Microsoft.VisualStudio.Component.VC.Tools.x86.x64 Microsoft.VisualStudio.Component.VC.CMake.Project
+[  +61 ms] Exit code 0 from: C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe -format json -products * -utf8 -latest -version 16 -requires Microsoft.VisualStudio.Workload.NativeDesktop Microsoft.VisualStudio.Component.VC.Tools.x86.x64 Microsoft.VisualStudio.Component.VC.CMake.Project
+[        ] [
+             {
+               "instanceId": "7597b219",
+               "installDate": "2026-02-23T18:17:35Z",
+               "installationName": "VisualStudio/18.3.1+11512.155",
+               "installationPath": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community",
+               "installationVersion": "18.3.11512.155",
+               "productId": "Microsoft.VisualStudio.Product.Community",
+               "productPath": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\devenv.exe",
+               "state": 4294967295,
+               "isComplete": true,
+               "isLaunchable": true,
+               "isPrerelease": false,
+               "isRebootRequired": false,
+               "displayName": "Visual Studio Community 2026",
+               "description": "최신 앱을 만드는 데 필요한 모든 것이 무료로 제공되며, 큰 영향을 미칠 수 있도록 제작되었습니다.",
+               "channelId": "VisualStudio.18.Release",
+               "channelUri": "https://aka.ms/vs/18/stable/channel",
+               "enginePath": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\resources\\app\\ServiceHub\\Services\\Microsoft.VisualStudio.Setup.Service",
+               "expirationDate": "2026-05-13T17:00:00+00:00",
+               "installedChannelId": "VisualStudio.18.Release",
+               "installedChannelUri": "https://aka.ms/vs/18/stable/channel",
+               "releaseNotes": "https://docs.microsoft.com/en-us/visualstudio/releases/18/release-notes-v18.3#18.3.1",
+               "resolvedInstallationPath": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community",
+               "retirementDate": "2026-08-11T17:00:00+00:00",
+               "thirdPartyNotices": "https://go.microsoft.com/fwlink/?LinkId=661480",
+               "updateDate": "2026-02-23T18:17:35.4311731Z",
+               "catalog": {
+                 "buildBranch": "d18.3",
+                 "buildVersion": "18.3.11512.155",
+                 "featureReleaseMonth": "02",
+                 "featureReleaseYear": "2026",
+                 "id": "VisualStudio/18.3.1+11512.155",
+                 "includeBuildVersionInDisplayVersion": "False",
+                 "localBuild": "build-lab",
+                 "manifestName": "VisualStudio",
+                 "manifestType": "installer",
+                 "productDisplayVersion": "18.3.1",
+                 "productLine": "Dev18",
+                 "productLineVersion": "18",
+                 "productMilestone": "RTW",
+                 "productMilestoneIsPreRelease": "False",
+                 "productName": "Visual Studio",
+                 "productPatchVersion": "1",
+                 "productPreReleaseMilestoneSuffix": "1.0",
+                 "productRelease": "RTW",
+                 "productSemanticVersion": "18.3.1+11512.155",
+                 "requiredEngineVersion": "4.3.2029.11392"
+               },
+               "properties": {
+                 "appLocalWPF": "true",
+                 "campaignId": "2500:bccd4eb986294a9badc0221bb3537d87",
+                 "canceled": "0",
+                 "channelManifestId": "VisualStudio.18.Release/18.3.1+11512.155",
+                 "includeRecommended": "1",
+                 "nickname": "",
+                 "setupEngineFilePath": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\setup.exe"
+               }
+             }
+           ]
+[   +4 ms] Building Windows application...
+[   +3 ms] executing: C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe -S C:\hpe\windows -B C:\hpe\build\windows\x64 -G Visual Studio 18 2026 -A x64 -DFLUTTER_TARGET_PLATFORM=windows-x64
+[  +72 ms] -- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+[        ] -- Building with D3D texture support.
+[ +553 ms] Feeds used:
+[        ]   C:\Users\skyki\.nuget\packages\
+[        ]   https://api.nuget.org/v3/index.json
+[  +83 ms] 패키지 "Microsoft.Windows.CppWinRT.2.0.210503.1"이(가) 이미 설치되어 있습니다.
+[  +17 ms] -- Downloading/updating pdfium
+[  +55 ms] -- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+[ +557 ms] -- Configuring done (0.6s)
+[  +62 ms] -- Generating done (0.1s)
+[   +2 ms] -- Build files have been written to: C:/hpe/build/windows/x64/pdfium-download
+[ +170 ms] msbuild 踰꾩쟾 18.3.0-release-26070-10+3972042b7(.NET Framework??
+[+1634 ms] -- Configuring done (3.2s)
+[ +416 ms] -- Generating done (0.4s)
+[   +3 ms] -- Build files have been written to: C:/hpe/build/windows/x64
+[  +23 ms] executing: C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe --build C:\hpe\build\windows\x64 --config Debug --target INSTALL --verbose
+[  +91 ms] Change Dir: 'C:/hpe/build/windows/x64'
+[        ] Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" INSTALL.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=18.0 /v:n
+[ +116 ms] msbuild 버전 18.3.0-release-26070-10+3972042b7(.NET Framework용)
+[  +76 ms] 빌드 시작: 2026-02-24 오전 3:49:18
+[ +173 ms] 1 노드의 "C:\hpe\build\windows\x64\INSTALL.vcxproj" 프로젝트(기본 대상)입니다.
+[        ] "C:\hpe\build\windows\x64\INSTALL.vcxproj"(1) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\ZERO_CHECK.vcxproj"(2)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +8 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "x64\Debug\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "x64\Debug\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[  +21 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[ +107 ms]   1>Checking Build System
+[ +106 ms] FinalizeBuildStatus:
+[        ]   "x64\Debug\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "x64\Debug\ZERO_CHECK\ZERO_CHECK.tlog\ZERO_CHECK.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\ZERO_CHECK.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +52 ms] "C:\hpe\build\windows\x64\INSTALL.vcxproj"(1) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\ALL_BUILD.vcxproj"(3)을(를) 빌드하고 있습니다(기본 대상).
+[        ] "C:\hpe\build\windows\x64\ALL_BUILD.vcxproj"(3) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_DEPENDENCIES_DOWNLOAD.vcxproj"(4)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +5 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "x64\Debug\flutter_inappwebview_windows_DEPENDENCIES_DOWNLOAD\flutter_.243D93C4.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "x64\Debug\flutter_inappwebview_windows_DEPENDENCIES_DOWNLOAD\flutter_.243D93C4.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] PreBuildEvent:
+[        ]   setlocal
+[        ]   C:\Users\skyki\tools\nuget.exe install Microsoft.Windows.ImplementationLibrary -Version 1.0.231216.1 -ExcludeVersion -OutputDirectory C:/hpe/build/windows/x64/packages
+[        ]   if %errorlevel% neq 0 goto :cmEnd
+[        ]   C:\Users\skyki\tools\nuget.exe install Microsoft.Web.WebView2 -Version 1.0.2792.45 -ExcludeVersion -OutputDirectory C:/hpe/build/windows/x64/packages
+[        ]   if %errorlevel% neq 0 goto :cmEnd
+[        ]   C:\Users\skyki\tools\nuget.exe install nlohmann.json -Version 3.11.2 -ExcludeVersion -OutputDirectory C:/hpe/build/windows/x64/packages
+[        ]   if %errorlevel% neq 0 goto :cmEnd
+[        ]   :cmEnd
+[        ]   endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+[        ]   :cmErrorLevel
+[        ]   exit /b %1
+[        ]   :cmDone
+[        ]   if %errorlevel% neq 0 goto :VCEnd
+[        ]   :VCEnd
+[ +585 ms]   Feeds used:
+[        ]     C:\Users\skyki\.nuget\packages\
+[        ]     https://api.nuget.org/v3/index.json
+[  +87 ms]   패키지 "Microsoft.Windows.ImplementationLibrary.1.0.231216.1"이(가) 이미 설치되어 있습니다.
+[ +565 ms]   Feeds used:
+[        ]     C:\Users\skyki\.nuget\packages\
+[        ]     https://api.nuget.org/v3/index.json
+[  +79 ms]   패키지 "Microsoft.Web.WebView2.1.0.2792.45"이(가) 이미 설치되어 있습니다.
+[ +532 ms]   Feeds used:
+[        ]     C:\Users\skyki\.nuget\packages\
+[        ]     https://api.nuget.org/v3/index.json
+[  +81 ms]   패키지 "nlohmann.json.3.11.2"이(가) 이미 설치되어 있습니다.
+[  +22 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[   +7 ms] FinalizeBuildStatus:
+[        ]   "x64\Debug\flutter_inappwebview_windows_DEPENDENCIES_DOWNLOAD\flutter_.243D93C4.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "x64\Debug\flutter_inappwebview_windows_DEPENDENCIES_DOWNLOAD\flutter_.243D93C4.tlog\flutter_inappwebview_windows_DEPENDENCIES_DOWNLOAD.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_DEPENDENCIES_DOWNLOAD.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +66 ms] "C:\hpe\build\windows\x64\ALL_BUILD.vcxproj"(3) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\file_selector_windows\file_selector_windows_plugin.vcxproj"(5)을(를) 빌드하고 있습니다(기본 대상).
+[        ] "C:\hpe\build\windows\x64\plugins\file_selector_windows\file_selector_windows_plugin.vcxproj"(5) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\flutter\flutter_assemble.vcxproj"(6)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +3 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "x64\Debug\flutter_assemble\flutter_assemble.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "x64\Debug\flutter_assemble\flutter_assemble.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +4 ms] CustomBuild:
+[        ]   "'C:\hpe\build\windows\x64\CMakeFiles\a408b61dd4b53a39a71833357127afbc\flutter_assemble.rule'의 빌드는 'C:\hpe\build\windows\x64\CMakeFiles\62672f6e44334645062977332cb7ecaf\flutter_windows.dll.rule'의 빌드로 생성되는 'C:\HPE\WINDOWS\FLUTTER\EPHEMERAL\FLUTTER_WINDOWS.DLL'에 따라 달라집니다. 항목은 동시에 빌드할 수 없습니다."
+[  +54 ms]   Generating C:/hpe/windows/flutter/ephemeral/flutter_windows.dll, C:/hpe/windows/flutter/ephemeral/flutter_export.h, C:/hpe/windows/flutter/ephemeral/flutter_windows.h, C:/hpe/windows/flutter/ephemeral/flutter_messenger.h, C:/hpe/windows/flutter/ephemeral/flutter_plugin_registrar.h, C:/hpe/windows/flutter/ephemeral/flutter_texture_registrar.h, C:/hpe/windows/flutter/ephemeral/cpp_client_wrapper/core_implementations.cc, C:/hpe/windows/flutter/ephemeral/cpp_client_wrapper/standard_codec.cc, C:/hpe/windows/flutter/ephemeral/cpp_client_wrapper/plugin_registrar.cc, C:/hpe/windows/flutter/ephemeral/cpp_client_wrapper/flutter_engine.cc, C:/hpe/windows/flutter/ephemeral/cpp_client_wrapper/flutter_view_controller.cc, _phony_
+[+1246 ms]   [ +147 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ]   [   +1 ms] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[   +7 ms]   [  +15 ms] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[   +1 ms]   [   +2 ms] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[  +69 ms]   [  +69 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[   +1 ms]   [   +2 ms] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[        ]   [        ] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[  +41 ms]   [  +41 ms] Initializing file store
+[  +26 ms]   [  +25 ms] Done initializing file store
+[  +76 ms]   [  +76 ms] Skipping target: dart_build
+[  +27 ms]   [  +28 ms] Skipping target: gen_localizations
+[        ]   [        ] Skipping target: gen_dart_plugin_registrant
+[+2098 ms]   [+2097 ms] Skipping target: unpack_windows
+[   +8 ms]   [   +8 ms] Skipping target: install_code_assets
+[+2964 ms]   [+2964 ms] Skipping target: kernel_snapshot_program
+[  +75 ms]   [  +75 ms] invalidated build due to missing files: C:\hpe\DOES_NOT_EXIST_RERUN_FOR_WILDCARD733279123
+[+1592 ms]   [+1592 ms] debug_bundle_windows-x64_assets: Starting due to {InvalidatedReasonKind.inputMissing: The following inputs were missing: C:\hpe\DOES_NOT_EXIST_RERUN_FOR_WILDCARD733279123}
+[ +521 ms]   [ +521 ms] Manifest contained wildcard assets. Inserting missing file into build graph to force rerun. for more information see #56466.
+[ +264 ms]   [ +263 ms] shaderc command: [C:\src\flutter\bin\cache\artifacts\engine\windows-x64\impellerc.exe, --sksl, --runtime-stage-gles, --runtime-stage-gles3, --runtime-stage-vulkan, --iplr, --sl=C:\hpe\build\flutter_assets\shaders/ink_sparkle.frag, --spirv=C:\hpe\build\flutter_assets\shaders/ink_sparkle.frag.spirv, --input=C:\src\flutter\packages\flutter\lib\src\material\shaders\ink_sparkle.frag, --input-type=frag, --include=C:\src\flutter\packages\flutter\lib\src\material\shaders, --include=C:\src\flutter\bin\cache\artifacts\engine\windows-x64\shader_lib]
+[   +1 ms]   [   +2 ms] shaderc command: [C:\src\flutter\bin\cache\artifacts\engine\windows-x64\impellerc.exe, --sksl, --runtime-stage-gles, --runtime-stage-gles3, --runtime-stage-vulkan, --iplr, --sl=C:\hpe\build\flutter_assets\shaders/stretch_effect.frag, --spirv=C:\hpe\build\flutter_assets\shaders/stretch_effect.frag.spirv, --input=C:\src\flutter\packages\flutter\lib\src\material\shaders\stretch_effect.frag, --input-type=frag, --include=C:\src\flutter\packages\flutter\lib\src\material\shaders, --include=C:\src\flutter\bin\cache\artifacts\engine\windows-x64\shader_lib]
+[ +755 ms]   [ +755 ms] debug_bundle_windows-x64_assets: Complete
+[ +835 ms]   [ +835 ms] Persisting file store
+[  +18 ms]   [  +18 ms] Done persisting file store
+[  +32 ms]   [  +32 ms] build succeeded.
+[   +4 ms]   [   +5 ms] "flutter assemble" took 9,426ms.
+[ +102 ms]   [ +101 ms] Running 1 shutdown hook
+[   +1 ms]   [   +3 ms] Shutdown hooks complete
+[ +261 ms]   [ +261 ms] exiting with code 0
+[  +88 ms] FinalizeBuildStatus:
+[        ]   "x64\Debug\flutter_assemble\flutter_assemble.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "x64\Debug\flutter_assemble\flutter_assemble.tlog\flutter_assemble.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\flutter\flutter_assemble.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +29 ms] "C:\hpe\build\windows\x64\plugins\file_selector_windows\file_selector_windows_plugin.vcxproj"(5) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\flutter\flutter_wrapper_plugin.vcxproj"(7)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +6 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "flutter_wrapper_plugin.dir\Debug\flutter_.0FD146A0.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "flutter_wrapper_plugin.dir\Debug\flutter_.0FD146A0.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[  +42 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[  +24 ms] Lib:
+[        ]   모든 출력이 최신 상태입니다.
+[        ]   flutter_wrapper_plugin.vcxproj -> C:\hpe\build\windows\x64\flutter\Debug\flutter_wrapper_plugin.lib
+[  +12 ms] FinalizeBuildStatus:
+[        ]   "flutter_wrapper_plugin.dir\Debug\flutter_.0FD146A0.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "flutter_wrapper_plugin.dir\Debug\flutter_.0FD146A0.tlog\flutter_wrapper_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\flutter\flutter_wrapper_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[   +6 ms] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +3 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "file_selector_windows_plugin.dir\Debug\file_sel.4F6A8CFB.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "file_selector_windows_plugin.dir\Debug\file_sel.4F6A8CFB.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[  +13 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[  +23 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[   +2 ms]   file_selector_windows_plugin.vcxproj -> C:\hpe\build\windows\x64\plugins\file_selector_windows\Debug\file_selector_windows_plugin.dll
+[   +7 ms] FinalizeBuildStatus:
+[        ]   "file_selector_windows_plugin.dir\Debug\file_sel.4F6A8CFB.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "file_selector_windows_plugin.dir\Debug\file_sel.4F6A8CFB.tlog\file_selector_windows_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\file_selector_windows\file_selector_windows_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +31 ms] "C:\hpe\build\windows\x64\ALL_BUILD.vcxproj"(3) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_plugin.vcxproj"(8)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +3 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "flutter_inappwebview_windows_plugin.dir\Debug\flutter_.1BB121DE.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "flutter_inappwebview_windows_plugin.dir\Debug\flutter_.1BB121DE.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[  +55 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[  +16 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[   +2 ms]   flutter_inappwebview_windows_plugin.vcxproj -> C:\hpe\build\windows\x64\plugins\flutter_inappwebview_windows\Debug\flutter_inappwebview_windows_plugin.dll
+[   +9 ms] _CopyOutOfDateSourceItemsToOutputDirectoryAlways:
+[        ]   "C:\hpe\build\windows\x64\packages\Microsoft.Web.WebView2\build\native\x64\WebView2Loader.dll"에서 "C:\hpe\build\windows\x64\plugins\flutter_inappwebview_windows\Debug\WebView2Loader.dll"(으)로 파일을 복사하고 있습니다.
+[   +3 ms] FinalizeBuildStatus:
+[        ]   "flutter_inappwebview_windows_plugin.dir\Debug\flutter_.1BB121DE.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "flutter_inappwebview_windows_plugin.dir\Debug\flutter_.1BB121DE.tlog\flutter_inappwebview_windows_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +26 ms] "C:\hpe\build\windows\x64\ALL_BUILD.vcxproj"(3) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\flutter_tts\flutter_tts_plugin.vcxproj"(9)을(를) 빌드하고 있습니다(기본 대상).
+[        ] GetCppWinRTProjectWinMDReferences:
+[        ]   CppWinRTStaticProjectWinMDReferences: 
+[        ]   CppWinRTDynamicProjectWinMDReferences: 
+[        ] GetResolvedWinMD:
+[        ]   GetResolvedWinMD: 
+[   +2 ms] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[  +40 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "flutter_tts_plugin.dir\Debug\flutter_.F7DE5A44.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "flutter_tts_plugin.dir\Debug\flutter_.F7DE5A44.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[   +2 ms] GetCppWinRTPlatformWinMDReferences:
+[   +1 ms]   CppWinRTPlatformWinMDReferences: C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.Actions.ActionsContract\8.0.0.0\Windows.AI.Actions.ActionsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.Agents.AgentsContract\2.0.0.0\Windows.AI.Agents.AgentsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.MachineLearning.MachineLearningContract\5.0.0.0\Windows.AI.MachineLearning.MachineLearningContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.MachineLearning.Preview.MachineLearningPreviewContract\2.0.0.0\Windows.AI.MachineLearning.Preview.MachineLearningPreviewContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.ActivatedEventsContract\1.0.0.0\Windows.ApplicationModel.Activation.ActivatedEventsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.ActivationCameraSettingsContract\1.0.0.0\Windows.ApplicationModel.Activation.ActivationCameraSettingsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.ContactActivatedEventsContract\1.0.0.0\Windows.ApplicationModel.Activation.ContactActivatedEventsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.WebUISearchActivatedEventsContract\1.0.0.0\Windows.ApplicationModel.Activation.WebUISearchActivatedEventsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Background.BackgroundAlarmApplicationContract\1.0.0.0\Windows.ApplicationModel.Background.BackgroundAlarmApplicationContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.Background.CallsBackgroundContract\4.0.0.0\Windows.ApplicationModel.Calls.Background.CallsBackgroundContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.CallsPhoneContract\7.0.0.0\Windows.ApplicationModel.Calls.CallsPhoneContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.CallsVoipContract\5.0.0.0\Windows.ApplicationModel.Calls.CallsVoipContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.LockScreenCallContract\1.0.0.0\Windows.ApplicationModel.Calls.LockScreenCallContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.CommunicationBlocking.CommunicationBlockingContract\2.0.0.0\Windows.ApplicationModel.CommunicationBlocking.CommunicationBlockingContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.FullTrustAppContract\2.0.0.0\Windows.ApplicationModel.FullTrustAppContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Preview.InkWorkspace.PreviewInkWorkspaceContract\1.0.0.0\Windows.ApplicationModel.Preview.InkWorkspace.PreviewInkWorkspaceContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Preview.Notes.PreviewNotesContract\2.0.0.0\Windows.ApplicationModel.Preview.Notes.PreviewNotesContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Preview.StartupAppsPreviewContract\1.0.0.0\Windows.ApplicationModel.Preview.StartupAppsPreviewContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Resources.Management.ResourceIndexerContract\2.0.0.0\Windows.ApplicationModel.Resources.Management.ResourceIndexerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Search.Core.SearchCoreContract\1.0.0.0\Windows.ApplicationModel.Search.Core.SearchCoreContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Search.SearchContract\1.0.0.0\Windows.ApplicationModel.Search.SearchContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.SocialInfo.SocialInfoContract\2.0.0.0\Windows.ApplicationModel.SocialInfo.SocialInfoContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.StartupTaskContract\3.0.0.0\Windows.ApplicationModel.StartupTaskContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Wallet.WalletContract\2.0.0.0\Windows.ApplicationModel.Wallet.WalletContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Custom.CustomDeviceContract\1.0.0.0\Windows.Devices.Custom.CustomDeviceContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.DevicesLowLevelContract\3.0.0.0\Windows.Devices.DevicesLowLevelContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Portable.PortableDeviceContract\1.0.0.0\Windows.Devices.Portable.PortableDeviceContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Power.PowerGridApiContract\1.0.0.0\Windows.Devices.Power.PowerGridApiContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Printers.Extensions.ExtensionsContract\2.0.0.0\Windows.Devices.Printers.Extensions.ExtensionsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Printers.PrintersContract\1.0.0.0\Windows.Devices.Printers.PrintersContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Scanners.ScannerDeviceContract\1.0.0.0\Windows.Devices.Scanners.ScannerDeviceContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.SmartCards.SmartCardBackgroundTriggerContract\3.0.0.0\Windows.Devices.SmartCards.SmartCardBackgroundTriggerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.SmartCards.SmartCardEmulatorContract\6.0.0.0\Windows.Devices.SmartCards.SmartCardEmulatorContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Sms.LegacySmsApiContract\1.0.0.0\Windows.Devices.Sms.LegacySmsApiContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Foundation.FoundationContract\4.0.0.0\Windows.Foundation.FoundationContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Foundation.UniversalApiContract\19.0.0.0\Windows.Foundation.UniversalApiContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.Input.GamingInputPreviewContract\2.0.0.0\Windows.Gaming.Input.GamingInputPreviewContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.Preview.GamesEnumerationContract\2.0.0.0\Windows.Gaming.Preview.GamesEnumerationContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.UI.GameChatOverlayContract\1.0.0.0\Windows.Gaming.UI.GameChatOverlayContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.UI.GamingUIProviderContract\1.0.0.0\Windows.Gaming.UI.GamingUIProviderContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.XboxLive.StorageApiContract\1.0.0.0\Windows.Gaming.XboxLive.StorageApiContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Globalization.GlobalizationJapanesePhoneticAnalyzerContract\1.0.0.0\Windows.Globalization.GlobalizationJapanesePhoneticAnalyzerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Graphics.Printing3D.Printing3DContract\4.0.0.0\Windows.Graphics.Printing3D.Printing3DContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Deployment.Preview.DeploymentPreviewContract\1.0.0.0\Windows.Management.Deployment.Preview.DeploymentPreviewContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Deployment.SharedPackageContainerContract\1.0.0.0\Windows.Management.Deployment.SharedPackageContainerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Update.WindowsUpdateContract\2.1.0.0\Windows.Management.Update.WindowsUpdateContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Workplace.WorkplaceSettingsContract\1.0.0.0\Windows.Management.Workplace.WorkplaceSettingsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.AppBroadcasting.AppBroadcastingContract\1.0.0.0\Windows.Media.AppBroadcasting.AppBroadcastingContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.AppRecording.AppRecordingContract\1.0.0.0\Windows.Media.AppRecording.AppRecordingContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.AppBroadcastContract\2.0.0.0\Windows.Media.Capture.AppBroadcastContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.AppCaptureContract\4.0.0.0\Windows.Media.Capture.AppCaptureContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.AppCaptureMetadataContract\1.0.0.0\Windows.Media.Capture.AppCaptureMetadataContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.CameraCaptureUIContract\1.0.0.0\Windows.Media.Capture.CameraCaptureUIContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.GameBarContract\1.0.0.0\Windows.Media.Capture.GameBarContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Devices.CallControlContract\1.0.0.0\Windows.Media.Devices.CallControlContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.MediaControlContract\1.0.0.0\Windows.Media.MediaControlContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Playlists.PlaylistsContract\1.0.0.0\Windows.Media.Playlists.PlaylistsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Protection.ProtectionRenewalContract\1.0.0.0\Windows.Media.Protection.ProtectionRenewalContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.Connectivity.WwanContract\3.0.0.0\Windows.Networking.Connectivity.WwanContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.NetworkOperators.LegacyNetworkOperatorsContract\1.0.0.0\Windows.Networking.NetworkOperators.LegacyNetworkOperatorsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.Sockets.ControlChannelTriggerContract\3.0.0.0\Windows.Networking.Sockets.ControlChannelTriggerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.XboxLive.XboxLiveSecureSocketsContract\1.0.0.0\Windows.Networking.XboxLive.XboxLiveSecureSocketsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Perception.Automation.Core.PerceptionAutomationCoreContract\1.0.0.0\Windows.Perception.Automation.Core.PerceptionAutomationCoreContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Security.EnterpriseData.EnterpriseDataContract\5.0.0.0\Windows.Security.EnterpriseData.EnterpriseDataContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Security.ExchangeActiveSyncProvisioning.EasContract\1.0.0.0\Windows.Security.ExchangeActiveSyncProvisioning.EasContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Security.Isolation.Isolatedwindowsenvironmentcontract\5.0.0.0\Windows.Security.Isolation.Isolatedwindowsenvironmentcontract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.Maps.GuidanceContract\3.0.0.0\Windows.Services.Maps.GuidanceContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.Maps.LocalSearchContract\4.0.0.0\Windows.Services.Maps.LocalSearchContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.Store.StoreContract\4.0.0.0\Windows.Services.Store.StoreContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.TargetedContent.TargetedContentContract\1.0.0.0\Windows.Services.TargetedContent.TargetedContentContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Storage.Provider.CloudFilesContract\7.0.0.0\Windows.Storage.Provider.CloudFilesContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Power.Thermal.PowerThermalApiContract\1.0.0.0\Windows.System.Power.Thermal.PowerThermalApiContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\windows.system.profile.platformautomaticappsignincontract\1.0.0.0\windows.system.profile.platformautomaticappsignincontract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.ProfileHardwareTokenContract\1.0.0.0\Windows.System.Profile.ProfileHardwareTokenContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.ProfileRetailInfoContract\1.0.0.0\Windows.System.Profile.ProfileRetailInfoContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.ProfileSharedModeContract\2.0.0.0\Windows.System.Profile.ProfileSharedModeContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.SystemManufacturers.SystemManufacturersContract\3.0.0.0\Windows.System.Profile.SystemManufacturers.SystemManufacturersContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.SystemManagementContract\7.0.0.0\Windows.System.SystemManagementContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.UserProfile.UserProfileContract\2.0.0.0\Windows.System.UserProfile.UserProfileContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.UserProfile.UserProfileLockScreenContract\1.0.0.0\Windows.System.UserProfile.UserProfileLockScreenContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.ApplicationSettings.ApplicationsSettingsContract\1.0.0.0\Windows.UI.ApplicationSettings.ApplicationsSettingsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Core.AnimationMetrics.AnimationMetricsContract\1.0.0.0\Windows.UI.Core.AnimationMetrics.AnimationMetricsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Core.CoreWindowDialogsContract\1.0.0.0\Windows.UI.Core.CoreWindowDialogsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Input.Preview.Text.PreviewTextContract\1.0.0.0\Windows.UI.Input.Preview.Text.PreviewTextContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.CompanionWindows.CompanionWindowsContract\1.0.0.0\Windows.UI.Shell.CompanionWindows.CompanionWindowsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.SecurityAppManagerContract\1.0.0.0\Windows.UI.Shell.SecurityAppManagerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.Tasks.AppTaskContract\2.0.0.0\Windows.UI.Shell.Tasks.AppTaskContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.WindowTabManagerContract\1.0.0.0\Windows.UI.Shell.WindowTabManagerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.UIAutomation.UIAutomationContract\2.0.0.0\Windows.UI.UIAutomation.UIAutomationContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.ViewManagement.ViewManagementViewScalingContract\1.0.0.0\Windows.UI.ViewManagement.ViewManagementViewScalingContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Xaml.Core.Direct.XamlDirectContract\5.0.0.0\Windows.UI.Xaml.Core.Direct.XamlDirectContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Xaml.Hosting.HostingContract\5.0.0.0\Windows.UI.Xaml.Hosting.HostingContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Web.Http.Diagnostics.HttpDiagnosticsContract\2.0.0.0\Windows.Web.Http.Diagnostics.HttpDiagnosticsContract.winmd
+[        ] GetCppWinRTDirectWinMDReferences:
+[        ]   CppWinRTDirectWinMDReferences: 
+[   +8 ms] CppWinRTSetMidlReferences:
+[        ] 해당 입력 파일과 비교하여 출력 파일이 모두 최신 파일이므로 "CppWinRTSetMidlReferences" 대상을 건너뜁니다.
+[   +1 ms] GetCppWinRTMdMergeInputs:
+[        ]   CppWinRTMdMergeInputs: 
+[        ]   CppWinRTMdMergeMetadataDirectories: C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.Actions.ActionsContract\8.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.Agents.AgentsContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.MachineLearning.MachineLearningContract\5.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.MachineLearning.Preview.MachineLearningPreviewContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.ActivatedEventsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.ActivationCameraSettingsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.ContactActivatedEventsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.WebUISearchActivatedEventsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Background.BackgroundAlarmApplicationContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.Background.CallsBackgroundContract\4.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.CallsPhoneContract\7.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.CallsVoipContract\5.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.LockScreenCallContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.CommunicationBlocking.CommunicationBlockingContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.FullTrustAppContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Preview.InkWorkspace.PreviewInkWorkspaceContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Preview.Notes.PreviewNotesContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Preview.StartupAppsPreviewContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Resources.Management.ResourceIndexerContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Search.Core.SearchCoreContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Search.SearchContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.SocialInfo.SocialInfoContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.StartupTaskContract\3.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Wallet.WalletContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Custom.CustomDeviceContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.DevicesLowLevelContract\3.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Portable.PortableDeviceContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Power.PowerGridApiContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Printers.Extensions.ExtensionsContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Printers.PrintersContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Scanners.ScannerDeviceContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.SmartCards.SmartCardBackgroundTriggerContract\3.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.SmartCards.SmartCardEmulatorContract\6.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Sms.LegacySmsApiContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Foundation.FoundationContract\4.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Foundation.UniversalApiContract\19.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.Input.GamingInputPreviewContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.Preview.GamesEnumerationContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.UI.GameChatOverlayContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.UI.GamingUIProviderContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.XboxLive.StorageApiContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Globalization.GlobalizationJapanesePhoneticAnalyzerContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Graphics.Printing3D.Printing3DContract\4.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Deployment.Preview.DeploymentPreviewContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Deployment.SharedPackageContainerContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Update.WindowsUpdateContract\2.1.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Workplace.WorkplaceSettingsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.AppBroadcasting.AppBroadcastingContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.AppRecording.AppRecordingContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.AppBroadcastContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.AppCaptureContract\4.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.AppCaptureMetadataContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.CameraCaptureUIContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.GameBarContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Devices.CallControlContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.MediaControlContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Playlists.PlaylistsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Protection.ProtectionRenewalContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.Connectivity.WwanContract\3.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.NetworkOperators.LegacyNetworkOperatorsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.Sockets.ControlChannelTriggerContract\3.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.XboxLive.XboxLiveSecureSocketsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Perception.Automation.Core.PerceptionAutomationCoreContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Security.EnterpriseData.EnterpriseDataContract\5.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Security.ExchangeActiveSyncProvisioning.EasContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Security.Isolation.Isolatedwindowsenvironmentcontract\5.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.Maps.GuidanceContract\3.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.Maps.LocalSearchContract\4.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.Store.StoreContract\4.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.TargetedContent.TargetedContentContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Storage.Provider.CloudFilesContract\7.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Power.Thermal.PowerThermalApiContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\windows.system.profile.platformautomaticappsignincontract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.ProfileHardwareTokenContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.ProfileRetailInfoContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.ProfileSharedModeContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.SystemManufacturers.SystemManufacturersContract\3.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.SystemManagementContract\7.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.UserProfile.UserProfileContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.UserProfile.UserProfileLockScreenContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.ApplicationSettings.ApplicationsSettingsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Core.AnimationMetrics.AnimationMetricsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Core.CoreWindowDialogsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Input.Preview.Text.PreviewTextContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.CompanionWindows.CompanionWindowsContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.SecurityAppManagerContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.Tasks.AppTaskContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.WindowTabManagerContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.UIAutomation.UIAutomationContract\2.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.ViewManagement.ViewManagementViewScalingContract\1.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Xaml.Core.Direct.XamlDirectContract\5.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Xaml.Hosting.HostingContract\5.0.0.0\;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Web.Http.Diagnostics.HttpDiagnosticsContract\2.0.0.0\
+[   +1 ms] CppWinRTMergeProjectWinMDInputs:
+[        ] 해당 입력 파일과 비교하여 출력 파일이 모두 최신 파일이므로 "CppWinRTMergeProjectWinMDInputs" 대상을 건너뜁니다.
+[   +1 ms] GetCppWinRTPlatformWinMDInputs:
+[        ]   CppWinRTPlatformWinMDInputs: C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.Actions.ActionsContract\8.0.0.0\Windows.AI.Actions.ActionsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.Agents.AgentsContract\2.0.0.0\Windows.AI.Agents.AgentsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.MachineLearning.MachineLearningContract\5.0.0.0\Windows.AI.MachineLearning.MachineLearningContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.AI.MachineLearning.Preview.MachineLearningPreviewContract\2.0.0.0\Windows.AI.MachineLearning.Preview.MachineLearningPreviewContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.ActivatedEventsContract\1.0.0.0\Windows.ApplicationModel.Activation.ActivatedEventsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.ActivationCameraSettingsContract\1.0.0.0\Windows.ApplicationModel.Activation.ActivationCameraSettingsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.ContactActivatedEventsContract\1.0.0.0\Windows.ApplicationModel.Activation.ContactActivatedEventsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Activation.WebUISearchActivatedEventsContract\1.0.0.0\Windows.ApplicationModel.Activation.WebUISearchActivatedEventsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Background.BackgroundAlarmApplicationContract\1.0.0.0\Windows.ApplicationModel.Background.BackgroundAlarmApplicationContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.Background.CallsBackgroundContract\4.0.0.0\Windows.ApplicationModel.Calls.Background.CallsBackgroundContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.CallsPhoneContract\7.0.0.0\Windows.ApplicationModel.Calls.CallsPhoneContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.CallsVoipContract\5.0.0.0\Windows.ApplicationModel.Calls.CallsVoipContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Calls.LockScreenCallContract\1.0.0.0\Windows.ApplicationModel.Calls.LockScreenCallContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.CommunicationBlocking.CommunicationBlockingContract\2.0.0.0\Windows.ApplicationModel.CommunicationBlocking.CommunicationBlockingContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.FullTrustAppContract\2.0.0.0\Windows.ApplicationModel.FullTrustAppContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Preview.InkWorkspace.PreviewInkWorkspaceContract\1.0.0.0\Windows.ApplicationModel.Preview.InkWorkspace.PreviewInkWorkspaceContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Preview.Notes.PreviewNotesContract\2.0.0.0\Windows.ApplicationModel.Preview.Notes.PreviewNotesContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Preview.StartupAppsPreviewContract\1.0.0.0\Windows.ApplicationModel.Preview.StartupAppsPreviewContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Resources.Management.ResourceIndexerContract\2.0.0.0\Windows.ApplicationModel.Resources.Management.ResourceIndexerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Search.Core.SearchCoreContract\1.0.0.0\Windows.ApplicationModel.Search.Core.SearchCoreContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Search.SearchContract\1.0.0.0\Windows.ApplicationModel.Search.SearchContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.SocialInfo.SocialInfoContract\2.0.0.0\Windows.ApplicationModel.SocialInfo.SocialInfoContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.StartupTaskContract\3.0.0.0\Windows.ApplicationModel.StartupTaskContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.ApplicationModel.Wallet.WalletContract\2.0.0.0\Windows.ApplicationModel.Wallet.WalletContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Custom.CustomDeviceContract\1.0.0.0\Windows.Devices.Custom.CustomDeviceContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.DevicesLowLevelContract\3.0.0.0\Windows.Devices.DevicesLowLevelContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Portable.PortableDeviceContract\1.0.0.0\Windows.Devices.Portable.PortableDeviceContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Power.PowerGridApiContract\1.0.0.0\Windows.Devices.Power.PowerGridApiContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Printers.Extensions.ExtensionsContract\2.0.0.0\Windows.Devices.Printers.Extensions.ExtensionsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Printers.PrintersContract\1.0.0.0\Windows.Devices.Printers.PrintersContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Scanners.ScannerDeviceContract\1.0.0.0\Windows.Devices.Scanners.ScannerDeviceContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.SmartCards.SmartCardBackgroundTriggerContract\3.0.0.0\Windows.Devices.SmartCards.SmartCardBackgroundTriggerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.SmartCards.SmartCardEmulatorContract\6.0.0.0\Windows.Devices.SmartCards.SmartCardEmulatorContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Devices.Sms.LegacySmsApiContract\1.0.0.0\Windows.Devices.Sms.LegacySmsApiContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Foundation.FoundationContract\4.0.0.0\Windows.Foundation.FoundationContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Foundation.UniversalApiContract\19.0.0.0\Windows.Foundation.UniversalApiContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.Input.GamingInputPreviewContract\2.0.0.0\Windows.Gaming.Input.GamingInputPreviewContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.Preview.GamesEnumerationContract\2.0.0.0\Windows.Gaming.Preview.GamesEnumerationContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.UI.GameChatOverlayContract\1.0.0.0\Windows.Gaming.UI.GameChatOverlayContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.UI.GamingUIProviderContract\1.0.0.0\Windows.Gaming.UI.GamingUIProviderContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Gaming.XboxLive.StorageApiContract\1.0.0.0\Windows.Gaming.XboxLive.StorageApiContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Globalization.GlobalizationJapanesePhoneticAnalyzerContract\1.0.0.0\Windows.Globalization.GlobalizationJapanesePhoneticAnalyzerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Graphics.Printing3D.Printing3DContract\4.0.0.0\Windows.Graphics.Printing3D.Printing3DContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Deployment.Preview.DeploymentPreviewContract\1.0.0.0\Windows.Management.Deployment.Preview.DeploymentPreviewContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Deployment.SharedPackageContainerContract\1.0.0.0\Windows.Management.Deployment.SharedPackageContainerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Update.WindowsUpdateContract\2.1.0.0\Windows.Management.Update.WindowsUpdateContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Management.Workplace.WorkplaceSettingsContract\1.0.0.0\Windows.Management.Workplace.WorkplaceSettingsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.AppBroadcasting.AppBroadcastingContract\1.0.0.0\Windows.Media.AppBroadcasting.AppBroadcastingContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.AppRecording.AppRecordingContract\1.0.0.0\Windows.Media.AppRecording.AppRecordingContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.AppBroadcastContract\2.0.0.0\Windows.Media.Capture.AppBroadcastContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.AppCaptureContract\4.0.0.0\Windows.Media.Capture.AppCaptureContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.AppCaptureMetadataContract\1.0.0.0\Windows.Media.Capture.AppCaptureMetadataContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.CameraCaptureUIContract\1.0.0.0\Windows.Media.Capture.CameraCaptureUIContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Capture.GameBarContract\1.0.0.0\Windows.Media.Capture.GameBarContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Devices.CallControlContract\1.0.0.0\Windows.Media.Devices.CallControlContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.MediaControlContract\1.0.0.0\Windows.Media.MediaControlContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Playlists.PlaylistsContract\1.0.0.0\Windows.Media.Playlists.PlaylistsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Media.Protection.ProtectionRenewalContract\1.0.0.0\Windows.Media.Protection.ProtectionRenewalContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.Connectivity.WwanContract\3.0.0.0\Windows.Networking.Connectivity.WwanContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.NetworkOperators.LegacyNetworkOperatorsContract\1.0.0.0\Windows.Networking.NetworkOperators.LegacyNetworkOperatorsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.Sockets.ControlChannelTriggerContract\3.0.0.0\Windows.Networking.Sockets.ControlChannelTriggerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Networking.XboxLive.XboxLiveSecureSocketsContract\1.0.0.0\Windows.Networking.XboxLive.XboxLiveSecureSocketsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Perception.Automation.Core.PerceptionAutomationCoreContract\1.0.0.0\Windows.Perception.Automation.Core.PerceptionAutomationCoreContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Security.EnterpriseData.EnterpriseDataContract\5.0.0.0\Windows.Security.EnterpriseData.EnterpriseDataContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Security.ExchangeActiveSyncProvisioning.EasContract\1.0.0.0\Windows.Security.ExchangeActiveSyncProvisioning.EasContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Security.Isolation.Isolatedwindowsenvironmentcontract\5.0.0.0\Windows.Security.Isolation.Isolatedwindowsenvironmentcontract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.Maps.GuidanceContract\3.0.0.0\Windows.Services.Maps.GuidanceContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.Maps.LocalSearchContract\4.0.0.0\Windows.Services.Maps.LocalSearchContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.Store.StoreContract\4.0.0.0\Windows.Services.Store.StoreContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Services.TargetedContent.TargetedContentContract\1.0.0.0\Windows.Services.TargetedContent.TargetedContentContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Storage.Provider.CloudFilesContract\7.0.0.0\Windows.Storage.Provider.CloudFilesContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Power.Thermal.PowerThermalApiContract\1.0.0.0\Windows.System.Power.Thermal.PowerThermalApiContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\windows.system.profile.platformautomaticappsignincontract\1.0.0.0\windows.system.profile.platformautomaticappsignincontract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.ProfileHardwareTokenContract\1.0.0.0\Windows.System.Profile.ProfileHardwareTokenContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.ProfileRetailInfoContract\1.0.0.0\Windows.System.Profile.ProfileRetailInfoContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.ProfileSharedModeContract\2.0.0.0\Windows.System.Profile.ProfileSharedModeContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.Profile.SystemManufacturers.SystemManufacturersContract\3.0.0.0\Windows.System.Profile.SystemManufacturers.SystemManufacturersContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.SystemManagementContract\7.0.0.0\Windows.System.SystemManagementContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.UserProfile.UserProfileContract\2.0.0.0\Windows.System.UserProfile.UserProfileContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.System.UserProfile.UserProfileLockScreenContract\1.0.0.0\Windows.System.UserProfile.UserProfileLockScreenContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.ApplicationSettings.ApplicationsSettingsContract\1.0.0.0\Windows.UI.ApplicationSettings.ApplicationsSettingsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Core.AnimationMetrics.AnimationMetricsContract\1.0.0.0\Windows.UI.Core.AnimationMetrics.AnimationMetricsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Core.CoreWindowDialogsContract\1.0.0.0\Windows.UI.Core.CoreWindowDialogsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Input.Preview.Text.PreviewTextContract\1.0.0.0\Windows.UI.Input.Preview.Text.PreviewTextContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.CompanionWindows.CompanionWindowsContract\1.0.0.0\Windows.UI.Shell.CompanionWindows.CompanionWindowsContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.SecurityAppManagerContract\1.0.0.0\Windows.UI.Shell.SecurityAppManagerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.Tasks.AppTaskContract\2.0.0.0\Windows.UI.Shell.Tasks.AppTaskContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Shell.WindowTabManagerContract\1.0.0.0\Windows.UI.Shell.WindowTabManagerContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.UIAutomation.UIAutomationContract\2.0.0.0\Windows.UI.UIAutomation.UIAutomationContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.ViewManagement.ViewManagementViewScalingContract\1.0.0.0\Windows.UI.ViewManagement.ViewManagementViewScalingContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Xaml.Core.Direct.XamlDirectContract\5.0.0.0\Windows.UI.Xaml.Core.Direct.XamlDirectContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.UI.Xaml.Hosting.HostingContract\5.0.0.0\Windows.UI.Xaml.Hosting.HostingContract.winmd;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0\Windows.Web.Http.Diagnostics.HttpDiagnosticsContract\2.0.0.0\Windows.Web.Http.Diagnostics.HttpDiagnosticsContract.winmd
+[   +5 ms] CppWinRTMakePlatformProjection:
+[        ] 해당 입력 파일과 비교하여 출력 파일이 모두 최신 파일이므로 "CppWinRTMakePlatformProjection" 대상을 건너뜁니다.
+[   +1 ms] CppWinRTMakeComponentProjection:
+[        ] 해당 입력 파일과 비교하여 출력 파일이 모두 최신 파일이므로 "CppWinRTMakeComponentProjection" 대상을 건너뜁니다.
+[  +23 ms] ComputeStdModulesCompileInputs:
+[        ]   라이브러리 'microsoft/STL'에 대한 데이터를 제공하는 라이브러리 매니페스트 파일 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.50.35717\modules\modules.json'을(를) 읽는 중입니다.
+[        ]   이 프로젝트로 빌드할 라이브러리 'microsoft/STL'의 모듈 원본 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.50.35717\modules\std.ixx'을(를) 추가하는 중입니다.
+[        ]   이 프로젝트로 빌드할 라이브러리 'microsoft/STL'의 모듈 원본 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.50.35717\modules\std.compat.ixx'을(를) 추가하는 중입니다.
+[  +21 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +6 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[        ]   flutter_tts_plugin.vcxproj -> C:\hpe\build\windows\x64\plugins\flutter_tts\Debug\flutter_tts_plugin.dll
+[   +6 ms] FinalizeBuildStatus:
+[        ]   "flutter_tts_plugin.dir\Debug\flutter_.F7DE5A44.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "flutter_tts_plugin.dir\Debug\flutter_.F7DE5A44.tlog\flutter_tts_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\flutter_tts\flutter_tts_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +27 ms] "C:\hpe\build\windows\x64\ALL_BUILD.vcxproj"(3) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\flutter\flutter_wrapper_app.vcxproj"(10)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +3 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "flutter_wrapper_app.dir\Debug\flutter_.FFC4FAB0.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "flutter_wrapper_app.dir\Debug\flutter_.FFC4FAB0.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +1 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[   +8 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +4 ms] Lib:
+[        ]   모든 출력이 최신 상태입니다.
+[        ]   flutter_wrapper_app.vcxproj -> C:\hpe\build\windows\x64\flutter\Debug\flutter_wrapper_app.lib
+[   +7 ms] FinalizeBuildStatus:
+[        ]   "flutter_wrapper_app.dir\Debug\flutter_.FFC4FAB0.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "flutter_wrapper_app.dir\Debug\flutter_.FFC4FAB0.tlog\flutter_wrapper_app.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\flutter\flutter_wrapper_app.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +29 ms] "C:\hpe\build\windows\x64\ALL_BUILD.vcxproj"(3) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\gal\gal_plugin.vcxproj"(11)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +3 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "gal_plugin.dir\Debug\gal_plugin.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "gal_plugin.dir\Debug\gal_plugin.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +1 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[   +3 ms] ComputeStdModulesCompileInputs:
+[        ]   라이브러리 'microsoft/STL'에 대한 데이터를 제공하는 라이브러리 매니페스트 파일 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.50.35717\modules\modules.json'을(를) 읽는 중입니다.
+[        ]   이 프로젝트로 빌드할 라이브러리 'microsoft/STL'의 모듈 원본 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.50.35717\modules\std.ixx'을(를) 추가하는 중입니다.
+[        ]   이 프로젝트로 빌드할 라이브러리 'microsoft/STL'의 모듈 원본 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.50.35717\modules\std.compat.ixx'을(를) 추가하는 중입니다.
+[   +9 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +8 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[        ]   gal_plugin.vcxproj -> C:\hpe\build\windows\x64\plugins\gal\Debug\gal_plugin.dll
+[  +13 ms] FinalizeBuildStatus:
+[        ]   "gal_plugin.dir\Debug\gal_plugin.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "gal_plugin.dir\Debug\gal_plugin.tlog\gal_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\gal\gal_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +52 ms] "C:\hpe\build\windows\x64\ALL_BUILD.vcxproj"(3) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\runner\hpe.vcxproj"(12)을(를) 빌드하고 있습니다(기본 대상).
+[        ] "C:\hpe\build\windows\x64\runner\hpe.vcxproj"(12) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\printing\printing_plugin.vcxproj"(13)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +3 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "printing_plugin.dir\Debug\printing_plugin.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "printing_plugin.dir\Debug\printing_plugin.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[  +29 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +6 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[   +1 ms]   printing_plugin.vcxproj -> C:\hpe\build\windows\x64\plugins\printing\Debug\printing_plugin.dll
+[   +6 ms] FinalizeBuildStatus:
+[        ]   "printing_plugin.dir\Debug\printing_plugin.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "printing_plugin.dir\Debug\printing_plugin.tlog\printing_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\printing\printing_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +27 ms] "C:\hpe\build\windows\x64\runner\hpe.vcxproj"(12) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\screen_retriever_windows\screen_retriever_windows_plugin.vcxproj"(14)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +9 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "screen_retriever_windows_plugin.dir\Debug\screen_r.FBF6B483.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "screen_retriever_windows_plugin.dir\Debug\screen_r.FBF6B483.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[   +8 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +6 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[        ]   screen_retriever_windows_plugin.vcxproj -> C:\hpe\build\windows\x64\plugins\screen_retriever_windows\Debug\screen_retriever_windows_plugin.dll
+[   +6 ms] FinalizeBuildStatus:
+[        ]   "screen_retriever_windows_plugin.dir\Debug\screen_r.FBF6B483.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "screen_retriever_windows_plugin.dir\Debug\screen_r.FBF6B483.tlog\screen_retriever_windows_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\screen_retriever_windows\screen_retriever_windows_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +28 ms] "C:\hpe\build\windows\x64\runner\hpe.vcxproj"(12) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\share_plus\share_plus_plugin.vcxproj"(15)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +4 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "share_plus_plugin.dir\Debug\share_pl.B850C3D8.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "share_plus_plugin.dir\Debug\share_pl.B850C3D8.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[   +8 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +8 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[        ]   share_plus_plugin.vcxproj -> C:\hpe\build\windows\x64\plugins\share_plus\Debug\share_plus_plugin.dll
+[   +6 ms] FinalizeBuildStatus:
+[        ]   "share_plus_plugin.dir\Debug\share_pl.B850C3D8.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "share_plus_plugin.dir\Debug\share_pl.B850C3D8.tlog\share_plus_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\share_plus\share_plus_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +30 ms] "C:\hpe\build\windows\x64\runner\hpe.vcxproj"(12) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\speech_to_text_windows\speech_to_text_windows_plugin.vcxproj"(16)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +3 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "speech_to_text_windows_plugin.dir\Debug\speech_t.F08F5742.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "speech_to_text_windows_plugin.dir\Debug\speech_t.F08F5742.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[   +9 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +6 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[        ]   speech_to_text_windows_plugin.vcxproj -> C:\hpe\build\windows\x64\plugins\speech_to_text_windows\Debug\speech_to_text_windows_plugin.dll
+[   +6 ms] FinalizeBuildStatus:
+[        ]   "speech_to_text_windows_plugin.dir\Debug\speech_t.F08F5742.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "speech_to_text_windows_plugin.dir\Debug\speech_t.F08F5742.tlog\speech_to_text_windows_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\speech_to_text_windows\speech_to_text_windows_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +50 ms] "C:\hpe\build\windows\x64\runner\hpe.vcxproj"(12) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\sqlite3_flutter_libs\sqlite3_flutter_libs_plugin.vcxproj"(17)을(를) 빌드하고 있습니다(기본 대상).
+[        ] "C:\hpe\build\windows\x64\plugins\sqlite3_flutter_libs\sqlite3_flutter_libs_plugin.vcxproj"(17) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\sqlite3_flutter_libs\sqlite3.vcxproj"(18)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +3 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "sqlite3.dir\Debug\sqlite3.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "sqlite3.dir\Debug\sqlite3.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +3 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[  +52 ms]   Building Custom Rule C:/hpe/windows/flutter/ephemeral/.plugin_symlinks/sqlite3_flutter_libs/windows/CMakeLists.txt
+[  +54 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +5 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[   +2 ms]   sqlite3.vcxproj -> C:\hpe\build\windows\x64\plugins\sqlite3_flutter_libs\Debug\sqlite3.dll
+[   +5 ms] FinalizeBuildStatus:
+[        ]   "sqlite3.dir\Debug\sqlite3.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "sqlite3.dir\Debug\sqlite3.tlog\sqlite3.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\sqlite3_flutter_libs\sqlite3.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[   +6 ms] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +4 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "sqlite3_flutter_libs_plugin.dir\Debug\sqlite3_.571C5B88.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "sqlite3_flutter_libs_plugin.dir\Debug\sqlite3_.571C5B88.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[  +40 ms]   Building Custom Rule C:/hpe/windows/flutter/ephemeral/.plugin_symlinks/sqlite3_flutter_libs/windows/CMakeLists.txt
+[  +54 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +6 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[        ]   sqlite3_flutter_libs_plugin.vcxproj -> C:\hpe\build\windows\x64\plugins\sqlite3_flutter_libs\Debug\sqlite3_flutter_libs_plugin.dll
+[   +8 ms] FinalizeBuildStatus:
+[        ]   "sqlite3_flutter_libs_plugin.dir\Debug\sqlite3_.571C5B88.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "sqlite3_flutter_libs_plugin.dir\Debug\sqlite3_.571C5B88.tlog\sqlite3_flutter_libs_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\sqlite3_flutter_libs\sqlite3_flutter_libs_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +28 ms] "C:\hpe\build\windows\x64\runner\hpe.vcxproj"(12) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\url_launcher_windows\url_launcher_windows_plugin.vcxproj"(19)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +4 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "url_launcher_windows_plugin.dir\Debug\url_laun.3992AA65.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "url_launcher_windows_plugin.dir\Debug\url_laun.3992AA65.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[   +8 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +7 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[        ]   url_launcher_windows_plugin.vcxproj -> C:\hpe\build\windows\x64\plugins\url_launcher_windows\Debug\url_launcher_windows_plugin.dll
+[   +8 ms] FinalizeBuildStatus:
+[        ]   "url_launcher_windows_plugin.dir\Debug\url_laun.3992AA65.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "url_launcher_windows_plugin.dir\Debug\url_laun.3992AA65.tlog\url_launcher_windows_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\url_launcher_windows\url_launcher_windows_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +29 ms] "C:\hpe\build\windows\x64\runner\hpe.vcxproj"(12) 프로젝트가 1 노드에서 "C:\hpe\build\windows\x64\plugins\window_manager\window_manager_plugin.vcxproj"(20)을(를) 빌드하고 있습니다(기본 대상).
+[        ] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +3 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "window_manager_plugin.dir\Debug\window_m.33B5DC06.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "window_manager_plugin.dir\Debug\window_m.33B5DC06.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +3 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[   +8 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +7 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[        ]   window_manager_plugin.vcxproj -> C:\hpe\build\windows\x64\plugins\window_manager\Debug\window_manager_plugin.dll
+[   +8 ms] FinalizeBuildStatus:
+[        ]   "window_manager_plugin.dir\Debug\window_m.33B5DC06.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "window_manager_plugin.dir\Debug\window_m.33B5DC06.tlog\window_manager_plugin.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\plugins\window_manager\window_manager_plugin.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[  +14 ms] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +3 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "hpe.dir\Debug\hpe.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "hpe.dir\Debug\hpe.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +3 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[  +12 ms] ComputeStdModulesCompileInputs:
+[        ]   라이브러리 'microsoft/STL'에 대한 데이터를 제공하는 라이브러리 매니페스트 파일 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.50.35717\modules\modules.json'을(를) 읽는 중입니다.
+[        ]   이 프로젝트로 빌드할 라이브러리 'microsoft/STL'의 모듈 원본 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.50.35717\modules\std.ixx'을(를) 추가하는 중입니다.
+[        ]   이 프로젝트로 빌드할 라이브러리 'microsoft/STL'의 모듈 원본 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.50.35717\modules\std.compat.ixx'을(를) 추가하는 중입니다.
+[  +16 ms] ClCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[   +6 ms] ResourceCompile:
+[        ]   모든 출력이 최신 상태입니다.
+[  +10 ms] Link:
+[        ]   모든 출력이 최신 상태입니다.
+[        ]   hpe.vcxproj -> C:\hpe\build\windows\x64\runner\Debug\hpe.exe
+[   +8 ms] _CopyOutOfDateSourceItemsToOutputDirectoryAlways:
+[        ]   "C:\hpe\build\windows\x64\packages\Microsoft.Web.WebView2\build\native\x64\WebView2Loader.dll"에서 "C:\hpe\build\windows\x64\runner\Debug\WebView2Loader.dll"(으)로 파일을 복사하고 있습니다.
+[   +2 ms] FinalizeBuildStatus:
+[        ]   "hpe.dir\Debug\hpe.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "hpe.dir\Debug\hpe.tlog\hpe.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\runner\hpe.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[   +8 ms] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[   +3 ms] InitializeBuildStatus:
+[        ]   "AlwaysCreate"이(가) 지정되었기 때문에 "x64\Debug\ALL_BUILD\ALL_BUILD.tlog\unsuccessfulbuild"을(를) 만들고 있습니다.
+[        ]   "x64\Debug\ALL_BUILD\ALL_BUILD.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[   +2 ms] CustomBuild:
+[        ]   모든 출력이 최신 상태입니다.
+[  +13 ms] FinalizeBuildStatus:
+[        ]   "x64\Debug\ALL_BUILD\ALL_BUILD.tlog\unsuccessfulbuild" 파일을 삭제하고 있습니다.
+[        ]   "x64\Debug\ALL_BUILD\ALL_BUILD.tlog\ALL_BUILD.lastbuildstate"에 연결(touching)하고 있습니다.
+[        ] "C:\hpe\build\windows\x64\ALL_BUILD.vcxproj" 프로젝트를 빌드했습니다(기본 대상).
+[   +4 ms] PrepareForBuild:
+[        ]   구조적 출력을 사용할 수 있습니다. 컴파일러 진단의 서식은 오류 계층 구조를 반영합니다. 자세한 내용은 https://aka.ms/cpp/structured-output을 참조하세요.
+[  +20 ms] InitializeBuildStatus:
+[        ]   "x64\Debug\INSTALL\INSTALL.tlog\unsuccessfulbuild"에 연결(touching)하고 있습니다.
+[  +41 ms] CustomBuild:
+[        ]   1>
+[  +15 ms] PostBuildEvent:
+[        ]   setlocal
+[        ]   "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -DBUILD_TYPE=Debug -P cmake_install.cmake
+[        ]   if %errorlevel% neq 0 goto :cmEnd
+[        ]   :cmEnd
+[        ]   endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+[        ]   :cmErrorLevel
+[        ]   exit /b %1
+[        ]   :cmDone
+[        ]   if %errorlevel% neq 0 goto :VCEnd
+[        ]   :VCEnd
+[  +65 ms]   -- Install configuration: "Debug"
+[   +7 ms]   CMake Error at cmake_install.cmake:110 (file):
+[        ]     file cannot create directory: C:/Program Files/hpe.  Maybe need
+[        ]     administrative privileges.
+[        ] "C:\hpe\build\windows\x64\INSTALL.vcxproj" 프로젝트를 빌드했습니다(기본 대상). - 실패
+[        ] 빌드하지 못했습니다.
+[        ] "C:\hpe\build\windows\x64\INSTALL.vcxproj"(기본 대상)(1)->
+[        ] (PostBuildEvent 대상) -> 
+[        ]     경고 0개
+[        ]     오류 1개
+[        ] 경과 시간: 00:00:15.32
+[  +25 ms] Building Windows application... (completed in 19.3s)
+[        ] "flutter windows" took 20,321ms.
+[        ] Running 1 shutdown hook
+[        ] Shutdown hooks complete
+[ +262 ms] exiting with code 1

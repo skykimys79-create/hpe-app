@@ -1,0 +1,303 @@
+Analyzing hpe...                                                
+
+warning - Unused import: 'package:hpe/providers/movement_analysis_provider.dart' - lib\main.dart:18:8 - unused_import
+warning - Unused import: 'package:flutter/foundation.dart' - lib\models\gait_analysis_result.dart:2:8 - unused_import
+warning - Unused import: 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart' - lib\models\golf_analysis_result.dart:2:8 - unused_import
+warning - Unused import: 'dart:math' - lib\models\movement_cycle_result.dart:2:8 - unused_import
+warning - Unused import: 'package:flutter/foundation.dart' - lib\models\static_analysis_result.dart:2:8 - unused_import
+warning - Unused import: 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart' - lib\providers\analysis_provider.dart:5:8 - unused_import
+warning - Unused import: 'dart:ui' - lib\screens\analysis\scoliosis\pose_painter_scoliosis.dart:6:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\analysis\scoliosis\pose_painter_scoliosis.dart:176:27 - deprecated_member_use
+   info - The variable name 'eshaR_Y' isn't a lowerCamelCase identifier - lib\screens\analysis\scoliosis\pose_painter_scoliosis.dart:355:19 - non_constant_identifier_names
+   info - The variable name 'eshaL_Y' isn't a lowerCamelCase identifier - lib\screens\analysis\scoliosis\pose_painter_scoliosis.dart:356:19 - non_constant_identifier_names
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\analysis\scoliosis\pose_painter_scoliosis.dart:358:172 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\analysis\scoliosis\pose_painter_scoliosis.dart:359:172 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\analysis\scoliosis\pose_painter_scoliosis.dart:466:54 - deprecated_member_use
+   info - The import of 'package:flutter/foundation.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' - lib\screens\analysis_screen.dart:7:8 - unnecessary_import
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\analysis_screen.dart:197:30 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\analysis_screen.dart:552:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\analysis_screen.dart:557:53 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\analysis_screen.dart:614:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\analysis_screen.dart:675:51 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\analysis_screen.dart:777:19 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\analysis_screen.dart:778:19 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\analysis_screen.dart:787:19 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\analysis_screen.dart:788:19 - deprecated_member_use
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\screens\app_settings_screen.dart:399:19 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\body_part_disease_screen.dart:91:46 - deprecated_member_use
+   info - Type could be non-nullable - lib\screens\camera_screen.dart:120:29 - unnecessary_nullable_for_final_variable_declarations
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\camera_screen.dart:527:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\camera_screen.dart:557:92 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\camera_screen.dart:642:39 - deprecated_member_use
+warning - Unused import: 'package:hpe/services/pose_detection/pose_types.dart' - lib\screens\desktop\desktop_analysis_screen.dart:18:8 - unused_import
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre - lib\screens\desktop\desktop_analysis_screen.dart:618:7 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\desktop\desktop_analysis_screen.dart:810:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\desktop\desktop_main_screen.dart:115:28 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\desktop\desktop_main_screen.dart:116:26 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps - lib\screens\diy_exercise_creation_screen.dart:119:60 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\diy_exercise_creation_screen.dart:367:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\diy_exercise_creation_screen.dart:489:43 - deprecated_member_use
+   info - The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/services.dart' - lib\screens\edit_image_screen.dart:4:8 - unnecessary_import
+warning - Unused import: 'package:hpe/models/analysis_result.dart' - lib\screens\edit_image_screen.dart:11:8 - unused_import
+   info - Statements in an if should be enclosed in a block - lib\screens\edit_image_screen.dart:666:20 - curly_braces_in_flow_control_structures
+   info - Don't use 'BuildContext's across async gaps - lib\screens\edit_image_screen.dart:683:62 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\edit_image_screen.dart:703:45 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\edit_image_screen.dart:825:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\edit_image_screen.dart:831:41 - deprecated_member_use
+warning - Unused import: 'dart:io' - lib\screens\exercise_detail_screen.dart:4:8 - unused_import
+warning - Unused import: 'package:hpe/utils/exercise_helper.dart' - lib\screens\exercise_detail_screen.dart:11:8 - unused_import
+   info - Statements in an if should be enclosed in a block - lib\screens\exercise_detail_screen.dart:647:40 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\exercise_detail_screen.dart:868:30 - curly_braces_in_flow_control_structures
+   info - Don't invoke 'print' in production code - lib\screens\exercise_detail_screen.dart:941:9 - avoid_print
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\exercise_detail_screen.dart:1034:37 - deprecated_member_use
+warning - The left operand can't be null, so the right operand is never executed - lib\screens\exercise_detail_screen.dart:1162:48 - dead_null_aware_expression
+warning - The left operand can't be null, so the right operand is never executed - lib\screens\exercise_detail_screen.dart:1176:50 - dead_null_aware_expression
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\exercise_detail_screen.dart:1386:34 - deprecated_member_use
+   info - Statements in an if should be enclosed in a block - lib\screens\exercise_detail_screen.dart:1430:53 - curly_braces_in_flow_control_structures
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\exercise_detail_screen.dart:1469:47 - deprecated_member_use
+   info - The imported package 'collection' isn't a dependency of the importing package - lib\screens\gait_analysis_screen.dart:5:8 - depend_on_referenced_packages
+   info - Statements in an if should be enclosed in a block - lib\screens\gait_analysis_screen.dart:325:47 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\gait_analysis_screen.dart:326:54 - curly_braces_in_flow_control_structures
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\gait_analysis_screen.dart:356:30 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\gait_analysis_screen.dart:442:53 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\gait_analysis_screen.dart:447:59 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\gait_analysis_screen.dart:537:41 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\gait_analysis_screen.dart:704:19 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\gait_analysis_screen.dart:705:19 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\gait_analysis_screen.dart:714:19 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\gait_analysis_screen.dart:715:19 - deprecated_member_use
+   info - The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/services.dart' - lib\screens\gait_result_screen.dart:4:8 - unnecessary_import
+   info - The imported package 'collection' isn't a dependency of the importing package - lib\screens\gait_result_screen.dart:5:8 - depend_on_referenced_packages
+warning - Unused import: 'package:printing/printing.dart' - lib\screens\gait_result_screen.dart:19:8 - unused_import
+   info - Constructors in '@immutable' classes should be declared as 'const' - lib\screens\gait_result_screen.dart:22:3 - prefer_const_constructors_in_immutables
+   info - Parameters ''x' and 'y'' could be super parameters - lib\screens\gait_result_screen.dart:22:3 - use_super_parameters
+   info - 'Share' is deprecated and shouldn't be used. Use SharePlus instead - lib\screens\gait_result_screen.dart:220:13 - deprecated_member_use
+   info - 'shareXFiles' is deprecated and shouldn't be used. Use SharePlus.instance.share() instead - lib\screens\gait_result_screen.dart:220:19 - deprecated_member_use
+warning - The declaration '_buildInfoRowPdf' isn't referenced - lib\screens\gait_result_screen.dart:431:15 - unused_element
+   info - 'Table.fromTextArray' is deprecated and shouldn't be used. Use TableHelper.fromTextArray() instead - lib\screens\gait_result_screen.dart:508:20 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\gait_result_screen.dart:633:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\gait_result_screen.dart:633:220 - deprecated_member_use
+warning - The declaration '_buildSummaryTab' isn't referenced - lib\screens\gait_result_screen.dart:638:10 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\gait_result_screen.dart:774:1459 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\gait_result_screen.dart:774:1685 - deprecated_member_use
+warning - Unused import: 'package:hpe/models/movement_analysis_result.dart' - lib\screens\golf_analysis_screen.dart:5:8 - unused_import
+warning - Unused import: 'package:hpe/providers/golf_settings_provider.dart' - lib\screens\golf_analysis_screen.dart:20:8 - unused_import
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\golf_analysis_screen.dart:252:30 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\golf_analysis_screen.dart:343:53 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\golf_analysis_screen.dart:348:59 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\golf_analysis_screen.dart:438:41 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\golf_analysis_screen.dart:617:19 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\golf_analysis_screen.dart:618:19 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\golf_analysis_screen.dart:627:19 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\golf_analysis_screen.dart:628:19 - deprecated_member_use
+warning - Unused import: 'package:printing/printing.dart' - lib\screens\golf_result_screen.dart:16:8 - unused_import
+   info - Constructors in '@immutable' classes should be declared as 'const' - lib\screens\golf_result_screen.dart:21:3 - prefer_const_constructors_in_immutables
+   info - Parameters ''x' and 'y'' could be super parameters - lib\screens\golf_result_screen.dart:21:3 - use_super_parameters
+   info - 'Share' is deprecated and shouldn't be used. Use SharePlus instead - lib\screens\golf_result_screen.dart:190:13 - deprecated_member_use
+   info - 'shareXFiles' is deprecated and shouldn't be used. Use SharePlus.instance.share() instead - lib\screens\golf_result_screen.dart:190:19 - deprecated_member_use
+   info - 'Table.fromTextArray' is deprecated and shouldn't be used. Use TableHelper.fromTextArray() instead - lib\screens\golf_result_screen.dart:346:7 - deprecated_member_use
+   info - 'Table.fromTextArray' is deprecated and shouldn't be used. Use TableHelper.fromTextArray() instead - lib\screens\golf_result_screen.dart:419:20 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\golf_result_screen.dart:492:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\golf_result_screen.dart:492:220 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\golf_result_screen.dart:591:1473 - deprecated_member_use
+   info - Use interpolation to compose strings and values - lib\screens\instruction_screen.dart:53:83 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values - lib\screens\instruction_screen.dart:53:127 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values - lib\screens\instruction_screen.dart:54:85 - prefer_interpolation_to_compose_strings
+   info - Use interpolation to compose strings and values - lib\screens\instruction_screen.dart:55:84 - prefer_interpolation_to_compose_strings
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\instruction_screen.dart:116:39 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\screens\landmark_edit_screen.dart:16:9 - use_super_parameters
+warning - The left operand can't be null, so the right operand is never executed - lib\screens\landmark_edit_screen.dart:71:61 - dead_null_aware_expression
+warning - The left operand can't be null, so the right operand is never executed - lib\screens\landmark_edit_screen.dart:72:68 - dead_null_aware_expression
+warning - The left operand can't be null, so the right operand is never executed - lib\screens\landmark_edit_screen.dart:73:62 - dead_null_aware_expression
+warning - The left operand can't be null, so the right operand is never executed - lib\screens\landmark_edit_screen.dart:74:63 - dead_null_aware_expression
+   info - 'scale' is deprecated and shouldn't be used. Use scaleByVector3, scaleByVector4, or scaleByDouble instead - lib\screens\landmark_edit_screen.dart:173:57 - deprecated_member_use
+   info - 'scale' is deprecated and shouldn't be used. Use scaleByVector3, scaleByVector4, or scaleByDouble instead - lib\screens\landmark_edit_screen.dart:180:57 - deprecated_member_use
+   info - 'translate' is deprecated and shouldn't be used. Use translateByVector3, translateByVector4, or translateByDouble instead - lib\screens\landmark_edit_screen.dart:190:19 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\landmark_edit_screen.dart:264:53 - deprecated_member_use
+   info - Statements in an if should be enclosed in a block - lib\screens\landmark_edit_screen.dart:571:32 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\landmark_edit_screen.dart:572:26 - curly_braces_in_flow_control_structures
+warning - The value of the local variable 'partKey' isn't used - lib\screens\main_screen.dart:421:11 - unused_local_variable
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\main_screen.dart:541:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\measurement_instruction_screen.dart:41:40 - deprecated_member_use
+warning - Unused import: 'package:hpe/models/movement_analysis_result.dart' - lib\screens\movement_analysis_screen.dart:5:8 - unused_import
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\movement_analysis_screen.dart:248:30 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\movement_analysis_screen.dart:339:53 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\movement_analysis_screen.dart:344:59 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\movement_analysis_screen.dart:435:51 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\movement_analysis_screen.dart:600:19 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\movement_analysis_screen.dart:601:19 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\movement_analysis_screen.dart:610:19 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\movement_analysis_screen.dart:611:19 - deprecated_member_use
+warning - Unused import: 'dart:ui' - lib\screens\movement_result_screen.dart:3:8 - unused_import
+   info - The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/services.dart' - lib\screens\movement_result_screen.dart:4:8 - unnecessary_import
+   info - The import of 'package:flutter/rendering.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' - lib\screens\movement_result_screen.dart:6:8 - unnecessary_import
+   info - The imported package 'collection' isn't a dependency of the importing package - lib\screens\movement_result_screen.dart:15:8 - depend_on_referenced_packages
+warning - Unused import: 'package:collection/collection.dart' - lib\screens\movement_result_screen.dart:15:8 - unused_import
+warning - Unused import: 'package:printing/printing.dart' - lib\screens\movement_result_screen.dart:19:8 - unused_import
+   info - Constructors in '@immutable' classes should be declared as 'const' - lib\screens\movement_result_screen.dart:22:3 - prefer_const_constructors_in_immutables
+   info - Parameters ''x' and 'y'' could be super parameters - lib\screens\movement_result_screen.dart:22:3 - use_super_parameters
+   info - 'Share' is deprecated and shouldn't be used. Use SharePlus instead - lib\screens\movement_result_screen.dart:304:13 - deprecated_member_use
+   info - 'shareXFiles' is deprecated and shouldn't be used. Use SharePlus.instance.share() instead - lib\screens\movement_result_screen.dart:304:19 - deprecated_member_use
+   info - 'Table.fromTextArray' is deprecated and shouldn't be used. Use TableHelper.fromTextArray() instead - lib\screens\movement_result_screen.dart:511:11 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\movement_result_screen.dart:757:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\movement_result_screen.dart:762:41 - deprecated_member_use
+   info - Unnecessary use of 'toList' in a spread - lib\screens\movement_result_screen.dart:906:14 - unnecessary_to_list_in_spreads
+   info - Unnecessary use of 'toList' in a spread - lib\screens\movement_result_screen.dart:986:14 - unnecessary_to_list_in_spreads
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\movement_result_screen.dart:1102:64 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps - lib\screens\mypage_screen.dart:216:28 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\mypage_screen.dart:379:35 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps - lib\screens\report_screen.dart:272:28 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\report_screen.dart:457:58 - deprecated_member_use
+warning - Unused import: 'package:hpe/screens/measurement_instruction_screen.dart' - lib\screens\setting_screen.dart:9:8 - unused_import
+warning - Unused import: 'package:hpe/screens/analysis_standards_screen.dart' - lib\screens\setting_screen.dart:13:8 - unused_import
+warning - Unused import: 'dart:ui' - lib\screens\static_result_screen.dart:2:8 - unused_import
+   info - The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/services.dart' - lib\screens\static_result_screen.dart:3:8 - unnecessary_import
+   info - The import of 'package:flutter/rendering.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' - lib\screens\static_result_screen.dart:5:8 - unnecessary_import
+warning - Unused import: 'package:printing/printing.dart' - lib\screens\static_result_screen.dart:20:8 - unused_import
+   info - Statements in an if should be enclosed in a block - lib\screens\static_result_screen.dart:99:25 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\static_result_screen.dart:100:31 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\static_result_screen.dart:109:25 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\static_result_screen.dart:110:31 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\static_result_screen.dart:122:23 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\static_result_screen.dart:123:29 - curly_braces_in_flow_control_structures
+warning - The operand can't be 'null', so the condition is always 'true' - lib\screens\static_result_screen.dart:188:13 - unnecessary_null_comparison
+   info - Statements in an if should be enclosed in a block - lib\screens\static_result_screen.dart:438:24 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\static_result_screen.dart:439:30 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\static_result_screen.dart:466:26 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\static_result_screen.dart:467:30 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\static_result_screen.dart:468:12 - curly_braces_in_flow_control_structures
+   info - 'Share' is deprecated and shouldn't be used. Use SharePlus instead - lib\screens\static_result_screen.dart:493:13 - deprecated_member_use
+   info - 'shareXFiles' is deprecated and shouldn't be used. Use SharePlus.instance.share() instead - lib\screens\static_result_screen.dart:493:19 - deprecated_member_use
+   info - Unnecessary use of string interpolation - lib\screens\static_result_screen.dart:649:43 - unnecessary_string_interpolations
+   info - 'Table.fromTextArray' is deprecated and shouldn't be used. Use TableHelper.fromTextArray() instead - lib\screens\static_result_screen.dart:663:19 - deprecated_member_use
+   info - 'Table.fromTextArray' is deprecated and shouldn't be used. Use TableHelper.fromTextArray() instead - lib\screens\static_result_screen.dart:682:11 - deprecated_member_use
+   info - 'Table.fromTextArray' is deprecated and shouldn't be used. Use TableHelper.fromTextArray() instead - lib\screens\static_result_screen.dart:743:21 - deprecated_member_use
+   info - Unnecessary use of string interpolation - lib\screens\static_result_screen.dart:760:43 - unnecessary_string_interpolations
+   info - 'Table.fromTextArray' is deprecated and shouldn't be used. Use TableHelper.fromTextArray() instead - lib\screens\static_result_screen.dart:809:19 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\static_result_screen.dart:850:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\static_result_screen.dart:850:220 - deprecated_member_use
+   info - Empty catch block - lib\screens\static_result_screen.dart:913:82 - empty_catches
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\static_result_screen.dart:916:186 - deprecated_member_use
+   info - Unnecessary use of 'toList' in a spread - lib\screens\static_result_screen.dart:932:12 - unnecessary_to_list_in_spreads
+   info - Unnecessary use of 'toList' in a spread - lib\screens\static_result_screen.dart:984:12 - unnecessary_to_list_in_spreads
+   info - 'MaterialStateProperty' is deprecated and shouldn't be used. Use WidgetStateProperty instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre - lib\screens\static_result_screen.dart:998:34 - deprecated_member_use
+   info - 'MaterialStateProperty' is deprecated and shouldn't be used. Use WidgetStateProperty instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre - lib\screens\static_result_screen.dart:1108:42 - deprecated_member_use
+   info - 'onPopInvoked' is deprecated and shouldn't be used. Use onPopInvokedWithResult instead. This feature was deprecated after v3.22.0-12.0.pre - lib\screens\update_screen.dart:39:7 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\screens\video_trimmer_screen.dart:9:9 - use_super_parameters
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\web\landing_screen.dart:233:35 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\services\database_service.dart:106:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\database_service.dart:109:9 - avoid_print
+warning - Unused import: 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart' - lib\services\diagnosis_service.dart:3:8 - unused_import
+   info - The constant name 'THRESHOLD_FEET_TURN_OUT' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:12:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_HEEL_RISE_RATIO' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:13:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_DORSIFLEXION_MIN' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:14:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_FPPA_VALGUS' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:15:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_SQUAT_DEPTH_MIN' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:16:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_TORSO_TIBIA_DIFF' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:17:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_SHOULDER_FLEXION_MIN' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:18:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_ASYMMETRY' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:19:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_LUMBAR_ARCH' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:22:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_LUMBAR_ROUND' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:23:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_PTA_ANTERIOR' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:26:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_PTA_POSTERIOR' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:27:23 - constant_identifier_names
+   info - The constant name 'THRESHOLD_SWAY_RATIO' isn't a lowerCamelCase identifier - lib\services\diagnosis_service.dart:28:23 - constant_identifier_names
+   info - Statements in an if should be enclosed in a block - lib\services\diagnosis_service.dart:82:23 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\services\diagnosis_service.dart:83:46 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\services\diagnosis_service.dart:84:10 - curly_braces_in_flow_control_structures
+warning - The value of the local variable 'oppositeSide' isn't used - lib\services\diagnosis_service.dart:644:13 - unused_local_variable
+   info - The variable name 'PatternCode' isn't a lowerCamelCase identifier - lib\services\exercise_data_service.dart:95:48 - non_constant_identifier_names
+   info - The imported package 'collection' isn't a dependency of the importing package - lib\services\gait_analyzer.dart:3:8 - depend_on_referenced_packages
+   info - Don't invoke 'print' in production code - lib\services\pose_detection\pose_service_desktop.dart:41:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\pose_detection\pose_service_desktop.dart:49:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\pose_detection\pose_service_desktop.dart:55:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\pose_detection\pose_service_desktop.dart:58:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\pose_detection\pose_service_desktop.dart:82:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\pose_detection\pose_service_desktop.dart:91:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\pose_detection\pose_service_desktop.dart:94:7 - avoid_print
+   info - Angle brackets will be interpreted as HTML - lib\services\pose_detection\pose_types.dart:78:48 - unintended_html_in_doc_comment
+   info - Don't invoke 'print' in production code - lib\services\subscription_service.dart:34:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\subscription_service.dart:46:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\subscription_service.dart:57:7 - avoid_print
+   info - The imported package 'collection' isn't a dependency of the importing package - lib\services\video_analysis_service.dart:5:8 - depend_on_referenced_packages
+warning - Unused import: 'package:collection/collection.dart' - lib\services\video_analysis_service.dart:5:8 - unused_import
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary - lib\services\video_analysis_service.dart:357:61 - invalid_null_aware_operator
+warning - The operand can't be 'null', so the condition is always 'true' - lib\services\video_analysis_service.dart:359:22 - unnecessary_null_comparison
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary - lib\services\video_analysis_service.dart:474:69 - invalid_null_aware_operator
+   info - The constant name 'P_PSIS' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:9:20 - constant_identifier_names
+   info - The constant name 'P_ASIS' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:10:20 - constant_identifier_names
+   info - The constant name 'P_C7' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:13:20 - constant_identifier_names
+   info - The constant name 'P_T12' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:14:20 - constant_identifier_names
+   info - The constant name 'P_L3' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:15:20 - constant_identifier_names
+   info - The constant name 'P_S1' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:16:20 - constant_identifier_names
+warning - The '!' will have no effect because the receiver can't be null - lib\utils\angle_calculator.dart:151:33 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null - lib\utils\angle_calculator.dart:153:38 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null - lib\utils\angle_calculator.dart:162:59 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null - lib\utils\angle_calculator.dart:163:33 - unnecessary_non_null_assertion
+   info - The variable name 'calculateEEA_eye' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:392:11 - non_constant_identifier_names
+   info - The variable name 'calculateAAA_auricle' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:393:11 - non_constant_identifier_names
+   info - The variable name 'calculateEEA_elbow' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:396:11 - non_constant_identifier_names
+   info - The variable name 'calculateAAA_ankle' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:400:11 - non_constant_identifier_names
+   info - The variable name 'calculateVA_norse' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:638:11 - non_constant_identifier_names
+warning - The '!' will have no effect because the receiver can't be null - lib\utils\angle_calculator.dart:663:37 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null - lib\utils\angle_calculator.dart:664:38 - unnecessary_non_null_assertion
+   info - The variable name 'calculateCustomTKA_Inclination' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:767:11 - non_constant_identifier_names
+   info - The variable name 'calculateCustomTKA_Curvature' isn't a lowerCamelCase identifier - lib\utils\angle_calculator.dart:788:11 - non_constant_identifier_names
+warning - This case is covered by the previous cases - lib\utils\exercise_helper.dart:47:7 - unreachable_switch_case
+   info - Angle brackets will be interpreted as HTML - lib\widgets\analysis_painter.dart:21:48 - unintended_html_in_doc_comment
+warning - The declaration '_getAngle' isn't referenced - lib\widgets\analysis_painter.dart:166:11 - unused_element
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:250:28 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:251:32 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:252:14 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:256:27 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:257:33 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:258:32 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:259:14 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:261:26 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:262:32 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:263:14 - curly_braces_in_flow_control_structures
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:533:55 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:534:57 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:536:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:573:32 - deprecated_member_use
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:602:23 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:603:27 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\analysis_painter.dart:604:12 - curly_braces_in_flow_control_structures
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:655:53 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:719:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:899:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:1099:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:1147:62 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:1225:66 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:1277:66 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:1380:28 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\analysis_painter.dart:1560:30 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\camera_guide_painter.dart:69:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\camera_guide_painter.dart:69:70 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\custom_analysis_painter.dart:264:66 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\custom_analysis_painter.dart:282:77 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\custom_analysis_painter.dart:357:67 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\custom_analysis_painter.dart:395:74 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\custom_analysis_painter.dart:412:68 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\custom_analysis_painter.dart:449:69 - deprecated_member_use
+   info - Statements in an if should be enclosed in a block - lib\widgets\custom_analysis_painter.dart:454:23 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\custom_analysis_painter.dart:455:27 - curly_braces_in_flow_control_structures
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\custom_analysis_painter.dart:473:75 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\custom_analysis_painter.dart:624:70 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\custom_analysis_painter.dart:630:34 - deprecated_member_use
+   info - Statements in an if should be enclosed in a block - lib\widgets\custom_analysis_painter.dart:648:27 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\custom_analysis_painter.dart:649:33 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\custom_analysis_painter.dart:650:32 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\widgets\custom_analysis_painter.dart:651:14 - curly_braces_in_flow_control_structures
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\diy_option_picker.dart:59:36 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\widgets\exercise_video_player.dart:19:9 - use_super_parameters
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\gait_pose_painter.dart:68:37 - deprecated_member_use
+warning - Unused import: 'dart:math' - lib\widgets\golf_pose_painter.dart:4:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\golf_pose_painter.dart:76:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\movement_pose_painter.dart:98:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\movement_pose_painter.dart:119:30 - deprecated_member_use
+warning - The '!' will have no effect because the receiver can't be null - lib\widgets\movement_pose_painter.dart:267:34 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null - lib\widgets\movement_pose_painter.dart:268:54 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null - lib\widgets\movement_pose_painter.dart:295:34 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null - lib\widgets\movement_pose_painter.dart:296:54 - unnecessary_non_null_assertion
+warning - Unused import: 'package:hpe/l10n/app_localizations.dart' - lib\widgets\premium_guard.dart:6:8 - unused_import
+
