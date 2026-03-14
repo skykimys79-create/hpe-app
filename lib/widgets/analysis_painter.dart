@@ -28,6 +28,13 @@ class AnalysisPainter extends CustomPainter {
   // 로고 이미지 필드 추가
   final ui.Image? logoImage;
 
+  /// 데스크톱 캔버스 축소 비율 보상용 (기본 1.0 = 모바일)
+  /// 값이 작을수록 (예: 0.3) 폰트를 더 크게 보상
+  final double displayScale;
+
+  /// 우측 뷰 강제 지정 (null이면 자동 감지)
+  final bool? forceRightSide;
+
   // 선으로 그려진 랜드마크만 추적하기 위한 Set
   final Set<PoseLandmarkType> _drawnLandmarks = {};
 
@@ -40,6 +47,8 @@ class AnalysisPainter extends CustomPainter {
     this.correctedLandmarks,
     this.showLabels = true,
     this.logoImage,
+    this.displayScale = 1.0,
+    this.forceRightSide,
   });
 
   // =============== 다국어 헬퍼 함수===============
@@ -252,8 +261,9 @@ class AnalysisPainter extends CustomPainter {
     final textColor = labelInfo['textColor'] as Color? ?? Colors.white;
     final extraInfo = labelInfo['extraInfo'] as String?;
 
-    final baseFontSize = math.min(imageSize.width, imageSize.height) / 40;
-    final fontSize = baseFontSize.clamp(10.0, 28.0);
+    final scaleFactor = displayScale < 1.0 ? displayScale : 1.0;
+    final baseFontSize = math.min(imageSize.width, imageSize.height) / 40 / scaleFactor;
+    final fontSize = baseFontSize.clamp(10.0, 80.0);
 
     String valueText;
 
@@ -1306,7 +1316,7 @@ class AnalysisPainter extends CustomPainter {
 
   void _drawPostureSide(Canvas canvas, Paint green, Paint orange,
       double leftLabelX, double rightLabelX) {
-    bool isRightSide = (_getOffset(PoseLandmarkType.leftShoulder) == null);
+    bool isRightSide = forceRightSide ?? (_getOffset(PoseLandmarkType.leftShoulder) == null);
 
     final eye =
         isRightSide ? PoseLandmarkType.rightEye : PoseLandmarkType.leftEye;
@@ -1709,7 +1719,7 @@ class AnalysisPainter extends CustomPainter {
 
   void _drawHeadneckSide(Canvas canvas, Paint purple, Paint red,
       double leftLabelX, double rightLabelX) {
-    bool isRight = (_getOffset(PoseLandmarkType.leftEar) == null);
+    bool isRight = forceRightSide ?? (_getOffset(PoseLandmarkType.leftEar) == null);
     final ear = isRight ? PoseLandmarkType.rightEar : PoseLandmarkType.leftEar;
     final shoulder = isRight
         ? PoseLandmarkType.rightShoulder
@@ -2562,7 +2572,7 @@ class AnalysisPainter extends CustomPainter {
 
   void _drawSquatSide(
       Canvas canvas, Paint purple, double leftLabelX, double rightLabelX) {
-    bool isRight = (_getOffset(PoseLandmarkType.leftAnkle) == null);
+    bool isRight = forceRightSide ?? (_getOffset(PoseLandmarkType.leftAnkle) == null);
     final wrist =
         isRight ? PoseLandmarkType.rightWrist : PoseLandmarkType.leftWrist;
     final elbow =
@@ -2579,7 +2589,7 @@ class AnalysisPainter extends CustomPainter {
         ? PoseLandmarkType.rightFootIndex
         : PoseLandmarkType.leftFootIndex;
 
-    bool isRightSide = (_getOffset(PoseLandmarkType.leftAnkle) == null);
+    bool isRightSide = forceRightSide ?? (_getOffset(PoseLandmarkType.leftAnkle) == null);
     final s = isRightSide
         ? PoseLandmarkType.rightShoulder
         : PoseLandmarkType.leftShoulder;

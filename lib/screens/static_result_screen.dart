@@ -1,8 +1,11 @@
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:hpe/models/analysis_result.dart';
 import 'package:hpe/models/static_analysis_result.dart';
 import 'package:hpe/models/squat_analysis_result.dart';
@@ -10,6 +13,7 @@ import 'package:hpe/l10n/app_localizations.dart';
 import 'package:hpe/services/diagnosis_service.dart';
 import 'package:hpe/screens/exercise_list_screen.dart';
 import 'package:hpe/services/exercise_data_service.dart';
+import 'package:hpe/widgets/movement_pose_painter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:intl/intl.dart';
@@ -34,6 +38,10 @@ class _StaticResultScreenState extends State<StaticResultScreen>
   late final TabController _tabController;
   final ExerciseDataService _exerciseDataService = ExerciseDataService();
   bool _isProcessing = false;
+
+  // 분석방향 탭 좌/우 네비게이션
+  late final PageController _viewPageController;
+  int _currentViewPage = 0;
 
   late final Map<String, double?> _allAngles;
   List<dynamic> _diagnoses = [];
@@ -133,6 +141,7 @@ class _StaticResultScreenState extends State<StaticResultScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
+    _viewPageController = PageController();
 
     _allAngles = {};
     for (var viewData in widget.result.viewDataList) {
@@ -157,6 +166,7 @@ class _StaticResultScreenState extends State<StaticResultScreen>
   @override
   void dispose() {
     _tabController.dispose();
+    _viewPageController.dispose();
     super.dispose();
   }
 
@@ -504,19 +514,23 @@ class _StaticResultScreenState extends State<StaticResultScreen>
       final l10n = AppLocalizations.of(context)!;
       final localizedTitle = _getLocalizedAnalysisTitle(l10n);
       final pdfPath = await _generatePdf(localizedTitle);
-      final fileName = pdfPath.split(Platform.pathSeparator).last;
+      final fileName = pdfPath.replaceAll('\\', '/').split('/').last;
       Directory? directory;
-      if (Platform.isAndroid) {
+      if (Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
+        // 데스크톱: Downloads 폴더에 저장
+        directory = await getDownloadsDirectory();
+      } else if (Platform.isAndroid) {
         directory = Directory('/storage/emulated/0/Download');
         if (!await directory.exists()) {
           try { directory = await getDownloadsDirectory(); } catch(e) { directory = await getExternalStorageDirectory(); }
         }
-      } else if (Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
-        try { directory = await getDownloadsDirectory(); } catch (e) { directory = await getApplicationDocumentsDirectory(); }
       } else {
         directory = await getApplicationDocumentsDirectory();
       }
       if (directory != null) {
+        if (!await directory.exists()) {
+          await directory.create(recursive: true);
+        }
         final savePath = '${directory.path}/$fileName';
         await File(pdfPath).copy(savePath);
         if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.pdfSaved(savePath)), duration: const Duration(seconds: 4), action: SnackBarAction(label: 'OK', onPressed: () {})));
@@ -539,6 +553,7 @@ class _StaticResultScreenState extends State<StaticResultScreen>
             ? l10n.genderMale
             : l10n.genderFemale;
     final pdf = pw.Document();
+    final pdfDoc = pdf.document; // PdfDocument 참조 (PdfFont 생성용)
     final fontData = await rootBundle.load("assets/fonts/NanumGothicRegular.ttf");
     final ttf = pw.Font.ttf(fontData);
     final theme = pw.ThemeData.withFont(base: ttf, bold: ttf, icons: ttf);
@@ -606,7 +621,7 @@ class _StaticResultScreenState extends State<StaticResultScreen>
           header: (pw.Context context) => _buildPdfHeader(context, theme, l10n, localizedTitle, qrCodeImage, genderDisplay),
           footer: (pw.Context context) => _buildPdfFooter(context, theme),
           build: (pw.Context context) {
-            return _buildPdfKeyFramesWidgets(viewImages, l10n, ttf);
+            return _buildPdfKeyFramesWidgets(viewImages, l10n, ttf, pdfDoc);
           },
         ),
       );
@@ -758,7 +773,7 @@ class _StaticResultScreenState extends State<StaticResultScreen>
     return widgets;
   }
 
-  List<pw.Widget> _buildPdfKeyFramesWidgets(Map<String, pw.ImageProvider?> viewImages, AppLocalizations l10n, pw.Font ttf) {
+  List<pw.Widget> _buildPdfKeyFramesWidgets(Map<String, pw.ImageProvider?> viewImages, AppLocalizations l10n, pw.Font ttf, PdfDocument pdfDoc) {
     final List<pw.Widget> widgets = [];
     widgets.add(pw.Header(level: 1, text: '${l10n.analyzedViews}'));
 
@@ -836,6 +851,130 @@ class _StaticResultScreenState extends State<StaticResultScreen>
     return widgets;
   }
 
+  // ── 정적 분석 PDF skeleton 오버레이 (점, 선, arc, 수치라벨) ─────────
+  void _drawStaticPdfSkeleton(
+    PdfGraphics canvas, PdfPoint size,
+    Map<int, Offset> landmarks, Map<String, double?> angles,
+    double imgPixelW, double imgPixelH,
+    PdfDocument pdfDoc,
+  ) {
+    final double w = size.x;
+    final double h = size.y;
+    final double scaleX = w / imgPixelW;
+    final double scaleY = h / imgPixelH;
+    PdfPoint toPdf(Offset o) => PdfPoint(o.dx * scaleX, h - o.dy * scaleY);
+    Offset? getOff(int index) => landmarks[index];
+    final allDots = <PdfPoint>{};
+    final double lineWidth = max(1.2, w / 150);
+    final double dotRadius = max(2.0, w / 100);
+    final double arcRadius = max(10.0, w / 18);
+    final double labelFontSize = max(5.0, w / 45).clamp(5.0, 10.0);
+    final angleLandmarks = MovementPosePainter.angleLandmarks;
+
+    for (final angleKey in angles.keys) {
+      final angleVal = angles[angleKey];
+      if (angleVal == null) continue;
+      final landmarkTypes = angleLandmarks[angleKey];
+      if (landmarkTypes == null || landmarkTypes.isEmpty) continue;
+
+      PdfPoint? vertex; // arc/label 위치
+
+      if (landmarkTypes.length == 2) {
+        final p1 = getOff(landmarkTypes[0].index);
+        final p2 = getOff(landmarkTypes[1].index);
+        if (p1 != null && p2 != null) {
+          final pp1 = toPdf(p1); final pp2 = toPdf(p2);
+          canvas.setStrokeColor(PdfColors.yellow);
+          canvas.setLineWidth(lineWidth);
+          canvas.drawLine(pp1.x, pp1.y, pp2.x, pp2.y);
+          canvas.strokePath();
+          allDots.addAll([pp1, pp2]);
+          vertex = PdfPoint((pp1.x + pp2.x) / 2, (pp1.y + pp2.y) / 2);
+        }
+      } else if (landmarkTypes.length == 3) {
+        final p1 = getOff(landmarkTypes[0].index);
+        final p2 = getOff(landmarkTypes[1].index);
+        final p3 = getOff(landmarkTypes[2].index);
+        if (p1 != null && p2 != null && p3 != null) {
+          final pp1 = toPdf(p1); final pp2 = toPdf(p2); final pp3 = toPdf(p3);
+          _drawPdfArc(canvas, pp2, pp1, pp3, arcRadius);
+          canvas.setStrokeColor(PdfColors.blue);
+          canvas.setLineWidth(lineWidth);
+          canvas.drawLine(pp1.x, pp1.y, pp2.x, pp2.y); canvas.strokePath();
+          canvas.drawLine(pp2.x, pp2.y, pp3.x, pp3.y); canvas.strokePath();
+          allDots.addAll([pp1, pp2, pp3]);
+          vertex = pp2;
+        }
+      } else if (landmarkTypes.length == 6) {
+        final leftShoulder = getOff(11);
+        final rightShoulder = getOff(12);
+        final isRight = (rightShoulder?.dx ?? 0) < (leftShoulder?.dx ?? 0);
+        final si = isRight ? 3 : 0;
+        final p1 = getOff(landmarkTypes[si].index);
+        final p2 = getOff(landmarkTypes[si + 1].index);
+        final p3 = getOff(landmarkTypes[si + 2].index);
+        if (p1 != null && p2 != null && p3 != null) {
+          final pp1 = toPdf(p1); final pp2 = toPdf(p2); final pp3 = toPdf(p3);
+          _drawPdfArc(canvas, pp2, pp1, pp3, arcRadius);
+          canvas.setStrokeColor(PdfColors.blue);
+          canvas.setLineWidth(lineWidth);
+          canvas.drawLine(pp1.x, pp1.y, pp2.x, pp2.y); canvas.strokePath();
+          canvas.drawLine(pp2.x, pp2.y, pp3.x, pp3.y); canvas.strokePath();
+          allDots.addAll([pp1, pp2, pp3]);
+          vertex = pp2;
+        }
+      }
+
+      // 수치 라벨 (PDF 좌표계: 좌하단 원점)
+      if (vertex != null) {
+        final valStr = '${angleVal.abs().toStringAsFixed(1)}°';
+        final labelFont = PdfFont.helveticaBold(pdfDoc);
+        canvas.saveContext();
+        canvas.setFillColor(PdfColors.white);
+        canvas.drawString(labelFont,
+            labelFontSize, valStr, vertex.x + dotRadius * 2, vertex.y + dotRadius);
+        canvas.restoreContext();
+      }
+    }
+    // 점 그리기 (빨간색)
+    canvas.setFillColor(PdfColors.red);
+    for (final pt in allDots) {
+      canvas.drawEllipse(pt.x, pt.y, dotRadius, dotRadius);
+      canvas.fillPath();
+    }
+  }
+
+  /// PDF arc(각호) 그리기 — 반투명 흰색 부채꼴
+  void _drawPdfArc(PdfGraphics canvas, PdfPoint center, PdfPoint p1, PdfPoint p2, double radius) {
+    final angle1 = atan2(p1.y - center.y, p1.x - center.x);
+    final angle2 = atan2(p2.y - center.y, p2.x - center.x);
+    double sweep = angle2 - angle1;
+    if (sweep > pi) sweep -= 2 * pi;
+    if (sweep < -pi) sweep += 2 * pi;
+    canvas.saveContext();
+    canvas.setFillColor(PdfColor.fromInt(0x80FFFFFF));
+    canvas.moveTo(center.x, center.y);
+    canvas.lineTo(center.x + radius * cos(angle1), center.y + radius * sin(angle1));
+    const int segments = 20;
+    for (int i = 1; i <= segments; i++) {
+      final t = angle1 + sweep * i / segments;
+      canvas.lineTo(center.x + radius * cos(t), center.y + radius * sin(t));
+    }
+    canvas.closePath();
+    canvas.fillPath();
+    canvas.setStrokeColor(PdfColors.white);
+    canvas.setLineWidth(0.8);
+    canvas.moveTo(center.x, center.y);
+    canvas.lineTo(center.x + radius * cos(angle1), center.y + radius * sin(angle1));
+    for (int i = 1; i <= segments; i++) {
+      final t = angle1 + sweep * i / segments;
+      canvas.lineTo(center.x + radius * cos(t), center.y + radius * sin(t));
+    }
+    canvas.closePath();
+    canvas.strokePath();
+    canvas.restoreContext();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -900,7 +1039,7 @@ class _StaticResultScreenState extends State<StaticResultScreen>
                   const Divider(height: 24, thickness: 1.2),
                   Text(postureTypeResult.description, style: TextStyle(fontSize: 14, color: Colors.grey[800], height: 1.5)),
 
-                  if (_getExerciseInfo(postureTypeResult, l10n) != null) ...[
+                  if (!Platform.isWindows && _getExerciseInfo(postureTypeResult, l10n) != null) ...[
                     const SizedBox(height: 16),
                     SizedBox(width: double.infinity, child: ElevatedButton.icon(onPressed: () {
                       final info = _getExerciseInfo(postureTypeResult!, l10n);
@@ -929,7 +1068,7 @@ class _StaticResultScreenState extends State<StaticResultScreen>
               padding: const EdgeInsets.all(12.0),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Expanded(child: Text('· ${diagnosis.diseaseName}', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.red[700], fontWeight: FontWeight.bold))), if (scoliosisBadge != null) scoliosisBadge]), Padding(padding: const EdgeInsets.only(top: 4.0, left: 8.0), child: Text('${l10n.measurementItem} (${_getAngleDisplayName(l10n, diagnosis.angleName)}): ${_formatSpecialValue(l10n, diagnosis.angleName, diagnosis.calculatedAngle)}', style: TextStyle(color: Colors.grey[600], fontSize: 12))), const Divider(), Text(diagnosis.description, style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.4)),
 
-                if (exerciseInfo != null) ...[
+                if (!Platform.isWindows && exerciseInfo != null) ...[
                   const SizedBox(height: 16),
                   SizedBox(width: double.infinity, child: ElevatedButton.icon(onPressed: () => _navigateToExercise(exerciseInfo['id']!, exerciseInfo['name']!), icon: const Icon(Icons.fitness_center, size: 18), label: Text(l10n.viewCustomExercise, style: const TextStyle(fontWeight: FontWeight.bold)), style: ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 12), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)))))
                 ]
@@ -967,23 +1106,7 @@ class _StaticResultScreenState extends State<StaticResultScreen>
                   const SizedBox(height: 12),
                   _buildMuscleList(context, '${l10n.underactiveMuscles}:', diagnosis.underactiveMuscles, Colors.blue[800]!),
 
-                  if (exerciseInfo != null) ...[
-                    const SizedBox(height: 16),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton.icon(
-                        onPressed: () => _navigateToExercise(exerciseInfo['id']!, exerciseInfo['name']!),
-                        icon: const Icon(Icons.fitness_center, size: 18),
-                        label: Text(l10n.viewCustomExercise, style: const TextStyle(fontWeight: FontWeight.bold)),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blueAccent,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                        ),
-                      ),
-                    ),
-                  ],
+                  // 맞춤운동보기 버튼 제거됨
                 ],
               ),
             ),
@@ -1060,12 +1183,57 @@ class _StaticResultScreenState extends State<StaticResultScreen>
     if (widget.result.viewDataList.isEmpty) {
       return Center(child: Text(l10n.noImage));
     }
-    return PageView.builder(
-      itemCount: widget.result.viewDataList.length,
-      itemBuilder: (context, index) {
-        final viewData = widget.result.viewDataList[index];
-        return _buildStaticViewPage(viewData, l10n);
-      },
+    final totalPages = widget.result.viewDataList.length;
+    return Column(
+      children: [
+        // ── 좌/우 네비게이션 바 ──
+        if (totalPages > 1)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.grey.shade100,
+              border: Border(bottom: BorderSide(color: Colors.grey.shade300)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                IconButton(
+                  icon: Icon(Icons.chevron_left, size: 32,
+                      color: _currentViewPage > 0 ? Colors.deepPurple : Colors.grey.shade400),
+                  onPressed: _currentViewPage > 0
+                      ? () => _viewPageController.previousPage(
+                          duration: const Duration(milliseconds: 300), curve: Curves.easeInOut)
+                      : null,
+                ),
+                Text(
+                  '${widget.result.viewDataList[_currentViewPage].viewTitle}'
+                  '  (${_currentViewPage + 1} / $totalPages)',
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                ),
+                IconButton(
+                  icon: Icon(Icons.chevron_right, size: 32,
+                      color: _currentViewPage < totalPages - 1 ? Colors.deepPurple : Colors.grey.shade400),
+                  onPressed: _currentViewPage < totalPages - 1
+                      ? () => _viewPageController.nextPage(
+                          duration: const Duration(milliseconds: 300), curve: Curves.easeInOut)
+                      : null,
+                ),
+              ],
+            ),
+          ),
+        // ── PageView ──
+        Expanded(
+          child: PageView.builder(
+            controller: _viewPageController,
+            onPageChanged: (index) => setState(() => _currentViewPage = index),
+            itemCount: totalPages,
+            itemBuilder: (context, index) {
+              final viewData = widget.result.viewDataList[index];
+              return _buildStaticViewPage(viewData, l10n);
+            },
+          ),
+        ),
+      ],
     );
   }
 
@@ -1102,7 +1270,18 @@ class _StaticResultScreenState extends State<StaticResultScreen>
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 if (File(viewData.analyzedImagePath).existsSync())
-                  Image.file(File(viewData.analyzedImagePath), fit: BoxFit.contain, height: dynamicImageHeight, width: double.infinity, errorBuilder: (c, e, s) => Container(height: dynamicImageHeight, color: Colors.grey[200], child: Center(child: Text(l10n.imageLoadFailed))))
+                  SizedBox(
+                    height: dynamicImageHeight,
+                    width: double.infinity,
+                    child: Image.file(
+                      File(viewData.analyzedImagePath),
+                      fit: BoxFit.contain,
+                      errorBuilder: (c, e, s) => Container(
+                        color: Colors.grey[200],
+                        child: Center(child: Text(l10n.imageLoadFailed)),
+                      ),
+                    ),
+                  )
                 else
                   Container(height: dynamicImageHeight, color: Colors.grey[200], child: Center(child: Text(l10n.noImage))),
                 SizedBox(
@@ -1135,4 +1314,147 @@ class _StaticResultScreenState extends State<StaticResultScreen>
       ),
     );
   }
+}
+
+/// 과거 리포트에서 이미지 위에 skeleton(점, 선, arc, 수치라벨) 오버레이를 그리는 Painter
+class _StaticSkeletonOverlayPainter extends CustomPainter {
+  final Map<int, Offset> landmarks;
+  final Map<String, double?> angles;
+  final Size imageSize;
+
+  _StaticSkeletonOverlayPainter({
+    required this.landmarks,
+    required this.angles,
+    required this.imageSize,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final imageAspect = imageSize.width / imageSize.height;
+    final canvasAspect = size.width / size.height;
+    double drawW, drawH, offsetX, offsetY;
+    if (imageAspect > canvasAspect) {
+      drawW = size.width;
+      drawH = size.width / imageAspect;
+      offsetX = 0;
+      offsetY = (size.height - drawH) / 2;
+    } else {
+      drawH = size.height;
+      drawW = size.height * imageAspect;
+      offsetX = (size.width - drawW) / 2;
+      offsetY = 0;
+    }
+    final scaleX = drawW / imageSize.width;
+    final scaleY = drawH / imageSize.height;
+
+    Offset toCanvas(Offset o) =>
+        Offset(o.dx * scaleX + offsetX, o.dy * scaleY + offsetY);
+    Offset? getOff(int index) => landmarks[index];
+
+    final double lineW = max(1.5, drawW / 200);
+    final double dotRadius = max(2.5, drawW / 120);
+    final double arcRadius = max(12.0, drawW / 15);
+    final double fontSize = max(8.0, drawW / 30).clamp(8.0, 16.0);
+
+    final linePaintYellow = Paint()..color = Colors.yellow..strokeWidth = lineW..style = PaintingStyle.stroke;
+    final linePaintBlue = Paint()..color = Colors.blue..strokeWidth = lineW..style = PaintingStyle.stroke;
+    final arcPaint = Paint()..color = Colors.white.withAlpha(180)..strokeWidth = lineW..style = PaintingStyle.stroke;
+    final dotPaint = Paint()..color = Colors.red..style = PaintingStyle.fill;
+
+    final allDots = <Offset>{};
+    final angleLandmarks = MovementPosePainter.angleLandmarks;
+
+    for (final angleKey in angles.keys) {
+      final angleVal = angles[angleKey];
+      if (angleVal == null) continue;
+      final landmarkTypes = angleLandmarks[angleKey];
+      if (landmarkTypes == null || landmarkTypes.isEmpty) continue;
+
+      // 3점/6점 꼭짓점 좌표 (arc + label 위치)
+      Offset? vertex;
+
+      if (landmarkTypes.length == 2) {
+        final p1 = getOff(landmarkTypes[0].index);
+        final p2 = getOff(landmarkTypes[1].index);
+        if (p1 != null && p2 != null) {
+          final cp1 = toCanvas(p1); final cp2 = toCanvas(p2);
+          canvas.drawLine(cp1, cp2, linePaintYellow);
+          allDots.addAll([cp1, cp2]);
+          vertex = Offset((cp1.dx + cp2.dx) / 2, (cp1.dy + cp2.dy) / 2);
+        }
+      } else if (landmarkTypes.length == 3) {
+        final p1 = getOff(landmarkTypes[0].index);
+        final p2 = getOff(landmarkTypes[1].index);
+        final p3 = getOff(landmarkTypes[2].index);
+        if (p1 != null && p2 != null && p3 != null) {
+          final cp1 = toCanvas(p1); final cp2 = toCanvas(p2); final cp3 = toCanvas(p3);
+          canvas.drawLine(cp1, cp2, linePaintBlue);
+          canvas.drawLine(cp2, cp3, linePaintBlue);
+          // arc
+          _drawArc(canvas, arcPaint, cp2, cp1, cp3, arcRadius);
+          allDots.addAll([cp1, cp2, cp3]);
+          vertex = cp2;
+        }
+      } else if (landmarkTypes.length == 6) {
+        final leftShoulder = getOff(11);
+        final rightShoulder = getOff(12);
+        final isRight = (rightShoulder?.dx ?? 0) < (leftShoulder?.dx ?? 0);
+        final si = isRight ? 3 : 0;
+        final p1 = getOff(landmarkTypes[si].index);
+        final p2 = getOff(landmarkTypes[si + 1].index);
+        final p3 = getOff(landmarkTypes[si + 2].index);
+        if (p1 != null && p2 != null && p3 != null) {
+          final cp1 = toCanvas(p1); final cp2 = toCanvas(p2); final cp3 = toCanvas(p3);
+          canvas.drawLine(cp1, cp2, linePaintBlue);
+          canvas.drawLine(cp2, cp3, linePaintBlue);
+          _drawArc(canvas, arcPaint, cp2, cp1, cp3, arcRadius);
+          allDots.addAll([cp1, cp2, cp3]);
+          vertex = cp2;
+        }
+      }
+
+      // 수치 라벨
+      if (vertex != null) {
+        final valStr = '${angleVal.abs().toStringAsFixed(1)}°';
+        final tp = TextPainter(
+          text: TextSpan(
+            text: valStr,
+            style: TextStyle(color: Colors.white, fontSize: fontSize,
+                fontWeight: FontWeight.bold,
+                shadows: const [Shadow(blurRadius: 2, color: Colors.black87, offset: Offset(1, 1))]),
+          ),
+          textDirection: ui.TextDirection.ltr,
+        )..layout();
+        final labelPos = Offset(vertex.dx + dotRadius * 2, vertex.dy - tp.height / 2);
+        // 배경 박스
+        final bgRect = RRect.fromRectAndRadius(
+          Rect.fromLTWH(labelPos.dx - 3, labelPos.dy - 2, tp.width + 6, tp.height + 4),
+          const Radius.circular(3),
+        );
+        canvas.drawRRect(bgRect, Paint()..color = Colors.black54);
+        tp.paint(canvas, labelPos);
+      }
+    }
+
+    for (final dot in allDots) {
+      canvas.drawCircle(dot, dotRadius, dotPaint);
+    }
+  }
+
+  /// Flutter Canvas arc 그리기 (꼭짓점 center, 두 팔 p1/p2)
+  void _drawArc(Canvas canvas, Paint paint, Offset center, Offset p1, Offset p2, double radius) {
+    final startAngle = atan2(p1.dy - center.dy, p1.dx - center.dx);
+    final endAngle = atan2(p2.dy - center.dy, p2.dx - center.dx);
+    double sweep = endAngle - startAngle;
+    if (sweep > pi) sweep -= 2 * pi;
+    if (sweep < -pi) sweep += 2 * pi;
+    // 반투명 채우기
+    final fillPaint = Paint()..color = Colors.white.withAlpha(80)..style = PaintingStyle.fill;
+    canvas.drawArc(Rect.fromCircle(center: center, radius: radius), startAngle, sweep, true, fillPaint);
+    // 테두리
+    canvas.drawArc(Rect.fromCircle(center: center, radius: radius), startAngle, sweep, false, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

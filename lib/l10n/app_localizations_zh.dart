@@ -3907,58 +3907,56 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statusNotMeasurable => 'N/A';
 
   @override
-  String get desktopServerConnected => 'Server Connected';
+  String get desktopServerConnected => '服务器已连接';
 
   @override
-  String get desktopServerDisconnected => 'Server Not Connected';
+  String get desktopServerDisconnected => '服务器未连接';
 
   @override
-  String get desktopServerOn => 'Server On';
+  String get desktopServerOn => '服务器开启';
 
   @override
-  String get desktopServerOff => 'Server Off';
+  String get desktopServerOff => '服务器关闭';
 
   @override
   String get desktopServerGuide =>
-      'Run: cd server && uvicorn main:app --host 127.0.0.1 --port 8001';
+      '运行: cd server && uvicorn main:app --host 127.0.0.1 --port 8001';
 
   @override
-  String get desktopLoadFileHint =>
-      'Click the button on the right panel to load a file';
+  String get desktopLoadFileHint => '点击右侧面板的按钮加载文件';
 
   @override
-  String get desktopAnalyzing => 'Analyzing...';
+  String get desktopAnalyzing => '分析中...';
 
   @override
-  String get desktopAngleMeasurements => 'Angle Measurements';
+  String get desktopAngleMeasurements => '角度测量';
 
   @override
-  String get desktopViewType => 'View Type';
+  String get desktopViewType => '视图类型';
 
   @override
-  String get desktopFront => 'Front';
+  String get desktopFront => '正面';
 
   @override
-  String get desktopAngle => 'Angle';
+  String get desktopAngle => '角度';
 
   @override
-  String get desktopValue => 'Value';
+  String get desktopValue => '值';
 
   @override
-  String get desktopHowToUse => 'How to use';
+  String get desktopHowToUse => '使用方法';
 
   @override
-  String get desktopHowToUseStep1 => '1. Select an image file (right panel)';
+  String get desktopHowToUseStep1 => '1. 选择图片文件（右侧面板）';
 
   @override
-  String get desktopHowToUseStep2 =>
-      '2. Click \'Start Analysis\' to detect pose';
+  String get desktopHowToUseStep2 => '2. 点击「开始分析」检测姿势';
 
   @override
-  String get desktopHowToUseStep3 => '3. Drag landmarks to correct positions';
+  String get desktopHowToUseStep3 => '3. 拖拽关键点修正位置';
 
   @override
-  String get desktopHowToUseStep4 => '4. Angles are recalculated in real-time';
+  String get desktopHowToUseStep4 => '4. 角度会实时重新计算';
 
   @override
   String get ok => 'OK';
@@ -3969,4 +3967,97 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get keyframeGenerationFailedMessage =>
       'Some keyframe images could not be generated properly.';
+
+  @override
+  String get licenseLoginButton => '登录';
+
+  @override
+  String get licenseSignupButton => '注册';
+
+  @override
+  String get licenseName => '姓名';
+
+  @override
+  String get licenseEmail => '邮箱';
+
+  @override
+  String get licensePassword => '密码';
+
+  @override
+  String get licenseConfirmPassword => '确认密码';
+
+  @override
+  String get licenseNameRequired => '请输入姓名。';
+
+  @override
+  String get licenseEmailRequired => '请输入邮箱。';
+
+  @override
+  String get licenseEmailInvalid => '请输入有效的邮箱。';
+
+  @override
+  String get licensePasswordRequired => '请输入密码。';
+
+  @override
+  String get licensePasswordTooShort => '密码至少需要6个字符。';
+
+  @override
+  String get licensePasswordMismatch => '密码不一致。';
+
+  @override
+  String get licenseNoAccount => '没有账号？';
+
+  @override
+  String get licenseHasAccount => '已有账号？';
+
+  @override
+  String get licenseForgotPassword => '忘记密码？';
+
+  @override
+  String get licenseResetDescription => '输入注册邮箱，我们将发送密码重置链接。';
+
+  @override
+  String get licenseResetButton => '发送重置链接';
+
+  @override
+  String get licenseResetSent => '密码重置邮件已发送。';
+
+  @override
+  String get licenseInvalidCredentials => '邮箱或密码不正确。';
+
+  @override
+  String get licenseEmailExists => '该邮箱已注册。';
+
+  @override
+  String get licenseNetworkError => '请检查网络连接。';
+
+  @override
+  String get licenseAccountDisabled => '账号已被禁用。请联系管理员。';
+
+  @override
+  String get licenseServerError => '服务器错误。请稍后重试。';
+
+  @override
+  String get licenseUnknownError => '发生未知错误。';
+
+  @override
+  String get licenseTrialActive => '免费试用中';
+
+  @override
+  String get licenseActive => '许可证已激活';
+
+  @override
+  String get licenseDaysLeft => '天剩余';
+
+  @override
+  String get licensePlan => '套餐';
+
+  @override
+  String get licenseManage => '管理订阅';
+
+  @override
+  String get licenseLogout => '退出登录';
+
+  @override
+  String get licenseLogoutConfirm => '确定要退出登录吗？您需要重新登录才能使用应用。';
 }

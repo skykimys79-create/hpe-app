@@ -23,6 +23,12 @@ class CustomAnalysisPainter extends CustomPainter {
   final bool showLabels;
   final ui.Image? logoImage;
 
+  /// 데스크톱 캔버스 축소 비율 보상용 (기본 1.0 = 모바일)
+  final double displayScale;
+
+  /// 우측 뷰 강제 지정 (null이면 자동 감지)
+  final bool? forceRightSide;
+
   // 선으로 그려진 랜드마크만 추적하기 위한 Set (중복 그리기 방지 및 스타일링)
   final Set<PoseLandmarkType> _drawnLandmarks = {};
 
@@ -36,6 +42,8 @@ class CustomAnalysisPainter extends CustomPainter {
     required this.l10n,
     this.showLabels = true,
     this.logoImage,
+    this.displayScale = 1.0,
+    this.forceRightSide,
   });
 
   // =========================================================
@@ -283,13 +291,12 @@ class CustomAnalysisPainter extends CustomPainter {
       }
     }
 
-    // 2. 모든 커스텀/보정 포인트 그리기 (사용자 드래그 포인트)
+    // 2. 커스텀 포인트만 그리기 (33번 이상의 사용자 추가 포인트, C7/T12 등)
+    // 표준 랜드마크(0~32)는 section 1에서 이미 처리되므로 여기서는 스킵
+    // (양측 모두 그리면 선택한 뷰 반대쪽 점도 표시되어 혼란 유발)
     correctedLandmarks.forEach((id, offset) {
-      // 0~32번 외의 커스텀 포인트(33, 34, 35 등)는 더 눈에 띄게
       if (id > 32) {
         canvas.drawCircle(offset, _landmarkRadius(), pointPaint..color = Colors.greenAccent);
-      } else {
-        canvas.drawCircle(offset, _landmarkRadius(), pointPaint..color = Colors.amber);
       }
     });
   }
@@ -298,9 +305,11 @@ class CustomAnalysisPainter extends CustomPainter {
   // 2. 측면(Side) 커스텀 분석 그리기
   // =========================================================
   void _drawCustomPostureSide(Canvas canvas, Paint linePaint, Paint arcPaint, Paint standardLinePaint) {
-    // 좌/우 측면 판단 로직
-    bool isRightSide = true;
-    if (_getOffset(PoseLandmarkType.leftShoulder) != null) {
+    // 좌/우 측면 판단 로직 — forceRightSide가 지정되면 그것을 우선 사용
+    bool isRightSide;
+    if (forceRightSide != null) {
+      isRightSide = forceRightSide!;
+    } else if (_getOffset(PoseLandmarkType.leftShoulder) != null) {
       isRightSide = false;
     } else if (_getOffset(PoseLandmarkType.rightShoulder) != null) {
       isRightSide = true;
@@ -669,7 +678,7 @@ class CustomAnalysisPainter extends CustomPainter {
       text: displayText,
       style: TextStyle(
         color: textColor,
-        fontSize: (imageSize.width * 0.025).clamp(12.0, 24.0),
+        fontSize: (imageSize.width * 0.025 / (displayScale < 1.0 ? displayScale : 1.0)).clamp(12.0, 80.0),
         fontWeight: FontWeight.bold,
         shadows: [Shadow(blurRadius: 2, color: Colors.black)],
       ),

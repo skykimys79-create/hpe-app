@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 // [New] 데스크톱 전용 패키지
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -20,6 +21,7 @@ import 'package:hpe/providers/latest_analysis_provider.dart';
 import 'package:hpe/providers/locale_provider.dart';
 import 'package:hpe/providers/golf_settings_provider.dart';
 import 'package:hpe/providers/subscription_provider.dart';
+import 'package:hpe/providers/license_provider.dart';
 
 // [New] 데스크톱 서버 연결 관리 Provider
 import 'package:hpe/services/server_connection_service.dart';
@@ -31,6 +33,8 @@ import 'package:hpe/screens/instruction_screen.dart';
 
 // [New] 데스크톱 전용 메인 화면
 import 'package:hpe/screens/desktop/desktop_main_screen.dart';
+// [New] 데스크톱 로그인 화면
+import 'package:hpe/screens/desktop/desktop_login_screen.dart';
 
 // Localization
 import 'package:hpe/l10n/app_localizations.dart';
@@ -125,6 +129,8 @@ class HpeApp extends StatelessWidget {
             return service;
           },
         ),
+        // [New] 6. 데스크톱 라이선스 관리 Provider
+        ChangeNotifierProvider(create: (_) => LicenseProvider()),
       ],
       child: Consumer<LocaleProvider>(
         builder: (context, localeProvider, child) {
@@ -158,13 +164,300 @@ class HpeApp extends StatelessWidget {
             home: kIsWeb
                 ? const LandingScreen()
                 : isDesktop
-                    ? const DesktopMainScreen()
+                    ? _DesktopAppWrapper(
+                        child: Consumer<LicenseProvider>(
+                          builder: (context, license, _) {
+                            if (license.isLoading) {
+                              return const _DesktopSplashScreen();
+                            }
+                            if (license.needsLogin) {
+                              return const DesktopLoginScreen();
+                            }
+                            if (license.isExpired) {
+                              return const _DesktopExpiredScreen();
+                            }
+                            return const DesktopMainScreen();
+                          },
+                        ),
+                      )
                     : (hasSeenInstruction
                         ? const SplashScreen()
                         : const InstructionScreen()),
             debugShowCheckedModeBanner: false,
           );
         },
+      ),
+    );
+  }
+}
+
+/// 데스크톱 앱 래퍼 - 윈도우 닫기 시 서버 프로세스 정리
+class _DesktopAppWrapper extends StatefulWidget {
+  final Widget child;
+  const _DesktopAppWrapper({required this.child});
+
+  @override
+  State<_DesktopAppWrapper> createState() => _DesktopAppWrapperState();
+}
+
+class _DesktopAppWrapperState extends State<_DesktopAppWrapper>
+    with WindowListener {
+  @override
+  void initState() {
+    super.initState();
+    windowManager.addListener(this);
+    windowManager.setPreventClose(true);
+  }
+
+  @override
+  void dispose() {
+    windowManager.removeListener(this);
+    super.dispose();
+  }
+
+  @override
+  void onWindowClose() async {
+    // 서버 프로세스 정리
+    final serverService =
+        Provider.of<ServerConnectionService>(context, listen: false);
+    serverService.dispose();
+
+    await windowManager.destroy();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+/// 데스크톱 라이선스 검증 중 스플래시 화면
+class _DesktopSplashScreen extends StatelessWidget {
+  const _DesktopSplashScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(
+              'assets/images/logo.png',
+              width: 80,
+              height: 80,
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'H.P.E.',
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Colors.deepPurple,
+              ),
+            ),
+            const SizedBox(height: 24),
+            const SizedBox(
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 데스크톱 라이선스 만료 화면 — 가격 페이지 자동 오픈 + 기능 차단
+class _DesktopExpiredScreen extends StatefulWidget {
+  const _DesktopExpiredScreen();
+
+  @override
+  State<_DesktopExpiredScreen> createState() => _DesktopExpiredScreenState();
+}
+
+class _DesktopExpiredScreenState extends State<_DesktopExpiredScreen> {
+  bool _isVerifying = false;
+  bool _pricingOpened = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // 가격 페이지 자동 오픈 (최초 1회)
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_pricingOpened) {
+        _pricingOpened = true;
+        _openPricingPage();
+      }
+    });
+  }
+
+  Future<void> _openPricingPage() async {
+    final url = Uri.parse('https://hpe-app.up.railway.app/pricing');
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      debugPrint('Could not launch $url');
+    }
+  }
+
+  Future<void> _verifyLicense() async {
+    setState(() => _isVerifying = true);
+    final licenseProvider =
+        Provider.of<LicenseProvider>(context, listen: false);
+    await licenseProvider.verifyLicense();
+    if (mounted) {
+      setState(() => _isVerifying = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final licenseProvider = Provider.of<LicenseProvider>(context);
+    final isTrial = licenseProvider.licenseStatus.isTrial;
+
+    return Scaffold(
+      backgroundColor: Colors.grey[50],
+      body: Center(
+        child: Container(
+          width: 480,
+          padding: const EdgeInsets.all(48),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 24,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // 로고
+              Image.asset('assets/images/logo.png', width: 72, height: 72),
+              const SizedBox(height: 12),
+              const Text(
+                'H.P.E.',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.deepPurple,
+                ),
+              ),
+              const SizedBox(height: 32),
+
+              // 만료 아이콘
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.orange.withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.timer_off,
+                  size: 48,
+                  color: Colors.orange,
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              // 만료 메시지
+              Text(
+                isTrial ? '무료체험이 만료되었습니다' : '구독이 만료되었습니다',
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '모든 기능을 계속 사용하려면 구독을 구매해주세요.\n결제 완료 후 아래 "라이선스 확인" 버튼을 눌러주세요.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.grey[600],
+                  height: 1.6,
+                ),
+              ),
+              const SizedBox(height: 8),
+              if (licenseProvider.userEmail != null)
+                Text(
+                  licenseProvider.userEmail!,
+                  style: TextStyle(fontSize: 13, color: Colors.grey[500]),
+                ),
+              const SizedBox(height: 32),
+
+              // 구매하기 버튼
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton.icon(
+                  onPressed: _openPricingPage,
+                  icon: const Icon(Icons.shopping_cart),
+                  label: const Text(
+                    '구매하기',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.deepPurple,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // 라이선스 확인 버튼
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: OutlinedButton.icon(
+                  onPressed: _isVerifying ? null : _verifyLicense,
+                  icon: _isVerifying
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.refresh),
+                  label: Text(
+                    _isVerifying ? '확인 중...' : '라이선스 확인',
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.deepPurple,
+                    side: const BorderSide(color: Colors.deepPurple),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // 로그아웃 버튼
+              TextButton(
+                onPressed: () async {
+                  await licenseProvider.logout();
+                },
+                child: Text(
+                  '로그아웃',
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: Colors.grey[500],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

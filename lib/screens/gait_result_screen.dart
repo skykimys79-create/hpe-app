@@ -47,6 +47,8 @@ class GaitResultScreen extends StatefulWidget {
 class _GaitResultScreenState extends State<GaitResultScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
+  final PageController _phasePageController = PageController();
+  int _currentPhaseIndex = 0;
 
   bool _isProcessing = false;
 
@@ -72,6 +74,7 @@ class _GaitResultScreenState extends State<GaitResultScreen>
   @override
   void dispose() {
     _tabController.dispose();
+    _phasePageController.dispose();
     super.dispose();
   }
 
@@ -119,20 +122,49 @@ class _GaitResultScreenState extends State<GaitResultScreen>
 
   String _getAngleDisplayName(String key, AppLocalizations l10n) {
     final Map<String, String> names = {
+      // 수평(Level) 각도
+      'HeadLevel': l10n.headLevel,
+      'EEA(eye)': l10n.eyeLevel,
       'AAA(ear)': l10n.earLevel,
+      'MMA': l10n.mouthLevel,
       'SSA': l10n.shoulderLevel,
+      'EEA(elbow)': l10n.elbowLevel,
+      'WWA': l10n.wristLevel,
       'HHA': l10n.hipLevel,
       'KKA': l10n.kneeLevel,
       'AAA(ankle)': l10n.ankleLevel,
       'FFA': l10n.footLevel,
+      // 관절(3점) 각도
       'WESA': l10n.elbowAngle,
       'ESHA': l10n.shoulderAngle,
       'SHKA': l10n.hipAngle,
       'HHK': l10n.hipAddAbd,
       'HKAA': l10n.kneeAngle,
+      'KVA': l10n.kneeValgusAngle,
+      'Q_ANGLE': l10n.qAngle,
       'KAFA': l10n.ankleAngle,
-      'FA': l10n.footProgression,
+      'KAFA(AA)': l10n.ankleAngleAA,
+      'KAHA': l10n.ankleHeelAngle,
       'AHA': l10n.heelAlignment,
+      'FA': l10n.footProgression,
+      // 척추/자세 각도
+      'CVA': l10n.cvaName,
+      'CMA': l10n.cmaName,
+      'CLA': l10n.claName,
+      'TKA': l10n.tkaName,
+      'LLA': l10n.llaName,
+      'PTA': l10n.ptaName,
+      'NMA': l10n.nmaName,
+      'ASA': l10n.asaName,
+      'HNA': l10n.hnaName,
+      'HAA': l10n.haaName,
+      'VA(norse)': l10n.noseEarAngle,
+      'PelvicTilt': l10n.pelvicTiltPosterior,
+      'SwayRatio': l10n.swayRatio,
+      'FemurRotation': l10n.femurRotation,
+      'KneePosition': l10n.kneePosition,
+      'HeelRise': l10n.heelRise,
+      'SLR_Angle': l10n.slrTest,
     };
     final baseKey = key.replaceAll(RegExp(r'_((LEFT)|(RIGHT))$'), '');
     final displayName = names[baseKey] ?? key;
@@ -795,11 +827,108 @@ class _GaitResultScreenState extends State<GaitResultScreen>
     }
     if (pagesToShow.isEmpty) return Center(child: Text(l10n.noGaitPhasesFound));
 
-    return PageView.builder(itemCount: pagesToShow.length, itemBuilder: (context, index) {
-      final pageData = pagesToShow[index];
-      if (pageData.value == null) return Center(child: Text("${pageData.key} ${l10n.dataNotFound}"));
-      return _buildGaitPhaseDetailPage(pageData.key, pageData.value!, l10n);
-    });
+    final totalPages = pagesToShow.length;
+
+    return Stack(
+      children: [
+        // 메인 PageView
+        PageView.builder(
+          controller: _phasePageController,
+          itemCount: totalPages,
+          onPageChanged: (index) => setState(() => _currentPhaseIndex = index),
+          itemBuilder: (context, index) {
+            final pageData = pagesToShow[index];
+            if (pageData.value == null) return Center(child: Text("${pageData.key} ${l10n.dataNotFound}"));
+            return _buildGaitPhaseDetailPage(pageData.key, pageData.value!, l10n);
+          },
+        ),
+
+        // 좌측 화살표 버튼
+        if (_currentPhaseIndex > 0)
+          Positioned(
+            left: 4,
+            top: 0,
+            bottom: 0,
+            child: Center(
+              child: Material(
+                color: Colors.black54,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () {
+                    _phasePageController.previousPage(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                    );
+                  },
+                  child: const Padding(
+                    padding: EdgeInsets.all(8.0),
+                    child: Icon(Icons.chevron_left, color: Colors.white, size: 32),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+        // 우측 화살표 버튼
+        if (_currentPhaseIndex < totalPages - 1)
+          Positioned(
+            right: 4,
+            top: 0,
+            bottom: 0,
+            child: Center(
+              child: Material(
+                color: Colors.black54,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () {
+                    _phasePageController.nextPage(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                    );
+                  },
+                  child: const Padding(
+                    padding: EdgeInsets.all(8.0),
+                    child: Icon(Icons.chevron_right, color: Colors.white, size: 32),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+        // 하단 페이지 인디케이터
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 8,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(totalPages, (i) {
+              final isActive = i == _currentPhaseIndex;
+              return GestureDetector(
+                onTap: () {
+                  _phasePageController.animateToPage(i,
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeInOut,
+                  );
+                },
+                child: Container(
+                  width: isActive ? 12 : 8,
+                  height: isActive ? 12 : 8,
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: isActive ? Colors.blue : Colors.grey.shade400,
+                    border: Border.all(color: Colors.white, width: 1),
+                  ),
+                ),
+              );
+            }),
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _buildGaitPhaseDetailPage(String title, GaitPhaseResult phaseResult, AppLocalizations l10n) {

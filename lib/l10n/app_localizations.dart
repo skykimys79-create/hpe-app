@@ -7380,6 +7380,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some keyframe images could not be generated properly.'**
   String get keyframeGenerationFailedMessage;
+
+  /// No description provided for @licenseLoginButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get licenseLoginButton;
+
+  /// No description provided for @licenseSignupButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get licenseSignupButton;
+
+  /// No description provided for @licenseName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get licenseName;
+
+  /// No description provided for @licenseEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get licenseEmail;
+
+  /// No description provided for @licensePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get licensePassword;
+
+  /// No description provided for @licenseConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get licenseConfirmPassword;
+
+  /// No description provided for @licenseNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name.'**
+  String get licenseNameRequired;
+
+  /// No description provided for @licenseEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email.'**
+  String get licenseEmailRequired;
+
+  /// No description provided for @licenseEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email.'**
+  String get licenseEmailInvalid;
+
+  /// No description provided for @licensePasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password.'**
+  String get licensePasswordRequired;
+
+  /// No description provided for @licensePasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters.'**
+  String get licensePasswordTooShort;
+
+  /// No description provided for @licensePasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get licensePasswordMismatch;
+
+  /// No description provided for @licenseNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get licenseNoAccount;
+
+  /// No description provided for @licenseHasAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get licenseHasAccount;
+
+  /// No description provided for @licenseForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get licenseForgotPassword;
+
+  /// No description provided for @licenseResetDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we\'ll send you a password reset link.'**
+  String get licenseResetDescription;
+
+  /// No description provided for @licenseResetButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Link'**
+  String get licenseResetButton;
+
+  /// No description provided for @licenseResetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset email has been sent.'**
+  String get licenseResetSent;
+
+  /// No description provided for @licenseInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email or password.'**
+  String get licenseInvalidCredentials;
+
+  /// No description provided for @licenseEmailExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered.'**
+  String get licenseEmailExists;
+
+  /// No description provided for @licenseNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your network connection.'**
+  String get licenseNetworkError;
+
+  /// No description provided for @licenseAccountDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Account is disabled. Please contact support.'**
+  String get licenseAccountDisabled;
+
+  /// No description provided for @licenseServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error. Please try again later.'**
+  String get licenseServerError;
+
+  /// No description provided for @licenseUnknownError.
+  ///
+  /// In en, this message translates to:
+  /// **'An unknown error occurred.'**
+  String get licenseUnknownError;
+
+  /// No description provided for @licenseTrialActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Trial'**
+  String get licenseTrialActive;
+
+  /// No description provided for @licenseActive.
+  ///
+  /// In en, this message translates to:
+  /// **'License Active'**
+  String get licenseActive;
+
+  /// No description provided for @licenseDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **' days left'**
+  String get licenseDaysLeft;
+
+  /// No description provided for @licensePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get licensePlan;
+
+  /// No description provided for @licenseManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Subscription'**
+  String get licenseManage;
+
+  /// No description provided for @licenseLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get licenseLogout;
+
+  /// No description provided for @licenseLogoutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout? You will need to login again to use the app.'**
+  String get licenseLogoutConfirm;
 }
 
 class _AppLocalizationsDelegate

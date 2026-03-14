@@ -4045,4 +4045,101 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get keyframeGenerationFailedMessage =>
       'Some keyframe images could not be generated properly.';
+
+  @override
+  String get licenseLoginButton => 'Login';
+
+  @override
+  String get licenseSignupButton => 'Sign Up';
+
+  @override
+  String get licenseName => 'Name';
+
+  @override
+  String get licenseEmail => 'Email';
+
+  @override
+  String get licensePassword => 'Password';
+
+  @override
+  String get licenseConfirmPassword => 'Confirm Password';
+
+  @override
+  String get licenseNameRequired => 'Please enter your name.';
+
+  @override
+  String get licenseEmailRequired => 'Please enter your email.';
+
+  @override
+  String get licenseEmailInvalid => 'Please enter a valid email.';
+
+  @override
+  String get licensePasswordRequired => 'Please enter your password.';
+
+  @override
+  String get licensePasswordTooShort =>
+      'Password must be at least 6 characters.';
+
+  @override
+  String get licensePasswordMismatch => 'Passwords do not match.';
+
+  @override
+  String get licenseNoAccount => 'Don\'t have an account?';
+
+  @override
+  String get licenseHasAccount => 'Already have an account?';
+
+  @override
+  String get licenseForgotPassword => 'Forgot password?';
+
+  @override
+  String get licenseResetDescription =>
+      'Enter your email and we\'ll send you a password reset link.';
+
+  @override
+  String get licenseResetButton => 'Send Reset Link';
+
+  @override
+  String get licenseResetSent => 'Password reset email has been sent.';
+
+  @override
+  String get licenseInvalidCredentials => 'Invalid email or password.';
+
+  @override
+  String get licenseEmailExists => 'This email is already registered.';
+
+  @override
+  String get licenseNetworkError => 'Please check your network connection.';
+
+  @override
+  String get licenseAccountDisabled =>
+      'Account is disabled. Please contact support.';
+
+  @override
+  String get licenseServerError => 'Server error. Please try again later.';
+
+  @override
+  String get licenseUnknownError => 'An unknown error occurred.';
+
+  @override
+  String get licenseTrialActive => 'Free Trial';
+
+  @override
+  String get licenseActive => 'License Active';
+
+  @override
+  String get licenseDaysLeft => ' days left';
+
+  @override
+  String get licensePlan => 'Plan';
+
+  @override
+  String get licenseManage => 'Manage Subscription';
+
+  @override
+  String get licenseLogout => 'Logout';
+
+  @override
+  String get licenseLogoutConfirm =>
+      'Are you sure you want to logout? You will need to login again to use the app.';
 }

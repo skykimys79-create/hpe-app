@@ -3995,4 +3995,97 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get keyframeGenerationFailedMessage =>
       '일부 키프레임 이미지를 정상적으로 생성하지 못했습니다.';
+
+  @override
+  String get licenseLoginButton => '로그인';
+
+  @override
+  String get licenseSignupButton => '회원가입';
+
+  @override
+  String get licenseName => '이름';
+
+  @override
+  String get licenseEmail => '이메일';
+
+  @override
+  String get licensePassword => '비밀번호';
+
+  @override
+  String get licenseConfirmPassword => '비밀번호 확인';
+
+  @override
+  String get licenseNameRequired => '이름을 입력해주세요.';
+
+  @override
+  String get licenseEmailRequired => '이메일을 입력해주세요.';
+
+  @override
+  String get licenseEmailInvalid => '유효한 이메일을 입력해주세요.';
+
+  @override
+  String get licensePasswordRequired => '비밀번호를 입력해주세요.';
+
+  @override
+  String get licensePasswordTooShort => '비밀번호는 6자 이상이어야 합니다.';
+
+  @override
+  String get licensePasswordMismatch => '비밀번호가 일치하지 않습니다.';
+
+  @override
+  String get licenseNoAccount => '계정이 없으신가요?';
+
+  @override
+  String get licenseHasAccount => '이미 계정이 있으신가요?';
+
+  @override
+  String get licenseForgotPassword => '비밀번호를 잊으셨나요?';
+
+  @override
+  String get licenseResetDescription => '가입한 이메일을 입력하면 비밀번호 재설정 링크를 보내드립니다.';
+
+  @override
+  String get licenseResetButton => '재설정 링크 보내기';
+
+  @override
+  String get licenseResetSent => '비밀번호 재설정 이메일이 발송되었습니다.';
+
+  @override
+  String get licenseInvalidCredentials => '이메일 또는 비밀번호가 올바르지 않습니다.';
+
+  @override
+  String get licenseEmailExists => '이미 가입된 이메일입니다.';
+
+  @override
+  String get licenseNetworkError => '네트워크 연결을 확인해주세요.';
+
+  @override
+  String get licenseAccountDisabled => '비활성화된 계정입니다. 관리자에게 문의하세요.';
+
+  @override
+  String get licenseServerError => '서버 오류가 발생했습니다. 잠시 후 다시 시도해주세요.';
+
+  @override
+  String get licenseUnknownError => '알 수 없는 오류가 발생했습니다.';
+
+  @override
+  String get licenseTrialActive => '무료체험 중';
+
+  @override
+  String get licenseActive => '라이선스 활성화됨';
+
+  @override
+  String get licenseDaysLeft => '일 남음';
+
+  @override
+  String get licensePlan => '플랜';
+
+  @override
+  String get licenseManage => '구독 관리';
+
+  @override
+  String get licenseLogout => '로그아웃';
+
+  @override
+  String get licenseLogoutConfirm => '로그아웃하시겠습니까? 다시 로그인해야 앱을 사용할 수 있습니다.';
 }

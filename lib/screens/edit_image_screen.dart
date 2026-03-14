@@ -251,11 +251,26 @@ class _EditImageScreenState extends State<EditImageScreen> {
         angles['KAFA(AA)'] = calculator.calculateKAFA(useLeft: isLeftVisible);
         angles['FA'] = calculator.calculateFA(useLeft: isLeftVisible);
 
-        // 정밀 분석용 각도 일괄 계산 및 적용
-        if (customLandmarks != null) {
+        // 커스텀 랜드마크(33+)가 실제 존재할 때만 해당 각도 추가
+        if (customLandmarks != null &&
+            customLandmarks.keys.any((k) => k >= 33)) {
           final customAngles =
               AngleCalculator.calculateAllAngles(customLandmarks);
-          angles.addAll(customAngles);
+          // 자세분석 측면에 관련된 커스텀 각도만 필터
+          const postureSideCustomKeys = {
+            'PelvicTilt', 'Custom_LLA', 'Custom_TKA',
+            'Custom_CVA', 'Custom_CLA', 'SwayRatio',
+          };
+          for (final key in postureSideCustomKeys) {
+            if (customAngles.containsKey(key)) {
+              angles[key] = customAngles[key];
+            }
+          }
+          // 커스텀 값이 있으면 대응하는 표준 값 제거 (중복 방지)
+          if (angles.containsKey('Custom_CVA')) angles.remove('CVA');
+          if (angles.containsKey('Custom_CLA')) angles.remove('CLA');
+          if (angles.containsKey('Custom_LLA')) angles.remove('LLA');
+          if (angles.containsKey('Custom_TKA')) angles.remove('TKA');
         }
         break;
       case AnalysisViewType.headneckFront:
@@ -273,14 +288,19 @@ class _EditImageScreenState extends State<EditImageScreen> {
         angles['CVA'] = calculator.calculateCVA();
         angles['CMA'] = calculator.calculateCMA();
         angles['CLA'] = calculator.calculateCLA();
-
-        if (customLandmarks != null) {
+        // 커스텀 랜드마크(33+)가 실제 존재할 때만 해당 각도 추가
+        if (customLandmarks != null &&
+            customLandmarks.keys.any((k) => k >= 33)) {
           final customAngles =
               AngleCalculator.calculateAllAngles(customLandmarks);
-          if (customAngles.containsKey('Custom_CVA'))
+          if (customAngles.containsKey('Custom_CVA')) {
             angles['Custom_CVA'] = customAngles['Custom_CVA'];
-          if (customAngles.containsKey('Custom_CLA'))
+            angles.remove('CVA'); // 중복 방지
+          }
+          if (customAngles.containsKey('Custom_CLA')) {
             angles['Custom_CLA'] = customAngles['Custom_CLA'];
+            angles.remove('CLA'); // 중복 방지
+          }
         }
         break;
       case AnalysisViewType.headneckBending:

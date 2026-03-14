@@ -3936,58 +3936,60 @@ class AppLocalizationsHi extends AppLocalizations {
   String get statusNotMeasurable => 'N/A';
 
   @override
-  String get desktopServerConnected => 'Server Connected';
+  String get desktopServerConnected => 'सर्वर कनेक्टेड';
 
   @override
-  String get desktopServerDisconnected => 'Server Not Connected';
+  String get desktopServerDisconnected => 'सर्वर कनेक्ट नहीं है';
 
   @override
-  String get desktopServerOn => 'Server On';
+  String get desktopServerOn => 'सर्वर चालू';
 
   @override
-  String get desktopServerOff => 'Server Off';
+  String get desktopServerOff => 'सर्वर बंद';
 
   @override
   String get desktopServerGuide =>
-      'Run: cd server && uvicorn main:app --host 127.0.0.1 --port 8001';
+      'चलाएँ: cd server && uvicorn main:app --host 127.0.0.1 --port 8001';
 
   @override
   String get desktopLoadFileHint =>
-      'Click the button on the right panel to load a file';
+      'फ़ाइल लोड करने के लिए दाएँ पैनल पर बटन क्लिक करें';
 
   @override
-  String get desktopAnalyzing => 'Analyzing...';
+  String get desktopAnalyzing => 'विश्लेषण हो रहा है...';
 
   @override
-  String get desktopAngleMeasurements => 'Angle Measurements';
+  String get desktopAngleMeasurements => 'कोण माप';
 
   @override
-  String get desktopViewType => 'View Type';
+  String get desktopViewType => 'दृश्य प्रकार';
 
   @override
-  String get desktopFront => 'Front';
+  String get desktopFront => 'सामने';
 
   @override
-  String get desktopAngle => 'Angle';
+  String get desktopAngle => 'कोण';
 
   @override
-  String get desktopValue => 'Value';
+  String get desktopValue => 'मान';
 
   @override
-  String get desktopHowToUse => 'How to use';
+  String get desktopHowToUse => 'उपयोग कैसे करें';
 
   @override
-  String get desktopHowToUseStep1 => '1. Select an image file (right panel)';
+  String get desktopHowToUseStep1 => '1. एक छवि फ़ाइल चुनें (दायाँ पैनल)';
 
   @override
   String get desktopHowToUseStep2 =>
-      '2. Click \'Start Analysis\' to detect pose';
+      '2. पोज़ का पता लगाने के लिए \'विश्लेषण शुरू करें\' पर क्लिक करें';
 
   @override
-  String get desktopHowToUseStep3 => '3. Drag landmarks to correct positions';
+  String get desktopHowToUseStep3 =>
+      '3. स्थिति सही करने के लिए लैंडमार्क खींचें';
 
   @override
-  String get desktopHowToUseStep4 => '4. Angles are recalculated in real-time';
+  String get desktopHowToUseStep4 =>
+      '4. कोण वास्तविक समय में पुनर्गणना किए जाते हैं';
 
   @override
   String get ok => 'OK';
@@ -3998,4 +4000,102 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get keyframeGenerationFailedMessage =>
       'Some keyframe images could not be generated properly.';
+
+  @override
+  String get licenseLoginButton => 'लॉगिन';
+
+  @override
+  String get licenseSignupButton => 'साइन अप';
+
+  @override
+  String get licenseName => 'नाम';
+
+  @override
+  String get licenseEmail => 'ईमेल';
+
+  @override
+  String get licensePassword => 'पासवर्ड';
+
+  @override
+  String get licenseConfirmPassword => 'पासवर्ड की पुष्टि करें';
+
+  @override
+  String get licenseNameRequired => 'कृपया अपना नाम दर्ज करें।';
+
+  @override
+  String get licenseEmailRequired => 'कृपया अपना ईमेल दर्ज करें।';
+
+  @override
+  String get licenseEmailInvalid => 'कृपया एक मान्य ईमेल दर्ज करें।';
+
+  @override
+  String get licensePasswordRequired => 'कृपया अपना पासवर्ड दर्ज करें।';
+
+  @override
+  String get licensePasswordTooShort =>
+      'पासवर्ड कम से कम 6 अक्षर का होना चाहिए।';
+
+  @override
+  String get licensePasswordMismatch => 'पासवर्ड मेल नहीं खाते।';
+
+  @override
+  String get licenseNoAccount => 'खाता नहीं है?';
+
+  @override
+  String get licenseHasAccount => 'पहले से खाता है?';
+
+  @override
+  String get licenseForgotPassword => 'पासवर्ड भूल गए?';
+
+  @override
+  String get licenseResetDescription =>
+      'अपना ईमेल दर्ज करें और हम आपको पासवर्ड रीसेट लिंक भेजेंगे।';
+
+  @override
+  String get licenseResetButton => 'रीसेट लिंक भेजें';
+
+  @override
+  String get licenseResetSent => 'पासवर्ड रीसेट ईमेल भेज दिया गया है।';
+
+  @override
+  String get licenseInvalidCredentials => 'ईमेल या पासवर्ड गलत है।';
+
+  @override
+  String get licenseEmailExists => 'यह ईमेल पहले से पंजीकृत है।';
+
+  @override
+  String get licenseNetworkError => 'कृपया अपना नेटवर्क कनेक्शन जांचें।';
+
+  @override
+  String get licenseAccountDisabled =>
+      'खाता अक्षम है। कृपया सहायता से संपर्क करें।';
+
+  @override
+  String get licenseServerError =>
+      'सर्वर त्रुटि। कृपया बाद में पुनः प्रयास करें।';
+
+  @override
+  String get licenseUnknownError => 'एक अज्ञात त्रुटि हुई।';
+
+  @override
+  String get licenseTrialActive => 'निःशुल्क परीक्षण';
+
+  @override
+  String get licenseActive => 'लाइसेंस सक्रिय';
+
+  @override
+  String get licenseDaysLeft => ' दिन शेष';
+
+  @override
+  String get licensePlan => 'योजना';
+
+  @override
+  String get licenseManage => 'सदस्यता प्रबंधित करें';
+
+  @override
+  String get licenseLogout => 'लॉगआउट';
+
+  @override
+  String get licenseLogoutConfirm =>
+      'क्या आप लॉगआउट करना चाहते हैं? ऐप का उपयोग करने के लिए आपको फिर से लॉगिन करना होगा।';
 }

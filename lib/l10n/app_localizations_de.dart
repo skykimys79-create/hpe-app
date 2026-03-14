@@ -3908,58 +3908,60 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statusNotMeasurable => 'k.A.';
 
   @override
-  String get desktopServerConnected => 'Server Connected';
+  String get desktopServerConnected => 'Server verbunden';
 
   @override
-  String get desktopServerDisconnected => 'Server Not Connected';
+  String get desktopServerDisconnected => 'Server nicht verbunden';
 
   @override
-  String get desktopServerOn => 'Server On';
+  String get desktopServerOn => 'Server an';
 
   @override
-  String get desktopServerOff => 'Server Off';
+  String get desktopServerOff => 'Server aus';
 
   @override
   String get desktopServerGuide =>
-      'Run: cd server && uvicorn main:app --host 127.0.0.1 --port 8001';
+      'Ausführen: cd server && uvicorn main:app --host 127.0.0.1 --port 8001';
 
   @override
   String get desktopLoadFileHint =>
-      'Click the button on the right panel to load a file';
+      'Klicken Sie auf die Schaltfläche im rechten Panel, um eine Datei zu laden';
 
   @override
-  String get desktopAnalyzing => 'Analyzing...';
+  String get desktopAnalyzing => 'Analyse läuft...';
 
   @override
-  String get desktopAngleMeasurements => 'Angle Measurements';
+  String get desktopAngleMeasurements => 'Winkelmessungen';
 
   @override
-  String get desktopViewType => 'View Type';
+  String get desktopViewType => 'Ansichtstyp';
 
   @override
-  String get desktopFront => 'Front';
+  String get desktopFront => 'Vorderseite';
 
   @override
-  String get desktopAngle => 'Angle';
+  String get desktopAngle => 'Winkel';
 
   @override
-  String get desktopValue => 'Value';
+  String get desktopValue => 'Wert';
 
   @override
-  String get desktopHowToUse => 'How to use';
+  String get desktopHowToUse => 'Anleitung';
 
   @override
-  String get desktopHowToUseStep1 => '1. Select an image file (right panel)';
+  String get desktopHowToUseStep1 => '1. Bilddatei auswählen (rechtes Panel)';
 
   @override
   String get desktopHowToUseStep2 =>
-      '2. Click \'Start Analysis\' to detect pose';
+      '2. Klicken Sie auf \'Analyse starten\' zur Poseerkennung';
 
   @override
-  String get desktopHowToUseStep3 => '3. Drag landmarks to correct positions';
+  String get desktopHowToUseStep3 =>
+      '3. Ziehen Sie die Markierungen zur Korrektur';
 
   @override
-  String get desktopHowToUseStep4 => '4. Angles are recalculated in real-time';
+  String get desktopHowToUseStep4 =>
+      '4. Winkel werden in Echtzeit neu berechnet';
 
   @override
   String get ok => 'OK';
@@ -3970,4 +3972,104 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get keyframeGenerationFailedMessage =>
       'Some keyframe images could not be generated properly.';
+
+  @override
+  String get licenseLoginButton => 'Anmelden';
+
+  @override
+  String get licenseSignupButton => 'Registrieren';
+
+  @override
+  String get licenseName => 'Name';
+
+  @override
+  String get licenseEmail => 'E-Mail';
+
+  @override
+  String get licensePassword => 'Passwort';
+
+  @override
+  String get licenseConfirmPassword => 'Passwort bestätigen';
+
+  @override
+  String get licenseNameRequired => 'Bitte geben Sie Ihren Namen ein.';
+
+  @override
+  String get licenseEmailRequired => 'Bitte geben Sie Ihre E-Mail ein.';
+
+  @override
+  String get licenseEmailInvalid => 'Bitte geben Sie eine gültige E-Mail ein.';
+
+  @override
+  String get licensePasswordRequired => 'Bitte geben Sie Ihr Passwort ein.';
+
+  @override
+  String get licensePasswordTooShort =>
+      'Das Passwort muss mindestens 6 Zeichen lang sein.';
+
+  @override
+  String get licensePasswordMismatch => 'Die Passwörter stimmen nicht überein.';
+
+  @override
+  String get licenseNoAccount => 'Kein Konto?';
+
+  @override
+  String get licenseHasAccount => 'Bereits ein Konto?';
+
+  @override
+  String get licenseForgotPassword => 'Passwort vergessen?';
+
+  @override
+  String get licenseResetDescription =>
+      'Geben Sie Ihre E-Mail ein und wir senden Ihnen einen Link zum Zurücksetzen.';
+
+  @override
+  String get licenseResetButton => 'Link senden';
+
+  @override
+  String get licenseResetSent =>
+      'E-Mail zum Zurücksetzen des Passworts wurde gesendet.';
+
+  @override
+  String get licenseInvalidCredentials => 'E-Mail oder Passwort ist falsch.';
+
+  @override
+  String get licenseEmailExists => 'Diese E-Mail ist bereits registriert.';
+
+  @override
+  String get licenseNetworkError =>
+      'Bitte überprüfen Sie Ihre Netzwerkverbindung.';
+
+  @override
+  String get licenseAccountDisabled =>
+      'Konto deaktiviert. Bitte kontaktieren Sie den Support.';
+
+  @override
+  String get licenseServerError =>
+      'Serverfehler. Bitte versuchen Sie es später erneut.';
+
+  @override
+  String get licenseUnknownError => 'Ein unbekannter Fehler ist aufgetreten.';
+
+  @override
+  String get licenseTrialActive => 'Kostenlose Testversion';
+
+  @override
+  String get licenseActive => 'Lizenz aktiv';
+
+  @override
+  String get licenseDaysLeft => ' Tage übrig';
+
+  @override
+  String get licensePlan => 'Plan';
+
+  @override
+  String get licenseManage => 'Abonnement verwalten';
+
+  @override
+  String get licenseLogout => 'Abmelden';
+
+  @override
+  String get licenseLogoutConfirm =>
+      'Möchten Sie sich abmelden? Sie müssen sich erneut anmelden, um die App zu verwenden.';
 }

@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:hpe/l10n/app_localizations.dart';
+import 'package:hpe/providers/license_provider.dart';
+import 'package:hpe/providers/locale_provider.dart';
 import 'package:hpe/services/server_connection_service.dart';
 import 'package:hpe/screens/report_screen.dart';
 import 'package:hpe/screens/setting_screen.dart';
@@ -25,6 +27,7 @@ class _DesktopMainScreenState extends State<DesktopMainScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final serverStatus = context.watch<ServerConnectionService>();
+    final licenseProvider = context.watch<LicenseProvider>();
 
     return Scaffold(
       body: Row(
@@ -61,6 +64,12 @@ class _DesktopMainScreenState extends State<DesktopMainScreen> {
                   const SizedBox(height: 8),
                   // 서버 연결 상태 표시
                   _buildServerStatus(serverStatus, l10n),
+                  const SizedBox(height: 6),
+                  // 라이선스 상태 표시
+                  _buildLicenseStatus(licenseProvider, l10n),
+                  const SizedBox(height: 8),
+                  // 다국어 선택 드롭다운
+                  _buildLanguageDropdown(context, l10n),
                 ],
               ),
             ),
@@ -169,6 +178,137 @@ class _DesktopMainScreenState extends State<DesktopMainScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// 라이선스 상태 인디케이터
+  Widget _buildLicenseStatus(LicenseProvider license, AppLocalizations l10n) {
+    final isTrial = license.isTrial;
+    final color = isTrial ? Colors.orange : Colors.deepPurple;
+    final label = isTrial
+        ? 'Trial: ${license.trialDaysRemaining}${l10n.licenseDaysLeft}'
+        : 'Pro';
+
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: color.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: color, width: 1),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                isTrial ? Icons.timer : Icons.verified,
+                size: 14,
+                color: color,
+              ),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 11,
+                  color: color,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (license.userEmail != null) ...[
+          const SizedBox(height: 4),
+          Text(
+            license.userEmail!,
+            style: TextStyle(
+              fontSize: 9,
+              color: Colors.grey[500],
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ],
+    );
+  }
+
+  /// 다국어 선택 드롭다운 버튼
+  Widget _buildLanguageDropdown(BuildContext context, AppLocalizations l10n) {
+    final localeProvider = context.watch<LocaleProvider>();
+    final currentLocale = localeProvider.locale;
+
+    String _getLanguageName(Locale locale) {
+      switch (locale.languageCode) {
+        case 'ko': return l10n.korean;
+        case 'zh': return l10n.chinese;
+        case 'ja': return l10n.japanese;
+        case 'fr': return l10n.french;
+        case 'it': return l10n.italian;
+        case 'ar': return l10n.arabic;
+        case 'hi': return l10n.hindi;
+        case 'de': return l10n.german;
+        case 'es': return l10n.spanish;
+        default: return l10n.english;
+      }
+    }
+
+    String _getFlagEmoji(Locale locale) {
+      switch (locale.languageCode) {
+        case 'ko': return '\ud83c\uddf0\ud83c\uddf7';
+        case 'zh': return '\ud83c\udde8\ud83c\uddf3';
+        case 'ja': return '\ud83c\uddef\ud83c\uddf5';
+        case 'fr': return '\ud83c\uddeb\ud83c\uddf7';
+        case 'it': return '\ud83c\uddee\ud83c\uddf9';
+        case 'ar': return '\ud83c\uddf8\ud83c\udde6';
+        case 'hi': return '\ud83c\uddee\ud83c\uddf3';
+        case 'de': return '\ud83c\udde9\ud83c\uddea';
+        case 'es': return '\ud83c\uddea\ud83c\uddf8';
+        default: return '\ud83c\uddfa\ud83c\uddf8';
+      }
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.grey.shade300),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<Locale>(
+          value: L10n.all.firstWhere(
+            (l) => l.languageCode == currentLocale.languageCode,
+            orElse: () => const Locale('en'),
+          ),
+          isDense: true,
+          icon: const Icon(Icons.arrow_drop_down, size: 20, color: Colors.black54),
+          style: const TextStyle(fontSize: 12, color: Colors.black87),
+          dropdownColor: Colors.white,
+          borderRadius: BorderRadius.circular(8),
+          items: L10n.all.map((locale) {
+            return DropdownMenuItem<Locale>(
+              value: locale,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(_getFlagEmoji(locale), style: const TextStyle(fontSize: 14)),
+                  const SizedBox(width: 6),
+                  Text(
+                    _getLanguageName(locale),
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                ],
+              ),
+            );
+          }).toList(),
+          onChanged: (Locale? newLocale) {
+            if (newLocale != null) {
+              localeProvider.setLocale(newLocale);
+            }
+          },
+        ),
       ),
     );
   }

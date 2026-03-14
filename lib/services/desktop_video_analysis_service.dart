@@ -76,6 +76,7 @@ class DesktopVideoAnalysisService {
       final movementCycleAngles =
           _calculateMovementCycleAngles(calculator, landmarks);
       for (final entry in movementCycleAngles.entries) {
+        // 기본 각도 키(WESA, ESHA 등)는 항상 추가 — 주기 감지에 필수
         angles.putIfAbsent(entry.key, () => entry.value);
       }
 
@@ -559,7 +560,22 @@ class DesktopVideoAnalysisService {
       }
     } catch (_) {}
 
-    // 2) Windows 일반 설치 경로 확인
+    // 2) 앱 실행 파일 옆 ffmpeg 탐색 (ZIP 번들 포함)
+    if (Platform.isWindows) {
+      final exeDir = File(Platform.resolvedExecutable).parent;
+      final bundledPaths = [
+        p.join(exeDir.path, 'ffmpeg', 'ffmpeg.exe'),   // hpe.exe 옆 ffmpeg/
+        p.join(exeDir.path, 'ffmpeg.exe'),              // hpe.exe 옆 직접
+      ];
+      for (final fp in bundledPaths) {
+        if (File(fp).existsSync()) {
+          _cachedFfmpegPath = fp;
+          return _cachedFfmpegPath;
+        }
+      }
+    }
+
+    // 3) Windows 일반 설치 경로 확인
     if (Platform.isWindows) {
       final commonPaths = [
         r'C:\ffmpeg\bin\ffmpeg.exe',

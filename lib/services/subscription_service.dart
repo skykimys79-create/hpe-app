@@ -12,8 +12,14 @@ class SubscriptionService {
   // Entitlement ID (RevenueCat 대시보드 설정값)
   static const _entitlementId = 'premium';
 
+  /// 데스크톱 환경 여부 (Windows/macOS/Linux)
+  static bool get _isDesktop => Platform.isWindows || Platform.isMacOS || Platform.isLinux;
+
   // 초기화 함수
   static Future<void> init() async {
+    // 데스크톱: RevenueCat 미지원 → 초기화 건너뜀
+    if (_isDesktop) return;
+
     // 디버그 로그 활성화
     await Purchases.setLogLevel(LogLevel.debug);
 
@@ -27,6 +33,7 @@ class SubscriptionService {
 
   // 현재 프리미엄 상태 확인
   static Future<bool> checkProStatus() async {
+    if (_isDesktop) return true; // 데스크톱: 항상 Pro
     try {
       CustomerInfo customerInfo = await Purchases.getCustomerInfo();
       return customerInfo.entitlements.all[_entitlementId]?.isActive ?? false;
@@ -38,6 +45,7 @@ class SubscriptionService {
 
   // 결제 화면(Paywall) 표시
   static Future<bool> showPaywall() async {
+    if (_isDesktop) return true; // 데스크톱: Paywall 불필요
     try {
       // RevenueCat UI로 Paywall 표시
       PaywallResult result = await RevenueCatUI.presentPaywallIfNeeded(_entitlementId);
@@ -50,6 +58,7 @@ class SubscriptionService {
 
   // 구매 복원
   static Future<bool> restorePurchases() async {
+    if (_isDesktop) return true; // 데스크톱: 복원 불필요
     try {
       CustomerInfo customerInfo = await Purchases.restorePurchases();
       return customerInfo.entitlements.all[_entitlementId]?.isActive ?? false;
@@ -61,6 +70,7 @@ class SubscriptionService {
 
   // 실시간 상태 업데이트 리스너 등록 (Provider에서 사용)
   static void listenToPurchaseUpdates(Function(bool isPro) onUpdate) {
+    if (_isDesktop) return; // 데스크톱: 리스너 불필요
     Purchases.addCustomerInfoUpdateListener((customerInfo) {
       bool isPro = customerInfo.entitlements.all[_entitlementId]?.isActive ?? false;
       onUpdate(isPro);

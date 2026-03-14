@@ -35,9 +35,14 @@ import 'package:hpe/screens/video_trimmer_screen.dart';
 import 'package:hpe/services/static_painter_render_service.dart';
 import 'package:hpe/widgets/analysis_painter.dart';
 import 'package:hpe/widgets/custom_analysis_painter.dart';
+import 'package:hpe/widgets/movement_pose_painter.dart';
 import 'package:hpe/screens/golf_result_screen.dart';
 import 'package:hpe/screens/gait_result_screen.dart';
 import 'package:hpe/models/golf_analysis_result.dart';
+import 'package:hpe/models/report_model.dart';
+import 'package:hpe/models/static_analysis_result.dart';
+import 'package:hpe/services/database_service.dart';
+import 'dart:convert';
 
 /// PDF 그래프 데이터 포인트 (움직임 분석 평균 주기 그래프용)
 class _PdfChartPoint extends pw.PointChartValue {
@@ -58,6 +63,9 @@ class DesktopViewResult {
   final Map<String, double?> angles;
   final Uint8List? analyzedImageBytes;
   final Map<int, Offset> landmarks;
+  final File? loadedFile;
+  final ui.Image? decodedImage;
+  final List<AnalysisResult>? diagnosisResults;
 
   DesktopViewResult({
     required this.viewKey,
@@ -65,6 +73,9 @@ class DesktopViewResult {
     required this.angles,
     this.analyzedImageBytes,
     required this.landmarks,
+    this.loadedFile,
+    this.decodedImage,
+    this.diagnosisResults,
   });
 }
 
@@ -99,6 +110,11 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
   Map<String, double?>? _angles;
   List<AnalysisResult>? _diagnosisResults;
 
+  // 원본 AI 분석 결과 (세부조정 전 스냅샷 — 병합용)
+  Map<int, Offset>? _originalLandmarks;
+  Map<String, double?>? _originalAngles;
+  List<AnalysisResult>? _originalDiagnosisResults;
+
   // 마우스 드래그 보정 상태
   int? _draggingLandmarkId;
   Offset _dragTouchOffset = Offset.zero;
@@ -117,6 +133,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
 
   // RepaintBoundary 키 (이미지 캡처용)
   final GlobalKey _repaintKey = GlobalKey();
+  bool _captureMode = false; // 캡처 모드: landmark 점 숨기고 오버레이만 렌더링
 
   @override
   void initState() {
@@ -125,6 +142,36 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
     _poseService = PoseServiceDesktop(serverUrl: serverService.serverUrl);
     // 분석 타입에 따른 기본 뷰 설정
     _selectedViewType = _getAvailableViewTypes().first['key']!;
+  }
+
+  @override
+  void didUpdateWidget(covariant DesktopAnalysisScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // 분석 모드가 변경되면 모든 상태를 초기화
+    if (oldWidget.analysisMode != widget.analysisMode ||
+        oldWidget.analysisType != widget.analysisType) {
+      setState(() {
+        _loadedFile = null;
+        _decodedImage = null;
+        _isAnalyzing = false;
+        _isProcessing = false;
+        _errorMessage = null;
+        _currentLandmarks = null;
+        _angles = null;
+        _diagnosisResults = null;
+        _originalLandmarks = null;
+        _originalAngles = null;
+        _originalDiagnosisResults = null;
+        _draggingLandmarkId = null;
+        _dragTouchOffset = Offset.zero;
+        _poseCenterX = 0.0;
+        _viewResults.clear();
+        _patientName = '-';
+        _patientGender = 'male';
+        // 새 모드에 맞는 기본 뷰 타입 설정
+        _selectedViewType = _getAvailableViewTypes().first['key']!;
+      });
+    }
   }
 
   @override
@@ -413,9 +460,18 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
 
     final serverService = context.read<ServerConnectionService>();
     if (!serverService.isConnected) {
-      setState(() => _errorMessage =
-          'Server is not connected. Please start the server first.');
-      return;
+      // 서버 미연결 시 한 번 더 즉시 확인
+      final connected = await serverService.checkNow();
+      if (!connected) {
+        setState(() => _errorMessage =
+            'AI 서버에 연결할 수 없습니다.\n\n'
+            '가능한 원인:\n'
+            '• hpe-server.exe가 백신(Windows Defender)에 의해 차단됨\n'
+            '• Visual C++ 재배포 패키지가 설치되지 않음\n'
+            '• 서버가 아직 시작되지 않음 (잠시 후 다시 시도)\n\n'
+            '해결 방법: Windows 보안 → 바이러스 및 위협 방지 → 제외 항목에 hpe-server 폴더 추가');
+        return;
+      }
     }
 
     setState(() {
@@ -430,7 +486,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
         if (result == null || !result.hasLandmarks) {
           setState(() {
             _isAnalyzing = false;
-            _errorMessage = 'No pose detected. Please try a clearer image.';
+            _errorMessage = '포즈를 감지하지 못했습니다.\n사람이 잘 보이는 선명한 이미지를 사용해주세요.';
           });
           return;
         }
@@ -441,6 +497,13 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
         });
 
         _recalculateAngles();
+
+        // 원본 AI 분석 결과 스냅샷 (세부조정 전 보존)
+        _originalLandmarks = Map<int, Offset>.from(_currentLandmarks!);
+        _originalAngles = _angles != null ? Map<String, double?>.from(_angles!) : null;
+        _originalDiagnosisResults = _diagnosisResults != null
+            ? List<AnalysisResult>.from(_diagnosisResults!)
+            : null;
       } else {
         await _ensureVideoThumbnailAvailable(_loadedFile!.path);
 
@@ -452,7 +515,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
         if (result == null || result.framesWithPose.isEmpty) {
           setState(() {
             _isAnalyzing = false;
-            _errorMessage = 'No pose detected in the video.';
+            _errorMessage = '영상에서 포즈를 감지하지 못했습니다.\n사람이 잘 보이는 영상을 사용해주세요.';
           });
           return;
         }
@@ -464,6 +527,13 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
         });
 
         _recalculateAngles();
+
+        // 원본 AI 분석 결과 스냅샷 (세부조정 전 보존)
+        _originalLandmarks = Map<int, Offset>.from(_currentLandmarks!);
+        _originalAngles = _angles != null ? Map<String, double?>.from(_angles!) : null;
+        _originalDiagnosisResults = _diagnosisResults != null
+            ? List<AnalysisResult>.from(_diagnosisResults!)
+            : null;
       }
     } catch (e) {
       final message = e is StateError ? e.message : 'Analysis failed: $e';
@@ -516,6 +586,60 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
     });
   }
 
+  /// 원본 AI 분석 결과(result_table/photo) + 세부조정 결과(control_result_table/photo) 병합.
+  /// 1. 병합 랜드마크로 해당 뷰의 모든 표준 각도를 완전히 재계산
+  /// 2. 커스텀 랜드마크(33+) 존재 시 커스텀 각도 추가
+  /// 3. 커스텀 값 존재 시 대응 표준 값 제거 (중복 방지)
+  /// 4. 커스텀 없으면 기존 표준 값 그대로 사용
+  ({
+    Map<int, Offset> mergedLandmarks,
+    Map<String, double?> mergedAngles,
+    List<AnalysisResult>? mergedDiagnosis,
+  }) _mergeResults() {
+    // 원본이 없으면 (분석시작 후 바로 완료) 현재 상태 그대로 반환
+    if (_originalLandmarks == null || _originalAngles == null) {
+      return (
+        mergedLandmarks: Map<int, Offset>.from(_currentLandmarks ?? {}),
+        mergedAngles: Map<String, double?>.from(_angles ?? {}),
+        mergedDiagnosis: _diagnosisResults != null
+            ? List<AnalysisResult>.from(_diagnosisResults!)
+            : null,
+      );
+    }
+
+    // ── 랜드마크 병합: 원본(0-32) + 현재(세부조정 좌표 + 커스텀 33+) ──
+    final mergedLandmarks = Map<int, Offset>.from(_originalLandmarks!);
+    if (_currentLandmarks != null) {
+      mergedLandmarks.addAll(_currentLandmarks!); // 현재가 덮어쓰기
+    }
+
+    // ── 각도 병합: 병합 랜드마크로 모든 표준 각도를 완전히 재계산 ──
+    // _calculateViewSpecificAngles 는 표준 각도 + 커스텀 각도 + 중복 제거를 모두 처리
+    final calculator = AngleCalculator.fromCorrection(mergedLandmarks);
+    final viewType = _getAnalysisViewType();
+    final mergedAngles = _calculateViewSpecificAngles(
+      calculator, viewType, mergedLandmarks,
+    );
+
+    // ── 진단 재계산 ──
+    final l10n = AppLocalizations.of(context);
+    List<AnalysisResult>? mergedDiagnosis;
+    if (l10n != null) {
+      mergedDiagnosis = DiagnosisService.diagnose(
+        mergedAngles,
+        l10n,
+        isCorrected: true,
+        correctedLandmarks: mergedLandmarks,
+      );
+    }
+
+    return (
+      mergedLandmarks: mergedLandmarks,
+      mergedAngles: mergedAngles,
+      mergedDiagnosis: mergedDiagnosis,
+    );
+  }
+
   /// edit_image_screen.dart 166~531행의 _calculateAngles() 로직 완전 이식
   Map<String, double?> _calculateViewSpecificAngles(
     AngleCalculator calculator,
@@ -524,17 +648,13 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
   ) {
     final angles = <String, double?>{};
 
-    // isLeftVisible 판별 (edit_image_screen.dart 동일 로직)
-    bool isLeftVisible = true;
-    final leftShoulder =
-        _currentLandmarks?[11]; // PoseLandmarkType.leftShoulder.index
-    final rightShoulder =
-        _currentLandmarks?[12]; // PoseLandmarkType.rightShoulder.index
-    if (leftShoulder != null && rightShoulder != null) {
-      // 데스크톱에서는 서버 결과이므로 visibility 없음 → 좌표 위치로 판별
-      // 측면뷰에서 더 멀리 보이는 쪽이 카메라에 가까운 쪽
-      isLeftVisible = true; // 기본값, 사용자가 뷰 타입으로 구분
-    }
+    // isLeftVisible 판별: 선택된 뷰 타입에 따라 결정
+    // leftSide = 좌측이 카메라에 보임 → 좌측 랜드마크 사용 (useLeft: true)
+    // rightSide = 우측이 카메라에 보임 → 우측 랜드마크 사용 (useLeft: false)
+    final bool isLeftVisible = _selectedViewType == 'leftSide' ||
+        _selectedViewType == 'leftBending' ||
+        _selectedViewType == 'oneLegBackLeft' ||
+        _selectedViewType == 'pkbLeft';
 
     switch (viewType) {
       case AnalysisViewType.postureFront:
@@ -603,10 +723,26 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
         angles['HKAA'] = calculator.calculateKVA(useLeft: isLeftVisible);
         angles['KAFA(AA)'] = calculator.calculateKAFA(useLeft: isLeftVisible);
         angles['FA'] = calculator.calculateFA(useLeft: isLeftVisible);
-        if (customLandmarks != null) {
+        // 커스텀 랜드마크(33+)가 실제 존재할 때만 해당 각도 추가
+        if (customLandmarks != null &&
+            customLandmarks.keys.any((k) => k >= 33)) {
           final customAngles =
               AngleCalculator.calculateAllAngles(customLandmarks);
-          angles.addAll(customAngles);
+          // 자세분석 측면에 관련된 커스텀 각도만 필터
+          const postureSideCustomKeys = {
+            'PelvicTilt', 'Custom_LLA', 'Custom_TKA',
+            'Custom_CVA', 'Custom_CLA', 'SwayRatio',
+          };
+          for (final key in postureSideCustomKeys) {
+            if (customAngles.containsKey(key)) {
+              angles[key] = customAngles[key];
+            }
+          }
+          // 커스텀 값이 있으면 대응하는 표준 값 제거 (중복 방지)
+          if (angles.containsKey('Custom_CVA')) angles.remove('CVA');
+          if (angles.containsKey('Custom_CLA')) angles.remove('CLA');
+          if (angles.containsKey('Custom_LLA')) angles.remove('LLA');
+          if (angles.containsKey('Custom_TKA')) angles.remove('TKA');
         }
         break;
 
@@ -627,13 +763,19 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
         angles['CVA'] = calculator.calculateCVA();
         angles['CMA'] = calculator.calculateCMA();
         angles['CLA'] = calculator.calculateCLA();
-        if (customLandmarks != null) {
+        // 커스텀 랜드마크(33+)가 실제 존재할 때만 해당 각도 추가
+        if (customLandmarks != null &&
+            customLandmarks.keys.any((k) => k >= 33)) {
           final customAngles =
               AngleCalculator.calculateAllAngles(customLandmarks);
-          if (customAngles.containsKey('Custom_CVA'))
+          if (customAngles.containsKey('Custom_CVA')) {
             angles['Custom_CVA'] = customAngles['Custom_CVA'];
-          if (customAngles.containsKey('Custom_CLA'))
+            angles.remove('CVA'); // 중복 방지
+          }
+          if (customAngles.containsKey('Custom_CLA')) {
             angles['Custom_CLA'] = customAngles['Custom_CLA'];
+            angles.remove('CLA'); // 중복 방지
+          }
         }
         break;
 
@@ -1031,11 +1173,24 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
   /// 분석 결과가 있을 때 AnalysisPainter / CustomAnalysisPainter 를 생성하여 반환.
   /// _DesktopLandmarkPainter 의 overlayPainter 에 전달 → 안드로이드와 동일한 오버레이 렌더링.
   CustomPainter? _buildAnalysisOverlayPainter(
-      AppLocalizations l10n, Size imageSize) {
+      AppLocalizations l10n, Size imageSize, {double displayScale = 1.0}) {
     if (_angles == null || _currentLandmarks == null) return null;
 
     final viewType = _getAnalysisViewType();
     final correctedLm = Map<int, Offset>.from(_currentLandmarks!);
+
+    // 우측 뷰 여부 판별 (painter에 전달하여 올바른 랜드마크 사용)
+    final bool? forceRightSide = (_selectedViewType == 'rightSide' ||
+            _selectedViewType == 'rightBending' ||
+            _selectedViewType == 'oneLegBackRight' ||
+            _selectedViewType == 'pkbRight')
+        ? true
+        : (_selectedViewType == 'leftSide' ||
+                _selectedViewType == 'leftBending' ||
+                _selectedViewType == 'oneLegBackLeft' ||
+                _selectedViewType == 'pkbLeft')
+            ? false
+            : null; // front/back 등은 자동 감지
 
     // 측면 커스텀 뷰에서는 CustomAnalysisPainter 사용 (Android와 동일)
     final shouldUseCustomPainter = correctedLm.isNotEmpty &&
@@ -1050,6 +1205,8 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
         imageSize: imageSize,
         l10n: l10n,
         showLabels: true,
+        displayScale: displayScale,
+        forceRightSide: forceRightSide,
       );
     }
 
@@ -1060,6 +1217,8 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
       l10n: l10n,
       correctedLandmarks: correctedLm,
       showLabels: true,
+      displayScale: displayScale,
+      forceRightSide: forceRightSide,
     );
   }
 
@@ -1077,41 +1236,73 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
       orElse: () => viewTypes.first,
     );
 
-    // StaticPainterRenderService를 사용하여 Android와 동일한 분석 오버레이 렌더링
+    // ── 원본 + 세부조정 결과 병합 ──
+    final merged = _mergeResults();
+
+    // ── RepaintBoundary 캡처: 병합된 오버레이 포함 이미지 ──
+    // 1) 병합 데이터로 임시 교체 (오버레이가 병합 결과로 렌더링되도록)
+    // 2) captureMode ON → landmark 점/라벨 숨김
+    // 3) RepaintBoundary.toImage() 로 캡처
+    // 4) 원래 live 상태 복원
+    final savedLandmarks = _currentLandmarks;
+    final savedAngles = _angles;
+    final savedDiagnosis = _diagnosisResults;
+
     Uint8List? imageBytes;
     try {
-      final l10n = AppLocalizations.of(context)!;
-      final renderService = StaticPainterRenderService();
-      final viewType = _getAnalysisViewType();
+      setState(() {
+        _currentLandmarks = merged.mergedLandmarks;
+        _angles = merged.mergedAngles;
+        _diagnosisResults = merged.mergedDiagnosis;
+        _captureMode = true;
+      });
+      await Future.delayed(const Duration(milliseconds: 150)); // repaint 대기
 
-      final analysisResult = PoseAnalysisResult(
-        angles: Map<String, double?>.from(_angles!),
-      );
-
-      final renderedImage = await renderService.renderAnalyzedImage(
-        baseUiImage: _decodedImage!,
-        analysisResult: analysisResult,
-        viewType: viewType,
-        l10n: l10n,
-        correctedLandmarks: Map<int, Offset>.from(_currentLandmarks!),
-        showLabels: true,
-      );
-
-      final byteData = await renderedImage.toByteData(
-        format: ui.ImageByteFormat.png,
-      );
-      imageBytes = byteData?.buffer.asUint8List();
+      final boundary = _repaintKey.currentContext?.findRenderObject()
+          as RenderRepaintBoundary?;
+      if (boundary != null) {
+        final capturedImage = await boundary.toImage(pixelRatio: 2.0);
+        final byteData =
+            await capturedImage.toByteData(format: ui.ImageByteFormat.png);
+        if (byteData != null) {
+          imageBytes = byteData.buffer.asUint8List();
+        }
+      }
     } catch (e) {
-      debugPrint('Image render failed: $e');
+      debugPrint('RepaintBoundary capture failed: $e');
+    } finally {
+      if (mounted) {
+        setState(() {
+          // live 상태 복원
+          _currentLandmarks = savedLandmarks;
+          _angles = savedAngles;
+          _diagnosisResults = savedDiagnosis;
+          _captureMode = false;
+        });
+      }
+    }
+
+    // 캡처 실패 시 원본 파일 바이트로 폴백
+    if (imageBytes == null) {
+      try {
+        if (_loadedFile != null && _loadedFile!.existsSync()) {
+          imageBytes = await _loadedFile!.readAsBytes();
+        }
+      } catch (e) {
+        debugPrint('Image read fallback failed: $e');
+      }
     }
 
     setState(() {
       _viewResults[_selectedViewType] = DesktopViewResult(
         viewKey: _selectedViewType,
         viewLabel: currentView['label']!,
-        angles: Map<String, double?>.from(_angles!),
+        angles: merged.mergedAngles,
         analyzedImageBytes: imageBytes,
-        landmarks: Map<int, Offset>.from(_currentLandmarks!),
+        landmarks: merged.mergedLandmarks,
+        loadedFile: _loadedFile,
+        decodedImage: _decodedImage,
+        diagnosisResults: merged.mergedDiagnosis,
       );
     });
 
@@ -1133,14 +1324,32 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
 
   // ── 움직임 분석 PDF 생성 (Android movement_result_screen.dart 동일 구조) ─
 
-  /// 해부학적 순서 정렬 (movement_result_screen.dart 동일)
+  /// 해부학적 순서 정렬 (머리→목→어깨→팔꿈치→허리→골반→무릎→발목→발)
   static const List<String> _anatomicalAngleOrder = [
-    'HeadLevel', 'AAA(ear)', 'WESA', 'WESA_RIGHT', 'WESA_LEFT', 'ESHA',
-    'ESHA_RIGHT', 'ESHA_LEFT', 'SSA', 'EEA(elbow)', 'WWA', 'SHKA',
-    'SHKA_RIGHT', 'SHKA_LEFT', 'HHA', 'HHK_RIGHT', 'HHK_LEFT', 'HKAA',
-    'HKAA_RIGHT', 'HKAA_LEFT', 'KVA', 'KVA_RIGHT', 'KVA_LEFT', 'KKA',
-    'KAFA', 'KAFA_RIGHT', 'KAFA_LEFT', 'AAA(ankle)', 'AHA_RIGHT', 'AHA_LEFT',
-    'FA_RIGHT', 'FA_LEFT', 'FFA',
+    // 머리·목
+    'HeadLevel', 'EEA(eye)', 'AAA(ear)', 'MMA', 'NMA', 'VA(norse)',
+    'CMA', 'Custom_CVA', 'CVA', 'Custom_CLA', 'CLA', 'HNA',
+    // 어깨
+    'SSA', 'ASA',
+    // 등·허리 (표준+커스텀)
+    'Custom_TKA', 'TKA', 'ESHA', 'ESHA_RIGHT', 'ESHA_LEFT',
+    'HAA', 'HAA_LEFT', 'HAA_RIGHT',
+    'EEA(elbow)', 'WESA', 'WESA_RIGHT', 'WESA_LEFT', 'WWA',
+    // 허리·골반
+    'Custom_LLA', 'LLA', 'LHA', 'PelvicTilt', 'PTA', 'SwayRatio',
+    // 엉덩이·고관절
+    'HHA', 'SHKA', 'SHKA_RIGHT', 'SHKA_LEFT',
+    'HHK', 'HHK_RIGHT', 'HHK_LEFT',
+    'FemurRotation', 'SLR_Angle',
+    // 무릎
+    'KKA', 'HKAA', 'HKAA_RIGHT', 'HKAA_LEFT',
+    'KVA', 'KVA_RIGHT', 'KVA_LEFT',
+    'Q_ANGLE', 'Q_ANGLE_LEFT', 'Q_ANGLE_RIGHT', 'KneePosition',
+    // 발목·발
+    'AAA(ankle)', 'KAFA', 'KAFA_RIGHT', 'KAFA_LEFT',
+    'KAFA(AA)', 'KAFA(AA)_LEFT', 'KAFA(AA)_RIGHT',
+    'KAHA', 'AHA', 'AHA_RIGHT', 'AHA_LEFT',
+    'HeelRise', 'FA', 'FA_RIGHT', 'FA_LEFT', 'FFA',
   ];
 
   static const List<String> _graphAngleOrder = ['WESA', 'ESHA', 'SHKA', 'HKAA', 'KAFA'];
@@ -1597,6 +1806,89 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
   }
 
   /// 값 포맷 — L>R/R>L 표시, 특수 키 처리 (static_result_screen.dart 와 동일한 로직)
+  /// OHSA 상세측정지표 리포트 생성 (static_result_screen.dart _generateOhsaReport 동일 로직)
+  List<Map<String, dynamic>> _generateOhsaReportDesktop(
+      Map<String, double?> angles, AppLocalizations l10n) {
+    final report = <Map<String, dynamic>>[];
+
+    void addMetric(String item, double? value, String unit, String normalStr,
+        bool isAbnormal, String status) {
+      report.add({
+        'item': item,
+        'measured': value != null ? '${value.toStringAsFixed(1)}$unit' : 'N/A',
+        'normal': normalStr,
+        'status': value != null ? status : l10n.statusNotMeasurable,
+        'isAbnormal': value != null && isAbnormal,
+      });
+    }
+
+    // 1. 스쿼트 깊이 (고관절 굽힘)
+    double? depth = angles['HipFlexionDepth'] ??
+        angles['HipFlexionDepth_LEFT'] ??
+        angles['HipFlexionDepth_RIGHT'];
+    addMetric(l10n.ohsaHipFlexionDepth, depth, '°', '95° ~ 120°',
+        depth != null && depth < 90.0,
+        depth != null ? (depth < 90.0 ? l10n.ohsaDepthInsufficient : l10n.normalState) : 'N/A');
+
+    // 2. 좌우 발목 배굴
+    double? dfL = angles['Dorsiflexion_LEFT']?.abs();
+    addMetric(l10n.ohsaDorsiflexionLeft, dfL, '°', l10n.ohsaDorsiflexionNormal,
+        dfL != null && dfL < 15.0,
+        dfL != null ? (dfL < 15.0 ? l10n.ohsaMobilityLacking : l10n.normalState) : 'N/A');
+
+    double? dfR = angles['Dorsiflexion_RIGHT']?.abs();
+    addMetric(l10n.ohsaDorsiflexionRight, dfR, '°', l10n.ohsaDorsiflexionNormal,
+        dfR != null && dfR < 15.0,
+        dfR != null ? (dfR < 15.0 ? l10n.ohsaMobilityLacking : l10n.normalState) : 'N/A');
+
+    // 3. 좌우 무릎 정렬 (FPPA)
+    double? fppaL = angles['FPPA_LEFT'];
+    if (fppaL != null) {
+      bool isAb = fppaL >= 5.0 || fppaL <= -5.0;
+      String stat = l10n.normalState;
+      if (fppaL >= 5.0) stat = l10n.inward;
+      else if (fppaL <= -5.0) stat = l10n.outward;
+      addMetric(l10n.ohsaKneeAlignmentLeft, fppaL, '°', '-5° ~ 5°', isAb, stat);
+    }
+
+    double? fppaR = angles['FPPA_RIGHT'];
+    if (fppaR != null) {
+      bool isAb = fppaR >= 5.0 || fppaR <= -5.0;
+      String stat = l10n.normalState;
+      if (fppaR >= 5.0) stat = l10n.inward;
+      else if (fppaR <= -5.0) stat = l10n.outward;
+      addMetric(l10n.ohsaKneeAlignmentRight, fppaR, '°', '-5° ~ 5°', isAb, stat);
+    }
+
+    // 4. 상체-정강이 평행도
+    double? torsoDiff = angles['TorsoTibiaDiff'] ??
+        angles['TorsoTibiaDiff_LEFT'] ??
+        angles['TorsoTibiaDiff_RIGHT'];
+    addMetric(l10n.ohsaTorsoTibiaDiff, torsoDiff, '°', '0° ~ 10°',
+        torsoDiff != null && torsoDiff >= 15.0,
+        torsoDiff != null ? (torsoDiff >= 15.0 ? l10n.ohsaTorsoExcessiveLean : l10n.normalState) : 'N/A');
+
+    // 5. 체중 쏠림 (HHA)
+    double? hha = angles['HHA'];
+    String statHha = l10n.normalState;
+    if (hha != null) {
+      if (hha >= 5.0) statHha = l10n.ohsaWeightShiftLeft;
+      else if (hha <= -5.0) statHha = l10n.ohsaWeightShiftRight;
+    }
+    addMetric(l10n.ohsaWeightShift, hha?.abs(), '°', l10n.under10Degrees,
+        hha != null && hha.abs() >= 10.0, statHha);
+
+    // 6. 어깨 굽힘각도
+    double? shoulder = angles['ShoulderFlexion'] ??
+        angles['ShoulderFlexion_LEFT'] ??
+        angles['ShoulderFlexion_RIGHT'];
+    addMetric(l10n.ohsaShoulderFlexion, shoulder, '°', '170° ~ 180°',
+        shoulder != null && shoulder < 160.0,
+        shoulder != null ? (shoulder < 160.0 ? l10n.ohsaArmsFallForward : l10n.normalState) : 'N/A');
+
+    return report;
+  }
+
   String _formatSpecialValueDesktop(AppLocalizations l10n, String key, double? value, {String viewName = ''}) {
     if (value == null) return 'N/A';
     String fmt = '${value.toStringAsFixed(1)}°';
@@ -1681,6 +1973,127 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
     return result ?? false;
   }
 
+  // ── 정적 분석 PDF skeleton 오버레이 (점, 선, arc, 수치라벨) ─────────
+  void _drawStaticPdfSkeleton(
+    PdfGraphics canvas, PdfPoint size,
+    Map<int, Offset> landmarks, Map<String, double?> angles,
+    double imgPixelW, double imgPixelH,
+    PdfDocument pdfDoc,
+  ) {
+    final double w = size.x;
+    final double h = size.y;
+    final double scaleX = w / imgPixelW;
+    final double scaleY = h / imgPixelH;
+    PdfPoint toPdf(Offset o) => PdfPoint(o.dx * scaleX, h - o.dy * scaleY);
+    Offset? getOff(int index) => landmarks[index];
+    final allDots = <PdfPoint>{};
+    final double lineWidth = max(1.2, w / 150);
+    final double dotRadius = max(2.0, w / 100);
+    final double arcRadius = max(10.0, w / 18);
+    final double labelFontSize = max(5.0, w / 45).clamp(5.0, 10.0);
+    final angleLandmarks = MovementPosePainter.angleLandmarks;
+
+    for (final angleKey in angles.keys) {
+      final angleVal = angles[angleKey];
+      if (angleVal == null) continue;
+      final landmarkTypes = angleLandmarks[angleKey];
+      if (landmarkTypes == null || landmarkTypes.isEmpty) continue;
+      PdfPoint? vertex;
+
+      if (landmarkTypes.length == 2) {
+        final p1 = getOff(landmarkTypes[0].index);
+        final p2 = getOff(landmarkTypes[1].index);
+        if (p1 != null && p2 != null) {
+          final pp1 = toPdf(p1); final pp2 = toPdf(p2);
+          canvas.setStrokeColor(PdfColors.yellow);
+          canvas.setLineWidth(lineWidth);
+          canvas.drawLine(pp1.x, pp1.y, pp2.x, pp2.y);
+          canvas.strokePath();
+          allDots.addAll([pp1, pp2]);
+          vertex = PdfPoint((pp1.x + pp2.x) / 2, (pp1.y + pp2.y) / 2);
+        }
+      } else if (landmarkTypes.length == 3) {
+        final p1 = getOff(landmarkTypes[0].index);
+        final p2 = getOff(landmarkTypes[1].index);
+        final p3 = getOff(landmarkTypes[2].index);
+        if (p1 != null && p2 != null && p3 != null) {
+          final pp1 = toPdf(p1); final pp2 = toPdf(p2); final pp3 = toPdf(p3);
+          _drawPdfAngleArcStatic(canvas, pp2, pp1, pp3, arcRadius);
+          canvas.setStrokeColor(PdfColors.blue);
+          canvas.setLineWidth(lineWidth);
+          canvas.drawLine(pp1.x, pp1.y, pp2.x, pp2.y); canvas.strokePath();
+          canvas.drawLine(pp2.x, pp2.y, pp3.x, pp3.y); canvas.strokePath();
+          allDots.addAll([pp1, pp2, pp3]);
+          vertex = pp2;
+        }
+      } else if (landmarkTypes.length == 6) {
+        final leftShoulder = getOff(11);
+        final rightShoulder = getOff(12);
+        final isRight = (rightShoulder?.dx ?? 0) < (leftShoulder?.dx ?? 0);
+        final si = isRight ? 3 : 0;
+        final p1 = getOff(landmarkTypes[si].index);
+        final p2 = getOff(landmarkTypes[si + 1].index);
+        final p3 = getOff(landmarkTypes[si + 2].index);
+        if (p1 != null && p2 != null && p3 != null) {
+          final pp1 = toPdf(p1); final pp2 = toPdf(p2); final pp3 = toPdf(p3);
+          _drawPdfAngleArcStatic(canvas, pp2, pp1, pp3, arcRadius);
+          canvas.setStrokeColor(PdfColors.blue);
+          canvas.setLineWidth(lineWidth);
+          canvas.drawLine(pp1.x, pp1.y, pp2.x, pp2.y); canvas.strokePath();
+          canvas.drawLine(pp2.x, pp2.y, pp3.x, pp3.y); canvas.strokePath();
+          allDots.addAll([pp1, pp2, pp3]);
+          vertex = pp2;
+        }
+      }
+      // 수치 라벨
+      if (vertex != null) {
+        final valStr = '${angleVal.abs().toStringAsFixed(1)}°';
+        final labelFont = PdfFont.helveticaBold(pdfDoc);
+        canvas.saveContext();
+        canvas.setFillColor(PdfColors.white);
+        canvas.drawString(labelFont,
+            labelFontSize, valStr, vertex.x + dotRadius * 2, vertex.y + dotRadius);
+        canvas.restoreContext();
+      }
+    }
+    canvas.setFillColor(PdfColors.red);
+    for (final pt in allDots) {
+      canvas.drawEllipse(pt.x, pt.y, dotRadius, dotRadius);
+      canvas.fillPath();
+    }
+  }
+
+  /// PDF arc(각호) 그리기 — 반투명 흰색 부채꼴
+  void _drawPdfAngleArcStatic(PdfGraphics canvas, PdfPoint center, PdfPoint p1, PdfPoint p2, double radius) {
+    final angle1 = atan2(p1.y - center.y, p1.x - center.x);
+    final angle2 = atan2(p2.y - center.y, p2.x - center.x);
+    double sweep = angle2 - angle1;
+    if (sweep > pi) sweep -= 2 * pi;
+    if (sweep < -pi) sweep += 2 * pi;
+    canvas.saveContext();
+    canvas.setFillColor(PdfColor.fromInt(0x80FFFFFF));
+    canvas.moveTo(center.x, center.y);
+    canvas.lineTo(center.x + radius * cos(angle1), center.y + radius * sin(angle1));
+    const int segments = 20;
+    for (int i = 1; i <= segments; i++) {
+      final t = angle1 + sweep * i / segments;
+      canvas.lineTo(center.x + radius * cos(t), center.y + radius * sin(t));
+    }
+    canvas.closePath();
+    canvas.fillPath();
+    canvas.setStrokeColor(PdfColors.white);
+    canvas.setLineWidth(0.8);
+    canvas.moveTo(center.x, center.y);
+    canvas.lineTo(center.x + radius * cos(angle1), center.y + radius * sin(angle1));
+    for (int i = 1; i <= segments; i++) {
+      final t = angle1 + sweep * i / segments;
+      canvas.lineTo(center.x + radius * cos(t), center.y + radius * sin(t));
+    }
+    canvas.closePath();
+    canvas.strokePath();
+    canvas.restoreContext();
+  }
+
   Future<void> _generateAndSavePdf() async {
     if (_viewResults.isEmpty && (_angles == null || _angles!.isEmpty)) return;
 
@@ -1694,6 +2107,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
 
     try {
       final pdf = pw.Document();
+      final pdfDoc = pdf.document; // PdfDocument 참조 (PdfFont 생성용)
       final fontData = await rootBundle.load("assets/fonts/NanumGothicRegular.ttf");
       final ttf = pw.Font.ttf(fontData);
       final theme = pw.ThemeData.withFont(base: ttf, bold: ttf, icons: ttf);
@@ -1788,6 +2202,15 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
         }
         final viewType = _getAnalysisViewType();
         final isSideView = (viewType == AnalysisViewType.golfSide);
+        // DB에 리포트 저장
+        final golfDisplaySex = _patientGender == 'male' ? l10n.genderMale : l10n.genderFemale;
+        final golfReport = Report(
+          title: '${l10n.golfAnalysis};$_patientName;$golfDisplaySex',
+          date: DateFormat('yyyy-MM-dd HH:mm').format(DateTime.now()),
+          analysisType: 'golf',
+          analysisData: jsonEncode(movementResult.golfResult!.toJson()),
+        );
+        await DatabaseService.instance.create(golfReport);
         if (mounted) {
           setState(() => _isProcessing = false);
           await Navigator.push(
@@ -1796,7 +2219,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
               builder: (context) => GolfResultScreen(
                 analysisResult: movementResult.golfResult!,
                 patientName: _patientName,
-                patientSex: _patientGender == 'male' ? l10n.genderMale : l10n.genderFemale,
+                patientSex: golfDisplaySex,
                 isSideView: isSideView,
               ),
             ),
@@ -1821,6 +2244,15 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
           throw StateError('Gait analysis failed. Cannot generate report.');
         }
         final viewType = _getAnalysisViewType();
+        // DB에 리포트 저장
+        final gaitDisplaySex = _patientGender == 'male' ? l10n.genderMale : l10n.genderFemale;
+        final gaitReport = Report(
+          title: '${l10n.gaitAnalysis};$_patientName;$gaitDisplaySex',
+          date: DateFormat('yyyy-MM-dd HH:mm').format(DateTime.now()),
+          analysisType: 'gait',
+          analysisData: jsonEncode(movementResult.toJson()),
+        );
+        await DatabaseService.instance.create(gaitReport);
         if (mounted) {
           setState(() => _isProcessing = false);
           await Navigator.push(
@@ -1829,7 +2261,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
               builder: (context) => GaitResultScreen(
                 analysisResult: movementResult,
                 patientName: _patientName,
-                patientSex: _patientGender == 'male' ? l10n.genderMale : l10n.genderFemale,
+                patientSex: gaitDisplaySex,
                 viewType: viewType,
               ),
             ),
@@ -1881,7 +2313,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
               widgets.add(pw.TableHelper.fromTextArray(
                 headers: [l10n.diagnosisResult, l10n.measurementItem, l10n.measurementValue, l10n.description],
                 data: otherDiagnoses.map((d) => [
-                  d.diseaseName, d.angleName,
+                  d.diseaseName, _getAngleDisplayNameDesktop(l10n, d.angleName),
                   '${d.calculatedAngle.toStringAsFixed(1)}°', d.description,
                 ]).toList(),
                 headerStyle: pw.TextStyle(font: ttf, fontWeight: pw.FontWeight.bold, fontSize: 9, color: PdfColors.white),
@@ -1940,7 +2372,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   mainAxisSize: pw.MainAxisSize.min,
                   children: [
-                    // ── 분석 완료 이미지 ────────────────────────────────
+                    // ── 분석 완료 이미지 + skeleton 오버레이 ──────────────
                     pw.SizedBox(
                       width: 290,
                       height: 360,
@@ -2008,16 +2440,114 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
           },
         ));
       }
+      // ── OHSA(오버헤드 스쿼트) 상세측정지표 페이지 ──────────────────────────
+      if (widget.analysisType == 'overheadSquat') {
+        final ohsaReport = _generateOhsaReportDesktop(combinedAngles, l10n);
+        if (ohsaReport.isNotEmpty) {
+          pdf.addPage(pw.MultiPage(
+            pageTheme: pageTheme,
+            header: buildHeader,
+            footer: buildFooter,
+            build: (pw.Context ctx) {
+              return [
+                pw.Header(
+                  level: 1,
+                  text: l10n.ohsaDetailedMetrics,
+                  textStyle: pw.TextStyle(
+                      font: ttf, fontSize: 16, fontWeight: pw.FontWeight.bold),
+                ),
+                pw.SizedBox(height: 10),
+                pw.TableHelper.fromTextArray(
+                  headers: [
+                    l10n.measurementItem,
+                    l10n.measurementValue,
+                    l10n.normalRange,
+                    l10n.diagnosisResult,
+                  ],
+                  data: ohsaReport
+                      .map((d) => [
+                            d['item'] as String,
+                            d['measured'] as String,
+                            d['normal'] as String,
+                            d['status'] as String,
+                          ])
+                      .toList(),
+                  headerStyle: pw.TextStyle(
+                      font: ttf,
+                      fontWeight: pw.FontWeight.bold,
+                      fontSize: 10,
+                      color: PdfColors.white),
+                  headerDecoration:
+                      const pw.BoxDecoration(color: PdfColors.blueGrey),
+                  cellStyle: pw.TextStyle(font: ttf, fontSize: 9),
+                  cellPadding: const pw.EdgeInsets.symmetric(
+                      horizontal: 6, vertical: 6),
+                  cellAlignment: pw.Alignment.centerLeft,
+                  cellAlignments: {1: pw.Alignment.centerRight},
+                  border:
+                      pw.TableBorder.all(color: PdfColors.grey300, width: 0.5),
+                  columnWidths: {
+                    0: const pw.FlexColumnWidth(2.0),
+                    1: const pw.FlexColumnWidth(1.2),
+                    2: const pw.FlexColumnWidth(1.5),
+                    3: const pw.FlexColumnWidth(2.0),
+                  },
+                ),
+              ];
+            },
+          ));
+        }
+      }
+
       } // end else (static mode)
 
       // ── PDF 저장 ───────────────────────────────────────────────────────────
-      final docsDir = await getApplicationDocumentsDirectory();
-      final hpeDir = Directory('${docsDir.path}/HPE_Reports');
+      final downloadsDir = await getDownloadsDirectory();
+      final hpeDir = downloadsDir ?? Directory('C:\\Users\\${Platform.environment['USERNAME']}\\Downloads');
       if (!await hpeDir.exists()) await hpeDir.create(recursive: true);
       final fileName =
           'HPE_${widget.analysisType}_${_patientName}_${DateFormat('yyyyMMdd_HHmm').format(DateTime.now())}.pdf';
       final file = File('${hpeDir.path}/$fileName');
       await file.writeAsBytes(await pdf.save());
+
+      // ── 각 뷰의 원본 이미지를 별도 파일로 저장 ─────────────────────────────
+      final imagesDir = Directory('${hpeDir.path}/images');
+      if (!await imagesDir.exists()) await imagesDir.create(recursive: true);
+      final timestamp = DateFormat('yyyyMMdd_HHmm').format(DateTime.now());
+
+      final viewDataList = <StaticAnalysisViewData>[];
+      for (final v in viewsToInclude) {
+        String imagePath = '';
+        if (v.analyzedImageBytes != null) {
+          final imgFileName = 'HPE_${widget.analysisType}_${v.viewKey}_$timestamp.jpg';
+          final imgFile = File('${imagesDir.path}/$imgFileName');
+          await imgFile.writeAsBytes(v.analyzedImageBytes!);
+          imagePath = imgFile.path;
+        }
+        viewDataList.add(StaticAnalysisViewData(
+          viewName: v.viewKey,
+          viewTitle: v.viewLabel,
+          analyzedImagePath: imagePath,
+          angles: Map<String, double?>.from(v.angles),
+          landmarks: v.landmarks.isNotEmpty ? Map<int, Offset>.from(v.landmarks) : null,
+          imageWidth: v.decodedImage?.width.toDouble(),
+          imageHeight: v.decodedImage?.height.toDouble(),
+        ));
+      }
+      final staticResult = StaticAnalysisResult(
+        analysisTypeKey: widget.analysisType,
+        analysisTitle: title,
+        patientName: _patientName,
+        patientSex: genderDisplay,
+        viewDataList: viewDataList,
+      );
+      final staticReport = Report(
+        title: '$title;$_patientName;$genderDisplay',
+        date: dateStr,
+        analysisType: widget.analysisType,
+        analysisData: jsonEncode(staticResult.toJson()),
+      );
+      await DatabaseService.instance.create(staticReport);
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -2158,18 +2688,26 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
                 _dragTouchOffset = Offset.zero;
               });
             },
-            child: CustomPaint(
-              size: displaySize,
-              painter: _DesktopLandmarkPainter(
-                image: _decodedImage!,
-                landmarks: _currentLandmarks ?? {},
-                draggingId: _draggingLandmarkId,
-                poseCenterX: _poseCenterX,
-                // Android 동일 분석 오버레이 (분석 완료 시 적용)
-                overlayPainter:
-                    _buildAnalysisOverlayPainter(l10n, imageSize),
-                imageSize: imageSize,
-              ),
+            child: Builder(
+              builder: (context) {
+                final scaleX = displaySize.width / imageSize.width;
+                final scaleY = displaySize.height / imageSize.height;
+                final displayScale = min(scaleX, scaleY);
+                return CustomPaint(
+                  size: displaySize,
+                  painter: _DesktopLandmarkPainter(
+                    image: _decodedImage!,
+                    landmarks: _currentLandmarks ?? {},
+                    draggingId: _draggingLandmarkId,
+                    poseCenterX: _poseCenterX,
+                    // Android 동일 분석 오버레이 (분석 완료 시 적용)
+                    overlayPainter: _buildAnalysisOverlayPainter(
+                        l10n, imageSize, displayScale: displayScale),
+                    imageSize: imageSize,
+                    captureMode: _captureMode,
+                  ),
+                );
+              },
             ),
           ),
         );
@@ -2350,7 +2888,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
-            ..._diagnosisResults!.map(_buildDiagnosisCard),
+            ..._diagnosisResults!.map((r) => _buildDiagnosisCard(r, l10n)),
             const SizedBox(height: 16),
           ],
 
@@ -2499,13 +3037,40 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
         if (value != null) {
           setState(() {
             _selectedViewType = value;
-            // 저장된 뷰라면 해당 뷰의 결과를 불러오기
             if (_viewResults.containsKey(value)) {
+              // 저장된 뷰라면 모든 상태를 복원
               final saved = _viewResults[value]!;
+              _loadedFile = saved.loadedFile;
+              _decodedImage = saved.decodedImage;
               _currentLandmarks = Map<int, Offset>.from(saved.landmarks);
               _angles = Map<String, double?>.from(saved.angles);
+              _diagnosisResults = saved.diagnosisResults != null
+                  ? List<AnalysisResult>.from(saved.diagnosisResults!)
+                  : null;
+              // 이미 병합된 데이터이므로 원본 초기화 (이중 병합 방지)
+              _originalLandmarks = null;
+              _originalAngles = null;
+              _originalDiagnosisResults = null;
+              _errorMessage = null;
+              _isAnalyzing = false;
+              _isProcessing = false;
               _calculatePoseCenter();
               _recalculateAngles();
+            } else {
+              // 저장되지 않은 새 뷰 → 초기 화면으로 리셋
+              _loadedFile = null;
+              _decodedImage = null;
+              _currentLandmarks = null;
+              _angles = null;
+              _diagnosisResults = null;
+              _originalLandmarks = null;
+              _originalAngles = null;
+              _originalDiagnosisResults = null;
+              _errorMessage = null;
+              _isAnalyzing = false;
+              _isProcessing = false;
+              _draggingLandmarkId = null;
+              _poseCenterX = 0.0;
             }
           });
         }
@@ -2515,8 +3080,12 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
 
   Widget _buildAnglesTable() {
     final l10n = AppLocalizations.of(context)!;
-    final validAngles = _angles!.entries.where((e) => e.value != null).toList()
-      ..sort((a, b) => a.key.compareTo(b.key));
+    final sortedKeys = _sortKeysAnatomically(
+        _angles!.entries.where((e) => e.value != null).map((e) => e.key).toList(), l10n);
+    final validAngles = sortedKeys
+        .map((k) => MapEntry(k, _angles![k]))
+        .where((e) => e.value != null)
+        .toList();
 
     return Container(
       decoration: BoxDecoration(
@@ -2540,8 +3109,8 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
           ],
           rows: validAngles.map((entry) {
             return DataRow(cells: [
-              DataCell(Text(entry.key, style: const TextStyle(fontSize: 13))),
-              DataCell(Text('${entry.value!.toStringAsFixed(1)}°',
+              DataCell(Text(_getAngleDisplayNameDesktop(l10n, entry.key), style: const TextStyle(fontSize: 13))),
+              DataCell(Text(_formatSpecialValueDesktop(l10n, entry.key, entry.value),
                   style: const TextStyle(
                       fontSize: 13, fontWeight: FontWeight.w500))),
             ]);
@@ -2551,7 +3120,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
     );
   }
 
-  Widget _buildDiagnosisCard(AnalysisResult result) {
+  Widget _buildDiagnosisCard(AnalysisResult result, AppLocalizations l10n) {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       elevation: 1,
@@ -2573,34 +3142,12 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
             const SizedBox(height: 8),
             if (result.angleName.isNotEmpty)
               Text(
-                  '${result.angleName}: ${result.calculatedAngle.toStringAsFixed(1)}°',
+                  '${_getAngleDisplayNameDesktop(l10n, result.angleName)}: ${result.calculatedAngle.toStringAsFixed(1)}°',
                   style: TextStyle(color: Colors.grey[700], fontSize: 13)),
             if (result.description.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(result.description,
                   style: TextStyle(color: Colors.grey[600], fontSize: 13)),
-            ],
-            if (result.recommendation.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Colors.blue.shade50,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.fitness_center,
-                        size: 16, color: Colors.blue),
-                    const SizedBox(width: 6),
-                    Expanded(
-                        child: Text(result.recommendation,
-                            style: TextStyle(
-                                color: Colors.blue[800], fontSize: 12))),
-                  ],
-                ),
-              ),
             ],
           ],
         ),
@@ -2651,6 +3198,9 @@ class _DesktopLandmarkPainter extends CustomPainter {
   /// overlayPainter 에 전달할 원본 이미지 크기 (image coordinate space)
   final Size? imageSize;
 
+  /// 캡처 모드: true이면 landmark 점/라벨 숨기고 분석 오버레이만 렌더링
+  final bool captureMode;
+
   _DesktopLandmarkPainter({
     required this.image,
     required this.landmarks,
@@ -2658,6 +3208,7 @@ class _DesktopLandmarkPainter extends CustomPainter {
     required this.poseCenterX,
     this.overlayPainter,
     this.imageSize,
+    this.captureMode = false,
   });
 
   @override
@@ -2695,39 +3246,42 @@ class _DesktopLandmarkPainter extends CustomPainter {
     }
     // ─────────────────────────────────────────────────────────────────────
 
-    final dotPaint = Paint()..style = PaintingStyle.fill;
-    final selectedPaint = Paint()
-      ..color = Colors.greenAccent
-      ..style = PaintingStyle.fill;
-    final customPaint = Paint()
-      ..color = Colors.amber
-      ..style = PaintingStyle.fill;
-    final linePaint = Paint()
-      ..color = Colors.white
-      ..strokeWidth = 1.0 / scale
-      ..style = PaintingStyle.stroke;
+    // captureMode에서는 landmark 점/라벨 숨김 (분석 오버레이만 캡처)
+    if (!captureMode) {
+      final dotPaint = Paint()..style = PaintingStyle.fill;
+      final selectedPaint = Paint()
+        ..color = Colors.greenAccent
+        ..style = PaintingStyle.fill;
+      final customPaint = Paint()
+        ..color = Colors.amber
+        ..style = PaintingStyle.fill;
+      final linePaint = Paint()
+        ..color = Colors.white
+        ..strokeWidth = 1.0 / scale
+        ..style = PaintingStyle.stroke;
 
-    final double dotRadius = 4.0 / scale;
+      final double dotRadius = 4.0 / scale;
 
-    landmarks.forEach((index, offset) {
-      Paint currentPaint;
-      if (index == draggingId) {
-        currentPaint = selectedPaint;
-      } else if (index >= 33) {
-        currentPaint = customPaint;
-      } else {
-        currentPaint = dotPaint
-          ..color = (index % 2 == 0 ? Colors.red : Colors.blue);
-      }
+      landmarks.forEach((index, offset) {
+        Paint currentPaint;
+        if (index == draggingId) {
+          currentPaint = selectedPaint;
+        } else if (index >= 33) {
+          currentPaint = customPaint;
+        } else {
+          currentPaint = dotPaint
+            ..color = (index % 2 == 0 ? Colors.red : Colors.blue);
+        }
 
-      canvas.drawCircle(
-        offset,
-        index == draggingId ? dotRadius * 1.8 : dotRadius,
-        currentPaint,
-      );
+        canvas.drawCircle(
+          offset,
+          index == draggingId ? dotRadius * 1.8 : dotRadius,
+          currentPaint,
+        );
 
-      _drawLabel(canvas, offset, index, scale, linePaint);
-    });
+        _drawLabel(canvas, offset, index, scale, linePaint);
+      });
+    }
 
     canvas.restore();
   }

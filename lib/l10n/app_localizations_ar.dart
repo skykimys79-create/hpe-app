@@ -3882,58 +3882,58 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusNotMeasurable => 'غير متوفر';
 
   @override
-  String get desktopServerConnected => 'Server Connected';
+  String get desktopServerConnected => 'الخادم متصل';
 
   @override
-  String get desktopServerDisconnected => 'Server Not Connected';
+  String get desktopServerDisconnected => 'الخادم غير متصل';
 
   @override
-  String get desktopServerOn => 'Server On';
+  String get desktopServerOn => 'الخادم مفتوح';
 
   @override
-  String get desktopServerOff => 'Server Off';
+  String get desktopServerOff => 'الخادم مغلق';
 
   @override
   String get desktopServerGuide =>
-      'Run: cd server && uvicorn main:app --host 127.0.0.1 --port 8001';
+      'تشغيل: cd server && uvicorn main:app --host 127.0.0.1 --port 8001';
 
   @override
-  String get desktopLoadFileHint =>
-      'Click the button on the right panel to load a file';
+  String get desktopLoadFileHint => 'انقر على الزر في اللوحة اليمنى لتحميل ملف';
 
   @override
-  String get desktopAnalyzing => 'Analyzing...';
+  String get desktopAnalyzing => 'جارٍ التحليل...';
 
   @override
-  String get desktopAngleMeasurements => 'Angle Measurements';
+  String get desktopAngleMeasurements => 'قياسات الزوايا';
 
   @override
-  String get desktopViewType => 'View Type';
+  String get desktopViewType => 'نوع العرض';
 
   @override
-  String get desktopFront => 'Front';
+  String get desktopFront => 'أمامي';
 
   @override
-  String get desktopAngle => 'Angle';
+  String get desktopAngle => 'زاوية';
 
   @override
-  String get desktopValue => 'Value';
+  String get desktopValue => 'القيمة';
 
   @override
-  String get desktopHowToUse => 'How to use';
+  String get desktopHowToUse => 'كيفية الاستخدام';
 
   @override
-  String get desktopHowToUseStep1 => '1. Select an image file (right panel)';
+  String get desktopHowToUseStep1 => '1. حدد ملف صورة (اللوحة اليمنى)';
 
   @override
   String get desktopHowToUseStep2 =>
-      '2. Click \'Start Analysis\' to detect pose';
+      '2. انقر على \'بدء التحليل\' لاكتشاف الوضعية';
 
   @override
-  String get desktopHowToUseStep3 => '3. Drag landmarks to correct positions';
+  String get desktopHowToUseStep3 => '3. اسحب النقاط المرجعية لتصحيح المواضع';
 
   @override
-  String get desktopHowToUseStep4 => '4. Angles are recalculated in real-time';
+  String get desktopHowToUseStep4 =>
+      '4. يتم إعادة حساب الزوايا في الوقت الفعلي';
 
   @override
   String get ok => 'OK';
@@ -3944,4 +3944,101 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get keyframeGenerationFailedMessage =>
       'Some keyframe images could not be generated properly.';
+
+  @override
+  String get licenseLoginButton => 'تسجيل الدخول';
+
+  @override
+  String get licenseSignupButton => 'إنشاء حساب';
+
+  @override
+  String get licenseName => 'الاسم';
+
+  @override
+  String get licenseEmail => 'البريد الإلكتروني';
+
+  @override
+  String get licensePassword => 'كلمة المرور';
+
+  @override
+  String get licenseConfirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get licenseNameRequired => 'يرجى إدخال الاسم.';
+
+  @override
+  String get licenseEmailRequired => 'يرجى إدخال البريد الإلكتروني.';
+
+  @override
+  String get licenseEmailInvalid => 'يرجى إدخال بريد إلكتروني صالح.';
+
+  @override
+  String get licensePasswordRequired => 'يرجى إدخال كلمة المرور.';
+
+  @override
+  String get licensePasswordTooShort =>
+      'كلمة المرور يجب أن تكون 6 أحرف على الأقل.';
+
+  @override
+  String get licensePasswordMismatch => 'كلمات المرور غير متطابقة.';
+
+  @override
+  String get licenseNoAccount => 'ليس لديك حساب؟';
+
+  @override
+  String get licenseHasAccount => 'لديك حساب بالفعل؟';
+
+  @override
+  String get licenseForgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get licenseResetDescription =>
+      'أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور.';
+
+  @override
+  String get licenseResetButton => 'إرسال الرابط';
+
+  @override
+  String get licenseResetSent => 'تم إرسال بريد إعادة تعيين كلمة المرور.';
+
+  @override
+  String get licenseInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get licenseEmailExists => 'هذا البريد الإلكتروني مسجل بالفعل.';
+
+  @override
+  String get licenseNetworkError => 'يرجى التحقق من اتصال الشبكة.';
+
+  @override
+  String get licenseAccountDisabled => 'الحساب معطل. يرجى الاتصال بالدعم.';
+
+  @override
+  String get licenseServerError => 'خطأ في الخادم. يرجى المحاولة لاحقاً.';
+
+  @override
+  String get licenseUnknownError => 'حدث خطأ غير معروف.';
+
+  @override
+  String get licenseTrialActive => 'فترة تجريبية';
+
+  @override
+  String get licenseActive => 'الترخيص مفعل';
+
+  @override
+  String get licenseDaysLeft => ' يوم متبقي';
+
+  @override
+  String get licensePlan => 'الخطة';
+
+  @override
+  String get licenseManage => 'إدارة الاشتراك';
+
+  @override
+  String get licenseLogout => 'تسجيل الخروج';
+
+  @override
+  String get licenseLogoutConfirm =>
+      'هل أنت متأكد من تسجيل الخروج؟ ستحتاج لتسجيل الدخول مرة أخرى لاستخدام التطبيق.';
 }

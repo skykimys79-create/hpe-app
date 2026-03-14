@@ -3873,58 +3873,56 @@ class AppLocalizationsJa extends AppLocalizations {
   String get statusNotMeasurable => 'N/A';
 
   @override
-  String get desktopServerConnected => 'Server Connected';
+  String get desktopServerConnected => 'サーバー接続済み';
 
   @override
-  String get desktopServerDisconnected => 'Server Not Connected';
+  String get desktopServerDisconnected => 'サーバー未接続';
 
   @override
-  String get desktopServerOn => 'Server On';
+  String get desktopServerOn => 'サーバーON';
 
   @override
-  String get desktopServerOff => 'Server Off';
+  String get desktopServerOff => 'サーバーOFF';
 
   @override
   String get desktopServerGuide =>
-      'Run: cd server && uvicorn main:app --host 127.0.0.1 --port 8001';
+      '実行: cd server && uvicorn main:app --host 127.0.0.1 --port 8001';
 
   @override
-  String get desktopLoadFileHint =>
-      'Click the button on the right panel to load a file';
+  String get desktopLoadFileHint => '右パネルのボタンをクリックしてファイルを読み込んでください';
 
   @override
-  String get desktopAnalyzing => 'Analyzing...';
+  String get desktopAnalyzing => '分析中...';
 
   @override
-  String get desktopAngleMeasurements => 'Angle Measurements';
+  String get desktopAngleMeasurements => '角度測定';
 
   @override
-  String get desktopViewType => 'View Type';
+  String get desktopViewType => 'ビュータイプ';
 
   @override
-  String get desktopFront => 'Front';
+  String get desktopFront => '正面';
 
   @override
-  String get desktopAngle => 'Angle';
+  String get desktopAngle => '角度';
 
   @override
-  String get desktopValue => 'Value';
+  String get desktopValue => '値';
 
   @override
-  String get desktopHowToUse => 'How to use';
+  String get desktopHowToUse => '使い方';
 
   @override
-  String get desktopHowToUseStep1 => '1. Select an image file (right panel)';
+  String get desktopHowToUseStep1 => '1. 画像ファイルを選択（右パネル）';
 
   @override
-  String get desktopHowToUseStep2 =>
-      '2. Click \'Start Analysis\' to detect pose';
+  String get desktopHowToUseStep2 => '2. 「分析開始」をクリックしてポーズを検出';
 
   @override
-  String get desktopHowToUseStep3 => '3. Drag landmarks to correct positions';
+  String get desktopHowToUseStep3 => '3. ランドマークをドラッグして位置を補正';
 
   @override
-  String get desktopHowToUseStep4 => '4. Angles are recalculated in real-time';
+  String get desktopHowToUseStep4 => '4. 角度がリアルタイムで再計算されます';
 
   @override
   String get ok => 'OK';
@@ -3935,4 +3933,97 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get keyframeGenerationFailedMessage =>
       'Some keyframe images could not be generated properly.';
+
+  @override
+  String get licenseLoginButton => 'ログイン';
+
+  @override
+  String get licenseSignupButton => '会員登録';
+
+  @override
+  String get licenseName => '名前';
+
+  @override
+  String get licenseEmail => 'メール';
+
+  @override
+  String get licensePassword => 'パスワード';
+
+  @override
+  String get licenseConfirmPassword => 'パスワード確認';
+
+  @override
+  String get licenseNameRequired => '名前を入力してください。';
+
+  @override
+  String get licenseEmailRequired => 'メールを入力してください。';
+
+  @override
+  String get licenseEmailInvalid => '有効なメールを入力してください。';
+
+  @override
+  String get licensePasswordRequired => 'パスワードを入力してください。';
+
+  @override
+  String get licensePasswordTooShort => 'パスワードは6文字以上必要です。';
+
+  @override
+  String get licensePasswordMismatch => 'パスワードが一致しません。';
+
+  @override
+  String get licenseNoAccount => 'アカウントをお持ちでないですか？';
+
+  @override
+  String get licenseHasAccount => '既にアカウントをお持ちですか？';
+
+  @override
+  String get licenseForgotPassword => 'パスワードをお忘れですか？';
+
+  @override
+  String get licenseResetDescription => '登録メールを入力すると、パスワードリセットリンクをお送りします。';
+
+  @override
+  String get licenseResetButton => 'リセットリンクを送信';
+
+  @override
+  String get licenseResetSent => 'パスワードリセットメールが送信されました。';
+
+  @override
+  String get licenseInvalidCredentials => 'メールまたはパスワードが正しくありません。';
+
+  @override
+  String get licenseEmailExists => '既に登録されたメールです。';
+
+  @override
+  String get licenseNetworkError => 'ネットワーク接続を確認してください。';
+
+  @override
+  String get licenseAccountDisabled => '無効なアカウントです。管理者にお問い合わせください。';
+
+  @override
+  String get licenseServerError => 'サーバーエラーが発生しました。しばらくしてから再試行してください。';
+
+  @override
+  String get licenseUnknownError => '不明なエラーが発生しました。';
+
+  @override
+  String get licenseTrialActive => '無料トライアル中';
+
+  @override
+  String get licenseActive => 'ライセンス有効';
+
+  @override
+  String get licenseDaysLeft => '日残り';
+
+  @override
+  String get licensePlan => 'プラン';
+
+  @override
+  String get licenseManage => 'サブスクリプション管理';
+
+  @override
+  String get licenseLogout => 'ログアウト';
+
+  @override
+  String get licenseLogoutConfirm => 'ログアウトしますか？再度ログインが必要になります。';
 }

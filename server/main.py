@@ -5,6 +5,7 @@
 # MediaPipe의 33개 랜드마크 체계는 ML Kit과 100% 동일합니다.
 
 import os
+import sys
 import tempfile
 from pathlib import Path
 from typing import Optional
@@ -37,12 +38,28 @@ PoseLandmarker = mp.tasks.vision.PoseLandmarker
 PoseLandmarkerOptions = mp.tasks.vision.PoseLandmarkerOptions
 VisionRunningMode = mp.tasks.vision.RunningMode
 
-# 모델 경로 (서버 디렉터리 기준)
-MODEL_PATH = str(Path(__file__).parent / "pose_landmarker_heavy.task")
+# 모델 경로 — PyInstaller 빌드와 개발 환경 모두 호환
+if getattr(sys, 'frozen', False):
+    # PyInstaller 번들 실행 시: sys._MEIPASS = _internal/ 디렉터리
+    _BASE_DIR = Path(sys._MEIPASS)
+else:
+    _BASE_DIR = Path(__file__).parent
+
+MODEL_PATH = str(_BASE_DIR / "pose_landmarker_heavy.task")
+
+# 서버 시작 시 모델 파일 존재 확인
+if not os.path.exists(MODEL_PATH):
+    print(f"[ERROR] Model file not found: {MODEL_PATH}")
+    print(f"[ERROR] Base dir: {_BASE_DIR}")
+    print(f"[ERROR] Files in base dir: {list(_BASE_DIR.iterdir())[:20]}")
+else:
+    print(f"[OK] Model loaded from: {MODEL_PATH}")
 
 
 def _create_landmarker(running_mode=VisionRunningMode.IMAGE):
     """PoseLandmarker 인스턴스를 생성합니다."""
+    if not os.path.exists(MODEL_PATH):
+        raise FileNotFoundError(f"Model file not found: {MODEL_PATH}")
     options = PoseLandmarkerOptions(
         base_options=BaseOptions(model_asset_path=MODEL_PATH),
         running_mode=running_mode,
@@ -257,10 +274,22 @@ async def detect_pose_video(
 @app.get("/health")
 async def health():
     """서버 상태를 확인합니다. Flutter 앱에서 주기적으로 호출합니다."""
-    return {"status": "ok", "service": "HPE Pose Detection Server"}
+    model_ok = os.path.exists(MODEL_PATH)
+    return {
+        "status": "ok" if model_ok else "degraded",
+        "service": "HPE Pose Detection Server",
+        "model_loaded": model_ok,
+        "model_path": MODEL_PATH,
+    }
 
 
 if __name__ == "__main__":
+    import argparse
     import uvicorn
 
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--port", type=int, default=8001)
+    parser.add_argument("--host", type=str, default="127.0.0.1")
+    args = parser.parse_args()
+
+    uvicorn.run(app, host=args.host, port=args.port)
