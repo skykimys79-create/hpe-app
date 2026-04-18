@@ -162,6 +162,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get slrTest => 'Test Flessibilità Gamba Tesa';
 
   @override
+  String get slsAnalysis => 'Analisi appoggio monopodalico (SLS)';
+
+  @override
   String get movementAnalysis => 'Analisi del Movimento';
 
   @override

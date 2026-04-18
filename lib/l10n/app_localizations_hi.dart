@@ -161,6 +161,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get slrTest => 'पैर उठाने का लचीलापन टेस्ट';
 
   @override
+  String get slsAnalysis => 'एक पैर पर खड़े होने का विश्लेषण (SLS)';
+
+  @override
   String get movementAnalysis => 'गतिविधि (Movement) विश्लेषण';
 
   @override

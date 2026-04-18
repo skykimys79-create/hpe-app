@@ -678,7 +678,7 @@ class CustomAnalysisPainter extends CustomPainter {
       text: displayText,
       style: TextStyle(
         color: textColor,
-        fontSize: (imageSize.width * 0.025 / (displayScale < 1.0 ? displayScale : 1.0)).clamp(12.0, 80.0),
+        fontSize: (imageSize.width * 0.014 / (displayScale < 1.0 ? displayScale : 1.0)).clamp(7.0, 38.0),
         fontWeight: FontWeight.bold,
         shadows: [Shadow(blurRadius: 2, color: Colors.black)],
       ),

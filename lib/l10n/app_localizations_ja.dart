@@ -161,6 +161,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get slrTest => '下肢挙上テスト (SLR)';
 
   @override
+  String get slsAnalysis => '片足立ち分析 (SLS)';
+
+  @override
   String get movementAnalysis => '動作分析';
 
   @override

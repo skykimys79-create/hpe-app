@@ -161,6 +161,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get slrTest => 'Test de Souplesse (Jambe Levée)';
 
   @override
+  String get slsAnalysis => 'Analyse d\'appui unipodal (SLS)';
+
+  @override
   String get movementAnalysis => 'Analyse du Mouvement';
 
   @override

@@ -161,6 +161,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get slrTest => 'اختبار رفع الساق باستقامة';
 
   @override
+  String get slsAnalysis => 'تحليل الوقوف على قدم واحدة (SLS)';
+
+  @override
   String get movementAnalysis => 'تحليل الحركة';
 
   @override

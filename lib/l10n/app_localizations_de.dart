@@ -161,6 +161,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get slrTest => 'Test mit gestrecktem Bein (SLR)';
 
   @override
+  String get slsAnalysis => 'Einbeinstand-Analyse (SLS)';
+
+  @override
   String get movementAnalysis => 'Bewegungsanalyse';
 
   @override

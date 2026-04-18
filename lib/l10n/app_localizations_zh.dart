@@ -160,6 +160,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get slrTest => '直腿抬高柔韧性测试';
 
   @override
+  String get slsAnalysis => '单腿站立分析 (SLS)';
+
+  @override
   String get movementAnalysis => '动作分析';
 
   @override

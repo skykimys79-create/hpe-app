@@ -84,15 +84,19 @@ class MovementPosePainter extends CustomPainter {
     return '';
   }
 
-  void _drawText(Canvas canvas, Offset center, String text) {
+  void _drawText(Canvas canvas, Offset center, String text, {
+    required double fontSize,
+    required double maxWidth,
+    required double offsetY,
+  }) {
     if (text.isEmpty) return;
     final textSpan = TextSpan(
       text: text,
-      style: const TextStyle(
+      style: TextStyle(
         color: Colors.white,
-        fontSize: 15.0,
+        fontSize: fontSize,
         fontWeight: FontWeight.bold,
-        shadows: [Shadow(blurRadius: 1.0, color: Colors.black, offset: Offset(1.0, 1.0))],
+        shadows: const [Shadow(blurRadius: 1.0, color: Colors.black, offset: Offset(1.0, 1.0))],
       ),
     );
 
@@ -102,10 +106,10 @@ class MovementPosePainter extends CustomPainter {
       textDirection: TextDirection.ltr,
     );
 
-    textPainter.layout(minWidth: 0, maxWidth: 150);
+    textPainter.layout(minWidth: 0, maxWidth: maxWidth);
 
     final bgRect = Rect.fromCenter(
-      center: Offset(center.dx, center.dy + 30),
+      center: Offset(center.dx, center.dy + offsetY),
       width: textPainter.width + 8,
       height: textPainter.height + 4,
     );
@@ -129,6 +133,7 @@ class MovementPosePainter extends CustomPainter {
         bool isKneeAngle = false,
         bool isFacingRight = true,
         bool? isLeftKnee,
+        double arcBorderStrokeWidth = 2.0,
       }
       ) {
     final Paint arcPaint = Paint()
@@ -185,7 +190,7 @@ class MovementPosePainter extends CustomPainter {
     final Paint borderPaint = Paint()
       ..color = Colors.white
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.0;
+      ..strokeWidth = arcBorderStrokeWidth;
 
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
@@ -198,11 +203,18 @@ class MovementPosePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // 랜드마크는 이미 display 좌표로 스케일링됨 → size.width 기반 비례 계산
+    final dotSize = (size.width * 0.005).clamp(1.8, 4.0);
+    final arcRadius = dotSize * 3.2;
+    final lineStrokeWidth = (size.width * 0.0025).clamp(0.8, 2.0);
+    final arcBorderStrokeWidth = (size.width * 0.0015).clamp(0.4, 1.2);
+    final textFontSize = (size.width * 0.013).clamp(6.5, 10.0);
+    final textMaxWidth = (size.width * 0.28).clamp(60.0, 160.0);
+    final textOffsetY = dotSize * 4.0;
+
     final dotPaint = Paint()..color = Colors.red..strokeCap = StrokeCap.round;
-    final blueLinePaint = Paint()..color = Colors.blue..strokeCap = StrokeCap.round..strokeWidth = 5.0;
-    final yellowLinePaint = Paint()..color = Colors.yellow..strokeCap = StrokeCap.round..strokeWidth = 5.0;
-    final dotSize = (size.width / imageSize.width * 6.0).clamp(4.0, 10.0);
-    final arcRadius = dotSize * 3.5;
+    final blueLinePaint = Paint()..color = Colors.blue..strokeCap = StrokeCap.round..strokeWidth = lineStrokeWidth;
+    final yellowLinePaint = Paint()..color = Colors.yellow..strokeCap = StrokeCap.round..strokeWidth = lineStrokeWidth;
 
     final baseAngleName = angleName.replaceAll(RegExp(r'^(min_|max_)'), '');
     final landmarkTypes = angleLandmarks[baseAngleName] ?? [];
@@ -247,7 +259,11 @@ class MovementPosePainter extends CustomPainter {
 
         if (text.isNotEmpty) {
           final center = Offset((p1.dx + p2.dx) / 2, (p1.dy + p2.dy) / 2);
-          _drawText(canvas, center, text);
+          _drawText(canvas, center, text,
+            fontSize: textFontSize,
+            maxWidth: textMaxWidth,
+            offsetY: textOffsetY,
+          );
         }
       }
     }
@@ -266,7 +282,8 @@ class MovementPosePainter extends CustomPainter {
             arcRadius,
             isKneeAngle: isKneeAngle,
             isFacingRight: isFacingRight,
-            isLeftKnee: isLeftKnee
+            isLeftKnee: isLeftKnee,
+            arcBorderStrokeWidth: arcBorderStrokeWidth,
         );
 
         canvas.drawLine(p1, p2, blueLinePaint);
@@ -300,7 +317,8 @@ class MovementPosePainter extends CustomPainter {
             arcRadius,
             isKneeAngle: isKneeAngle,
             isFacingRight: isFacingRight,
-            isLeftKnee: null
+            isLeftKnee: null,
+            arcBorderStrokeWidth: arcBorderStrokeWidth,
         );
 
         canvas.drawLine(p1, p2, blueLinePaint);

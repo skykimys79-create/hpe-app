@@ -391,6 +391,12 @@ abstract class AppLocalizations {
   /// **'Leg Raise Flexibility Analysis'**
   String get slrTest;
 
+  /// No description provided for @slsAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Single Leg Stance (SLS) Analysis'**
+  String get slsAnalysis;
+
   /// No description provided for @movementAnalysis.
   ///
   /// In en, this message translates to:

@@ -161,6 +161,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get slrTest => '다리 올리기 유연성 분석';
 
   @override
+  String get slsAnalysis => '한다리 서기 분석 (SLS)';
+
+  @override
   String get movementAnalysis => '움직임 분석';
 
   @override

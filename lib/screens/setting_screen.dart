@@ -8,9 +8,41 @@ import 'package:hpe/screens/counseling_screen.dart';
 import 'package:hpe/providers/subscription_provider.dart';
 import 'package:hpe/providers/license_provider.dart';
 import 'package:hpe/services/server_connection_service.dart';
+import 'package:hpe/services/sls/claude_api_service.dart';
 
-class SettingScreen extends StatelessWidget {
+class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
+
+  @override
+  State<SettingScreen> createState() => _SettingScreenState();
+}
+
+class _SettingScreenState extends State<SettingScreen> {
+  // Claude API 설정 캐시 (화면 진입 시 1회 로드)
+  String? _claudeApiKey;
+  String? _claudeProxyUrl;
+  String? _claudeModel;
+  bool _claudeConfigLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadClaudeConfig();
+  }
+
+  Future<void> _loadClaudeConfig() async {
+    final key = await ClaudeApiConfig.getApiKey();
+    final proxy = await ClaudeApiConfig.getProxyUrl();
+    final model = await ClaudeApiConfig.getModel();
+    if (mounted) {
+      setState(() {
+        _claudeApiKey = key;
+        _claudeProxyUrl = proxy;
+        _claudeModel = model;
+        _claudeConfigLoaded = true;
+      });
+    }
+  }
 
   Future<void> _launchUrl(String urlString) async {
     final Uri url = Uri.parse(urlString);
@@ -25,6 +57,8 @@ class SettingScreen extends StatelessWidget {
     final subscriptionProvider = Provider.of<SubscriptionProvider>(context);
     final isPro = subscriptionProvider.isProUser;
     final isDesktop = Platform.isWindows || Platform.isMacOS || Platform.isLinux;
+    final bool claudeConfigured = (_claudeApiKey?.isNotEmpty == true) ||
+        (_claudeProxyUrl?.isNotEmpty == true);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -104,6 +138,9 @@ class SettingScreen extends StatelessWidget {
           if (isDesktop) ...[
             _buildLicenseSection(context, l10n),
             const Divider(height: 1),
+            // Claude AI 설정 섹션 (데스크톱 전용)
+            _buildClaudeApiSection(context, claudeConfigured),
+            const Divider(height: 1),
           ],
           ListTile(
             title: Text(l10n.consultation),
@@ -145,6 +182,210 @@ class SettingScreen extends StatelessWidget {
           const Divider(height: 1),
         ],
       ),
+    );
+  }
+
+  // =========================================================================
+  // Claude AI 설정 섹션 (데스크톱 전용)
+  // =========================================================================
+
+  Widget _buildClaudeApiSection(BuildContext context, bool configured) {
+    final statusColor = configured ? Colors.deepPurple : Colors.orange;
+    final statusIcon = configured ? Icons.vpn_key : Icons.warning_amber_rounded;
+    final statusText = configured ? 'Claude AI 설정됨' : 'Claude AI 미설정';
+    final subtitleText = configured
+        ? (_claudeProxyUrl?.isNotEmpty == true
+            ? '서버 프록시 사용 중'
+            : 'API 키 설정됨 (직접 연결)')
+        : 'AI 임상 해석 기능을 사용하려면 API 키를 입력하세요.';
+
+    return Container(
+      color: Colors.grey[50],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // 섹션 헤더
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+            child: Row(
+              children: [
+                const Icon(Icons.auto_awesome, size: 14, color: Colors.deepPurple),
+                const SizedBox(width: 6),
+                Text(
+                  'Claude AI (자세분석 · SLS · 오버헤드스쿼트)',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey[600],
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // 현재 상태 타일
+          ListTile(
+            leading: !_claudeConfigLoaded
+                ? const SizedBox(
+                    width: 24, height: 24,
+                    child: CircularProgressIndicator(strokeWidth: 2))
+                : Icon(statusIcon, color: statusColor, size: 28),
+            title: Text(
+              statusText,
+              style: TextStyle(
+                  fontWeight: FontWeight.bold, color: statusColor),
+            ),
+            subtitle: Text(
+              subtitleText,
+              style: const TextStyle(fontSize: 12, color: Colors.grey),
+            ),
+            trailing: FilledButton.icon(
+              icon: const Icon(Icons.edit, size: 16),
+              label: const Text('설정'),
+              style: FilledButton.styleFrom(
+                backgroundColor: Colors.deepPurple,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              ),
+              onPressed: () => _openClaudeConfigDialog(context),
+            ),
+          ),
+          // 모델 정보
+          if (_claudeConfigLoaded && configured) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Text(
+                '모델: ${(_claudeModel?.isEmpty == true || _claudeModel == null) ? ClaudeApiConfig.defaultModel : _claudeModel}',
+                style: const TextStyle(fontSize: 11, color: Colors.grey),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// Claude API 설정 다이얼로그.
+  Future<void> _openClaudeConfigDialog(BuildContext context) async {
+    final keyCtrl =
+        TextEditingController(text: _claudeApiKey ?? '');
+    final proxyCtrl =
+        TextEditingController(text: _claudeProxyUrl ?? '');
+    final modelCtrl =
+        TextEditingController(text: _claudeModel ?? '');
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogCtx) {
+        return AlertDialog(
+          title: const Row(
+            children: [
+              Icon(Icons.auto_awesome, color: Colors.deepPurple, size: 20),
+              SizedBox(width: 8),
+              Text('Claude AI 설정'),
+            ],
+          ),
+          content: SizedBox(
+            width: 460,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // API 키 입력
+                TextField(
+                  controller: keyCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'Anthropic API Key (sk-ant-…)',
+                    hintText: '직접 API 키를 사용할 경우 입력',
+                    border: OutlineInputBorder(),
+                    prefixIcon: Icon(Icons.vpn_key_outlined),
+                  ),
+                  obscureText: true,
+                ),
+                const SizedBox(height: 12),
+                // 프록시 URL
+                TextField(
+                  controller: proxyCtrl,
+                  decoration: const InputDecoration(
+                    labelText: '서버 프록시 URL (API 키 대신 사용)',
+                    hintText: 'https://hpe-app.up.railway.app/api/llm/sls-proxy',
+                    border: OutlineInputBorder(),
+                    prefixIcon: Icon(Icons.cloud_outlined),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                // 모델 선택
+                TextField(
+                  controller: modelCtrl,
+                  decoration: InputDecoration(
+                    labelText: '모델 (비워두면 기본값 사용)',
+                    hintText: ClaudeApiConfig.defaultModel,
+                    border: const OutlineInputBorder(),
+                    prefixIcon: const Icon(Icons.model_training_outlined),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                // 안내 메시지
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.blue.shade50,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: Colors.blue.shade200),
+                  ),
+                  child: const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '💡 권장 방식',
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 12),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        '• API 키: Anthropic Console에서 발급 (개인 테스트용)\n'
+                        '• 서버 프록시: 구독 서비스 배포 시 사용 (API 키 불필요)\n'
+                        '• 두 값이 모두 있으면 서버 프록시 우선 사용',
+                        style: TextStyle(fontSize: 11, color: Colors.blueGrey),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  '⚠️ API 키는 이 기기에만 로컬 저장됩니다.',
+                  style: TextStyle(fontSize: 11, color: Colors.orange),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogCtx),
+              child: const Text('취소'),
+            ),
+            // 초기화 버튼
+            TextButton(
+              onPressed: () async {
+                await ClaudeApiConfig.setApiKey(null);
+                await ClaudeApiConfig.setProxyUrl(null);
+                await ClaudeApiConfig.setModel(null);
+                if (dialogCtx.mounted) Navigator.pop(dialogCtx);
+                await _loadClaudeConfig();
+              },
+              child: const Text('초기화', style: TextStyle(color: Colors.red)),
+            ),
+            FilledButton(
+              onPressed: () async {
+                await ClaudeApiConfig.setApiKey(keyCtrl.text.trim());
+                await ClaudeApiConfig.setProxyUrl(proxyCtrl.text.trim());
+                await ClaudeApiConfig.setModel(modelCtrl.text.trim());
+                if (dialogCtx.mounted) Navigator.pop(dialogCtx);
+                await _loadClaudeConfig(); // UI 갱신
+              },
+              child: const Text('저장'),
+            ),
+          ],
+        );
+      },
     );
   }
 

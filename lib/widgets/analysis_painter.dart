@@ -262,8 +262,8 @@ class AnalysisPainter extends CustomPainter {
     final extraInfo = labelInfo['extraInfo'] as String?;
 
     final scaleFactor = displayScale < 1.0 ? displayScale : 1.0;
-    final baseFontSize = math.min(imageSize.width, imageSize.height) / 40 / scaleFactor;
-    final fontSize = baseFontSize.clamp(10.0, 80.0);
+    final baseFontSize = math.min(imageSize.width, imageSize.height) / 70 / scaleFactor;
+    final fontSize = baseFontSize.clamp(7.0, 40.0);
 
     String valueText;
 

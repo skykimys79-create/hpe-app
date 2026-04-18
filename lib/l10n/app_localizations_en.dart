@@ -161,6 +161,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get slrTest => 'Leg Raise Flexibility Analysis';
 
   @override
+  String get slsAnalysis => 'Single Leg Stance (SLS) Analysis';
+
+  @override
   String get movementAnalysis => 'Movement Analysis';
 
   @override

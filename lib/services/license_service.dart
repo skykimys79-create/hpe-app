@@ -51,19 +51,25 @@ class LicenseService {
   }
 
   /// 회원가입 (7일 무료체험 자동 시작)
+  /// [deviceFingerprint] 를 전달하면 서버가 이미 체험이 소진된 기기는 거부 (410).
   static Future<AuthResult> signup(
-      String email, String password, String name) async {
+      String email, String password, String name,
+      {String? deviceFingerprint}) async {
     try {
+      final body = <String, dynamic>{
+        'email': email,
+        'password': password,
+        'name': name,
+        'platform': Platform.operatingSystem,
+      };
+      if (deviceFingerprint != null && deviceFingerprint.isNotEmpty) {
+        body['device_fingerprint'] = deviceFingerprint;
+      }
       final response = await http
           .post(
             Uri.parse('$_baseUrl/auth/signup'),
             headers: {'Content-Type': 'application/json'},
-            body: jsonEncode({
-              'email': email,
-              'password': password,
-              'name': name,
-              'platform': Platform.operatingSystem,
-            }),
+            body: jsonEncode(body),
           )
           .timeout(_timeout);
 
@@ -72,6 +78,8 @@ class LicenseService {
             jsonDecode(response.body) as Map<String, dynamic>);
       } else if (response.statusCode == 409) {
         return AuthResult.error('email_already_exists');
+      } else if (response.statusCode == 410) {
+        return AuthResult.error('trial_already_used');
       } else {
         return AuthResult.error('server_error');
       }
@@ -131,6 +139,52 @@ class LicenseService {
     } catch (e) {
       debugPrint('License verify error: $e');
       // 네트워크 오류 → null 반환 (오프라인 모드 처리를 위해)
+      throw const SocketException('Network unreachable');
+    }
+  }
+
+  /// 기기 단위 무료 체험 시작/조회 (로그인 불필요)
+  ///
+  /// 서버 동작:
+  ///  - fingerprint 최초 요청 → trial_devices 에 레코드 생성 (trial_end = now + 7d)
+  ///  - 기존 레코드 존재 → 저장된 trial_end 그대로 반환 (재설치 시 리셋 X)
+  ///  - 이미 만료(consumed=true) → is_valid=false 로 반환 (재체험 차단)
+  ///
+  /// 오프라인 시 SocketException 을 던져 Provider 가 캐시를 사용하도록 함.
+  static Future<LicenseStatus> startOrVerifyDeviceTrial(
+      String deviceFingerprint) async {
+    try {
+      final response = await http
+          .post(
+            Uri.parse('$_baseUrl/trial/start'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'device_fingerprint': deviceFingerprint,
+              'platform': Platform.operatingSystem,
+            }),
+          )
+          .timeout(_timeout);
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return LicenseStatus.fromJson(
+            jsonDecode(response.body) as Map<String, dynamic>);
+      } else if (response.statusCode == 410) {
+        // 이미 체험 만료된 기기
+        return const LicenseStatus(
+          isValid: false,
+          isTrial: false,
+          plan: 'none',
+        );
+      } else {
+        return LicenseStatus.none();
+      }
+    } on SocketException {
+      // 오프라인 → Provider 가 캐시 처리
+      rethrow;
+    } on http.ClientException {
+      throw const SocketException('Network unreachable');
+    } catch (e) {
+      debugPrint('Device trial error: $e');
       throw const SocketException('Network unreachable');
     }
   }

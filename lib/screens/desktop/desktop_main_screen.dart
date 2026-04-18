@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:hpe/l10n/app_localizations.dart';
 import 'package:hpe/providers/license_provider.dart';
 import 'package:hpe/providers/locale_provider.dart';
@@ -12,6 +13,7 @@ import 'package:hpe/screens/report_screen.dart';
 import 'package:hpe/screens/setting_screen.dart';
 import 'package:hpe/screens/desktop/desktop_analysis_screen.dart';
 import 'package:hpe/screens/desktop/desktop_movement_screen.dart';
+import 'package:hpe/screens/desktop/desktop_sls_screen.dart';
 
 class DesktopMainScreen extends StatefulWidget {
   const DesktopMainScreen({super.key});
@@ -120,6 +122,11 @@ class _DesktopMainScreenState extends State<DesktopMainScreen> {
                 label: Text(l10n.golfAnalysis),
               ),
               NavigationRailDestination(
+                icon: const Icon(Icons.accessibility),
+                selectedIcon: const Icon(Icons.accessibility, color: Colors.deepPurple),
+                label: Text(l10n.slsAnalysis),
+              ),
+              NavigationRailDestination(
                 icon: const Icon(Icons.description),
                 selectedIcon: const Icon(Icons.description, color: Colors.deepPurple),
                 label: Text(l10n.report),
@@ -182,56 +189,134 @@ class _DesktopMainScreenState extends State<DesktopMainScreen> {
     );
   }
 
-  /// 라이선스 상태 인디케이터
+  /// 라이선스 상태 인디케이터 + 체험 배너 + 구매하기 버튼
   Widget _buildLicenseStatus(LicenseProvider license, AppLocalizations l10n) {
-    final isTrial = license.isTrial;
-    final color = isTrial ? Colors.orange : Colors.deepPurple;
-    final label = isTrial
-        ? 'Trial: ${license.trialDaysRemaining}${l10n.licenseDaysLeft}'
-        : 'Pro';
+    // 유료 사용자
+    if (!license.isTrial) {
+      return Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.deepPurple.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.deepPurple, width: 1),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.verified, size: 14, color: Colors.deepPurple),
+                SizedBox(width: 4),
+                Text(
+                  'Pro',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: Colors.deepPurple,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (license.userEmail != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              license.userEmail!,
+              style: TextStyle(fontSize: 9, color: Colors.grey[500]),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ],
+      );
+    }
+
+    // ── 체험 중 배너 ──
+    final daysLeft = license.trialDaysRemaining;
+    final isUrgent = daysLeft <= 2; // 2일 이하: 빨간색 긴급 표시
+    final bannerColor = isUrgent ? Colors.red : Colors.orange;
 
     return Column(
       children: [
+        // 체험 상태 칩
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: bannerColor.withOpacity(0.12),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: color, width: 1),
+            border: Border.all(color: bannerColor, width: 1),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                isTrial ? Icons.timer : Icons.verified,
+                isUrgent ? Icons.warning_amber_rounded : Icons.timer_outlined,
                 size: 14,
-                color: color,
+                color: bannerColor,
               ),
               const SizedBox(width: 4),
               Text(
-                label,
+                daysLeft > 0
+                    ? '체험 ${daysLeft}${l10n.licenseDaysLeft}'
+                    : '체험 마지막 날',
                 style: TextStyle(
                   fontSize: 11,
-                  color: color,
+                  color: bannerColor,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ],
           ),
         ),
-        if (license.userEmail != null) ...[
-          const SizedBox(height: 4),
-          Text(
-            license.userEmail!,
-            style: TextStyle(
-              fontSize: 9,
-              color: Colors.grey[500],
+
+        const SizedBox(height: 6),
+
+        // 구매하기 버튼
+        SizedBox(
+          width: 120,
+          height: 30,
+          child: ElevatedButton.icon(
+            icon: const Icon(Icons.shopping_cart_outlined, size: 13),
+            label: const Text(
+              '구매하기',
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
             ),
-            overflow: TextOverflow.ellipsis,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.deepPurple,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            onPressed: () => _openPricingPage(),
+          ),
+        ),
+
+        // 긴급: 진행 바 (2일 이하면 강조)
+        if (isUrgent) ...[
+          const SizedBox(height: 4),
+          SizedBox(
+            width: 120,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: daysLeft / 7,
+                backgroundColor: Colors.red[100],
+                valueColor: AlwaysStoppedAnimation<Color>(Colors.red[400]!),
+                minHeight: 4,
+              ),
+            ),
           ),
         ],
       ],
     );
+  }
+
+  Future<void> _openPricingPage() async {
+    final url = Uri.parse('https://hpe-app.up.railway.app/pricing');
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      debugPrint('Could not launch pricing page');
+    }
   }
 
   /// 다국어 선택 드롭다운 버튼
@@ -358,8 +443,10 @@ class _DesktopMainScreenState extends State<DesktopMainScreen> {
       case 8:
         return const DesktopAnalysisScreen(analysisMode: DesktopAnalysisMode.golf);
       case 9:
-        return const ReportScreen();
+        return const DesktopSlsScreen();
       case 10:
+        return const ReportScreen();
+      case 11:
         return const SettingScreen();
       default:
         return const Center(child: Text('Unknown'));

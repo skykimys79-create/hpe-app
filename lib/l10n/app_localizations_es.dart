@@ -162,6 +162,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get slrTest => 'Test de Flexibilidad (Pierna Recta)';
 
   @override
+  String get slsAnalysis => 'Análisis de apoyo unipodal (SLS)';
+
+  @override
   String get movementAnalysis => 'Análisis de Movimiento';
 
   @override

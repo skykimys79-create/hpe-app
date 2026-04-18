@@ -6,6 +6,7 @@ import 'dart:ui' show Offset;
 
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import 'package:hpe/l10n/app_localizations.dart';
 import 'package:hpe/models/gait_analysis_result.dart';
 import 'package:hpe/models/gait_summary.dart';
@@ -21,6 +22,8 @@ import 'package:path_provider/path_provider.dart';
 class DesktopVideoAnalysisService {
   static String? _cachedFfmpegPath;
   static bool _ffmpegSearchDone = false;
+  // 병렬 ensureFfmpeg 호출 중복 방지
+  static Future<String?>? _downloadInFlight;
 
   /// 최소 유효 프레임 크기 (바이트).
   /// 480px JPEG 실제 영상 프레임은 보통 5KB 이상.
@@ -462,17 +465,17 @@ class DesktopVideoAnalysisService {
 
   // ─── FFmpeg 프레임 추출 ────────────────────────────────────────────
 
-  /// FFmpeg 가용성 확인. 없으면 에러.
+  /// FFmpeg 가용성 확인. 없으면 자동 다운로드, 그래도 실패하면 에러.
   Future<void> _ensureFfmpegAvailable() async {
-    final ffmpeg = await _findFfmpeg();
+    final ffmpeg = await ensureFfmpeg();
     if (ffmpeg == null) {
       throw StateError(
-        'FFmpeg를 찾을 수 없습니다. '
-        'FFmpeg를 설치하고 시스템 PATH에 추가하세요.\n'
-        '설치: winget install --id Gyan.FFmpeg',
+        'FFmpeg 자동 설치에 실패했습니다.\n'
+        '인터넷 연결을 확인하거나 FFmpeg를 수동 설치 후 재시도하세요.\n'
+        '수동 설치: winget install --id Gyan.FFmpeg',
       );
     }
-    debugPrint('[DesktopVideoAnalysis] FFmpeg 발견: $ffmpeg');
+    debugPrint('[DesktopVideoAnalysis] FFmpeg 준비 완료: $ffmpeg');
   }
 
   /// FFmpeg CLI로 비디오에서 특정 타임스탬프의 프레임을 JPEG 바이트로 추출.
@@ -482,7 +485,8 @@ class DesktopVideoAnalysisService {
     int maxWidth = 480,
     int quality = 90,
   }) async {
-    final ffmpegPath = await _findFfmpeg();
+    // FFmpeg 자동 설치 (이미 있으면 즉시 반환, 없으면 다운로드)
+    final ffmpegPath = await ensureFfmpeg();
     if (ffmpegPath == null) return null;
 
     try {
@@ -573,6 +577,16 @@ class DesktopVideoAnalysisService {
           return _cachedFfmpegPath;
         }
       }
+
+      // 2-b) LOCALAPPDATA\HPE\ffmpeg.exe (auto-download 저장 위치)
+      final appData = Platform.environment['LOCALAPPDATA'];
+      if (appData != null) {
+        final hpeFfmpeg = p.join(appData, 'HPE', 'ffmpeg.exe');
+        if (File(hpeFfmpeg).existsSync()) {
+          _cachedFfmpegPath = hpeFfmpeg;
+          return _cachedFfmpegPath;
+        }
+      }
     }
 
     // 3) Windows 일반 설치 경로 확인
@@ -600,6 +614,139 @@ class DesktopVideoAnalysisService {
     }
 
     return null;
+  }
+
+  /// FFmpeg이 없으면 자동으로 다운로드 + 압축해제하여 %LOCALAPPDATA%\HPE\ffmpeg.exe 에 저장.
+  ///
+  /// [onProgress] 콜백으로 UI에 진행 상태를 표시할 수 있음.
+  /// 반환값: ffmpeg.exe 경로 (실패 시 null).
+  static Future<String?> ensureFfmpeg({
+    void Function(String message, double progress)? onProgress,
+  }) async {
+    // 1) 이미 존재하면 즉시 반환
+    final existing = await _findFfmpeg();
+    if (existing != null) return existing;
+    if (!Platform.isWindows) return null;
+
+    // 1-b) 병렬 호출 병합 (여러 곳에서 동시 호출해도 한 번만 다운로드)
+    if (_downloadInFlight != null) return _downloadInFlight;
+    _downloadInFlight = _performFfmpegDownload(onProgress);
+    final r = await _downloadInFlight;
+    _downloadInFlight = null;
+    return r;
+  }
+
+  static Future<String?> _performFfmpegDownload(
+    void Function(String message, double progress)? onProgress,
+  ) async {
+    final appData = Platform.environment['LOCALAPPDATA'];
+    if (appData == null) return null;
+    final hpeDir = Directory(p.join(appData, 'HPE'));
+    if (!hpeDir.existsSync()) hpeDir.createSync(recursive: true);
+    final targetExe = p.join(hpeDir.path, 'ffmpeg.exe');
+
+    // 2) 다운로드 (gyan.dev essentials build - about 90MB)
+    onProgress?.call('FFmpeg 다운로드 중... (최초 1회, 약 90MB)', 0.0);
+    final zipPath = p.join(hpeDir.path, 'ffmpeg_download.zip');
+    // 공식 gyan.dev 재배포 (SourceForge 미러) — 직접 다운로드 가능
+    const url = 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip';
+
+    try {
+      final request = http.Request('GET', Uri.parse(url));
+      final streamed = await http.Client().send(request).timeout(
+            const Duration(minutes: 10),
+          );
+      if (streamed.statusCode != 200) {
+        debugPrint('[FFmpeg AutoDownload] HTTP ${streamed.statusCode}');
+        return null;
+      }
+      final total = streamed.contentLength ?? 0;
+      final sink = File(zipPath).openWrite();
+      int received = 0;
+      await for (final chunk in streamed.stream) {
+        sink.add(chunk);
+        received += chunk.length;
+        if (total > 0) {
+          final pct = received / total;
+          onProgress?.call(
+            'FFmpeg 다운로드 중... ${(pct * 100).toStringAsFixed(0)}%',
+            pct * 0.8,
+          );
+        }
+      }
+      await sink.close();
+    } catch (e) {
+      debugPrint('[FFmpeg AutoDownload] download failed: $e');
+      try {
+        if (File(zipPath).existsSync()) File(zipPath).deleteSync();
+      } catch (_) {}
+      return null;
+    }
+
+    // 3) PowerShell Expand-Archive 로 압축 해제
+    onProgress?.call('FFmpeg 설치 중...', 0.85);
+    final extractDir = Directory(p.join(hpeDir.path, 'ffmpeg_extracted'));
+    if (extractDir.existsSync()) {
+      extractDir.deleteSync(recursive: true);
+    }
+    extractDir.createSync(recursive: true);
+    try {
+      final result = await Process.run(
+        'powershell',
+        [
+          '-NoProfile',
+          '-ExecutionPolicy', 'Bypass',
+          '-Command',
+          'Expand-Archive -LiteralPath "$zipPath" -DestinationPath "${extractDir.path}" -Force',
+        ],
+      );
+      if (result.exitCode != 0) {
+        debugPrint('[FFmpeg AutoDownload] extract failed: ${result.stderr}');
+        return null;
+      }
+    } catch (e) {
+      debugPrint('[FFmpeg AutoDownload] extract exception: $e');
+      return null;
+    }
+
+    // 4) 추출된 폴더 내에서 ffmpeg.exe 찾아 이동
+    onProgress?.call('FFmpeg 설치 마무리 중...', 0.95);
+    File? foundExe;
+    try {
+      for (final entity in extractDir.listSync(recursive: true)) {
+        if (entity is File &&
+            p.basename(entity.path).toLowerCase() == 'ffmpeg.exe') {
+          foundExe = entity;
+          break;
+        }
+      }
+    } catch (e) {
+      debugPrint('[FFmpeg AutoDownload] scan failed: $e');
+    }
+    if (foundExe == null) {
+      debugPrint('[FFmpeg AutoDownload] ffmpeg.exe not found in archive');
+      return null;
+    }
+
+    try {
+      await foundExe.copy(targetExe);
+    } catch (e) {
+      debugPrint('[FFmpeg AutoDownload] copy failed: $e');
+      return null;
+    }
+
+    // 5) 임시 파일 정리
+    try {
+      File(zipPath).deleteSync();
+      extractDir.deleteSync(recursive: true);
+    } catch (_) {}
+
+    // 6) 캐시 업데이트 + 반환
+    _cachedFfmpegPath = targetExe;
+    _ffmpegSearchDone = true;
+    onProgress?.call('FFmpeg 설치 완료', 1.0);
+    debugPrint('[FFmpeg AutoDownload] installed at: $targetExe');
+    return targetExe;
   }
 
   // ─── 각도 계산 ─────────────────────────────────────────────────────

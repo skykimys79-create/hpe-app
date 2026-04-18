@@ -13,6 +13,9 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:window_manager/window_manager.dart';
 
+// [New] FFmpeg 자동 설치
+import 'package:hpe/services/desktop_video_analysis_service.dart';
+
 // [New] media_kit 비디오 재생 (모든 플랫폼 통합)
 import 'package:media_kit/media_kit.dart';
 
@@ -71,6 +74,20 @@ Future<void> main() async {
       await windowManager.show();
       await windowManager.focus();
     });
+
+    // 3. FFmpeg 자동 설치 (Windows) — 백그라운드 fire-and-forget
+    //   최초 실행 시 %LOCALAPPDATA%\HPE\ffmpeg.exe 로 자동 다운로드
+    //   이미 설치되어 있으면 즉시 반환 (약 0ms)
+    if (Platform.isWindows) {
+      // ignore: unawaited_futures
+      DesktopVideoAnalysisService.ensureFfmpeg(
+        onProgress: (msg, pct) {
+          debugPrint('[FFmpeg] $msg  (${(pct * 100).toStringAsFixed(0)}%)');
+        },
+      ).then((path) {
+        debugPrint('[FFmpeg] 준비 완료: ${path ?? "실패"}');
+      });
+    }
   } else if (!kIsWeb) {
     // =========================================================================
     // 모바일 전용 초기화 (기존 코드)
@@ -169,6 +186,9 @@ class HpeApp extends StatelessWidget {
                           builder: (context, license, _) {
                             if (license.isLoading) {
                               return const _DesktopSplashScreen();
+                            }
+                            if (license.isClockSkewDetected) {
+                              return const _DesktopClockSkewScreen();
                             }
                             if (license.needsLogin) {
                               return const DesktopLoginScreen();
@@ -312,7 +332,8 @@ class _DesktopExpiredScreenState extends State<_DesktopExpiredScreen> {
   @override
   Widget build(BuildContext context) {
     final licenseProvider = Provider.of<LicenseProvider>(context);
-    final isTrial = licenseProvider.licenseStatus.isTrial;
+    final isDeviceTrial = licenseProvider.isDeviceTrial ||
+        (licenseProvider.licenseStatus.isTrial && !licenseProvider.isLicensed);
 
     return Scaffold(
       backgroundColor: Colors.grey[50],
@@ -354,26 +375,26 @@ class _DesktopExpiredScreenState extends State<_DesktopExpiredScreen> {
                   color: Colors.orange.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
-                  Icons.timer_off,
-                  size: 48,
-                  color: Colors.orange,
-                ),
+                child: const Icon(Icons.timer_off, size: 48,
+                    color: Colors.orange),
               ),
               const SizedBox(height: 24),
 
               // 만료 메시지
               Text(
-                isTrial ? '무료체험이 만료되었습니다' : '구독이 만료되었습니다',
+                isDeviceTrial ? '7일 무료체험이 만료되었습니다' : '구독이 만료되었습니다',
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
                 ),
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
               Text(
-                '모든 기능을 계속 사용하려면 구독을 구매해주세요.\n결제 완료 후 아래 "라이선스 확인" 버튼을 눌러주세요.',
+                isDeviceTrial
+                    ? '무료체험 기간이 종료되었습니다.\n계속 사용하려면 구독을 구매해주세요.'
+                    : '모든 기능을 계속 사용하려면 구독을 구매해주세요.\n결제 완료 후 아래 "라이선스 확인" 버튼을 눌러주세요.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
@@ -411,7 +432,7 @@ class _DesktopExpiredScreenState extends State<_DesktopExpiredScreen> {
               ),
               const SizedBox(height: 12),
 
-              // 라이선스 확인 버튼
+              // 라이선스 확인 버튼 (결제 완료 후)
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -425,7 +446,7 @@ class _DesktopExpiredScreenState extends State<_DesktopExpiredScreen> {
                         )
                       : const Icon(Icons.refresh),
                   label: Text(
-                    _isVerifying ? '확인 중...' : '라이선스 확인',
+                    _isVerifying ? '확인 중...' : '결제 완료 후 확인',
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
@@ -440,19 +461,94 @@ class _DesktopExpiredScreenState extends State<_DesktopExpiredScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
 
-              // 로그아웃 버튼
-              TextButton(
-                onPressed: () async {
-                  await licenseProvider.logout();
-                },
-                child: Text(
-                  '로그아웃',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.grey[500],
+              // 로그인 계정이 있는 경우만 로그아웃 표시
+              if (licenseProvider.userEmail != null) ...[
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: () async {
+                    await licenseProvider.logout();
+                  },
+                  child: Text(
+                    '로그아웃',
+                    style: TextStyle(fontSize: 13, color: Colors.grey[500]),
                   ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 시계 조작 감지 경고 화면
+/// 서버의 last_seen_at 보다 현재 시각이 과거이면 표시.
+class _DesktopClockSkewScreen extends StatelessWidget {
+  const _DesktopClockSkewScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.orange[50],
+      body: Center(
+        child: Container(
+          width: 480,
+          padding: const EdgeInsets.all(48),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 24,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.access_time_filled,
+                  size: 64, color: Colors.orange),
+              const SizedBox(height: 16),
+              const Text(
+                '시스템 시계를 확인해주세요',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.orange,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '시스템 날짜/시간이 실제보다 과거로 설정되어 있습니다.\n'
+                'Windows 설정 → 시간 및 언어 → 날짜 및 시간에서\n'
+                '"자동으로 시간 설정"을 켜주세요.',
+                style: TextStyle(fontSize: 14, color: Colors.grey[700]),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton.icon(
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('다시 시도',
+                      style: TextStyle(fontSize: 15,
+                          fontWeight: FontWeight.bold)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.orange,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
+                  ),
+                  onPressed: () {
+                    Provider.of<LicenseProvider>(context, listen: false)
+                        .verifyLicense();
+                  },
                 ),
               ),
             ],
