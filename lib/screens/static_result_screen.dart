@@ -9,10 +9,13 @@ import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:hpe/models/analysis_result.dart';
 import 'package:hpe/models/static_analysis_result.dart';
 import 'package:hpe/models/squat_analysis_result.dart';
+import 'package:hpe/models/static_interpretation_result.dart';
 import 'package:hpe/l10n/app_localizations.dart';
 import 'package:hpe/services/diagnosis_service.dart';
 import 'package:hpe/screens/exercise_list_screen.dart';
 import 'package:hpe/services/exercise_data_service.dart';
+import 'package:hpe/services/static_analysis/static_interpretation_service.dart';
+import 'package:hpe/services/sls/claude_api_service.dart';
 import 'package:hpe/widgets/movement_pose_painter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:path_provider/path_provider.dart';
@@ -20,6 +23,7 @@ import 'package:intl/intl.dart';
 import 'dart:async';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:url_launcher/url_launcher.dart';
 
 class StaticResultScreen extends StatefulWidget {
   final StaticAnalysisResult result;
@@ -37,7 +41,14 @@ class _StaticResultScreenState extends State<StaticResultScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
   final ExerciseDataService _exerciseDataService = ExerciseDataService();
+  final StaticInterpretationService _interpretationService = StaticInterpretationService();
   bool _isProcessing = false;
+
+  // A+C Hybrid — AI 임상 해석 상태
+  StaticInterpretationResult? _interpretation;
+  bool _isInterpretationLoading = false;
+  String? _interpretationError;
+  String _llmProviderLabel = 'Claude Haiku';
 
   // 분석방향 탭 좌/우 네비게이션
   late final PageController _viewPageController;
@@ -147,6 +158,25 @@ class _StaticResultScreenState extends State<StaticResultScreen>
     for (var viewData in widget.result.viewDataList) {
       _allAngles.addAll(viewData.angles);
     }
+    _loadLlmProviderLabel();
+  }
+
+  Future<void> _loadLlmProviderLabel() async {
+    final provider = await ClaudeApiConfig.getProvider();
+    if (!mounted) return;
+    String label;
+    switch (provider) {
+      case LlmProvider.gemini:
+        final gm = await ClaudeApiConfig.getGeminiModel();
+        label = gm.isNotEmpty ? gm : ClaudeApiConfig.defaultGeminiModel;
+      case LlmProvider.openai:
+        final om = await ClaudeApiConfig.getOpenAiModel();
+        label = om.isNotEmpty ? om : ClaudeApiConfig.defaultOpenAiModel;
+      case LlmProvider.claude:
+        final cm = await ClaudeApiConfig.getModel();
+        label = cm.isNotEmpty ? cm : ClaudeApiConfig.defaultModel;
+    }
+    if (mounted) setState(() => _llmProviderLabel = label);
   }
 
   @override
@@ -167,6 +197,7 @@ class _StaticResultScreenState extends State<StaticResultScreen>
   void dispose() {
     _tabController.dispose();
     _viewPageController.dispose();
+    _interpretationService.dispose();
     super.dispose();
   }
 
@@ -501,7 +532,6 @@ class _StaticResultScreenState extends State<StaticResultScreen>
       await Share.shareXFiles([XFile(pdfPath)], text: '$localizedTitle ${l10n.diagnosisResult} (${widget.result.patientName})');
     } catch (e) {
       debugPrint("Error sharing PDF result: $e");
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('PDF 공유 실패: $e')));
     } finally {
       if (mounted) setState(() => _isProcessing = false);
     }
@@ -517,7 +547,6 @@ class _StaticResultScreenState extends State<StaticResultScreen>
       final fileName = pdfPath.replaceAll('\\', '/').split('/').last;
       Directory? directory;
       if (Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
-        // 데스크톱: Downloads 폴더에 저장
         directory = await getDownloadsDirectory();
       } else if (Platform.isAndroid) {
         directory = Directory('/storage/emulated/0/Download');
@@ -528,20 +557,66 @@ class _StaticResultScreenState extends State<StaticResultScreen>
         directory = await getApplicationDocumentsDirectory();
       }
       if (directory != null) {
-        if (!await directory.exists()) {
-          await directory.create(recursive: true);
-        }
+        if (!await directory.exists()) await directory.create(recursive: true);
         final savePath = '${directory.path}/$fileName';
         await File(pdfPath).copy(savePath);
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.pdfSaved(savePath)), duration: const Duration(seconds: 4), action: SnackBarAction(label: 'OK', onPressed: () {})));
       } else {
         throw Exception("저장 가능한 경로를 찾을 수 없습니다.");
       }
     } catch (e) {
       debugPrint("Error saving PDF: $e");
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.pdfSaveFailed(e.toString()))));
     } finally {
       setState(() => _isProcessing = false);
+    }
+  }
+
+  /// 현재 선택된 AI 프로바이더에 API 키가 설정됐는지 확인.
+  Future<bool> _checkApiKeyConfigured() async {
+    final provider = await ClaudeApiConfig.getProvider();
+    switch (provider) {
+      case LlmProvider.claude:
+        return (await ClaudeApiConfig.getApiKey())?.isNotEmpty == true;
+      case LlmProvider.gemini:
+        return (await ClaudeApiConfig.getGeminiApiKey())?.isNotEmpty == true;
+      case LlmProvider.openai:
+        return (await ClaudeApiConfig.getOpenAiApiKey())?.isNotEmpty == true;
+    }
+  }
+
+  /// AI 임상 해석 요청 (posture / overheadSquat 전용).
+  Future<void> _requestAiInterpretation() async {
+    if (_isInterpretationLoading) return;
+
+    setState(() {
+      _isInterpretationLoading = true;
+      _interpretationError = null;
+      _interpretation = null;
+    });
+    try {
+      StaticInterpretationResult result;
+      final viewKey = widget.result.viewDataList.isNotEmpty
+          ? widget.result.viewDataList.first.viewName
+          : 'front';
+      if (widget.result.analysisTypeKey == 'overheadSquat' &&
+          _diagnoses.isNotEmpty &&
+          _diagnoses.first is SquatAnalysisResult) {
+        result = await _interpretationService.interpretOverheadSquat(
+          angles: _allAngles,
+          sqResults: _diagnoses.cast<SquatAnalysisResult>(),
+          viewKey: viewKey,
+        );
+      } else {
+        result = await _interpretationService.interpretPosture(
+          angles: _allAngles,
+          findings: _diagnoses.whereType<AnalysisResult>().toList(),
+          viewKey: viewKey,
+        );
+      }
+      if (mounted) setState(() => _interpretation = result);
+    } catch (e) {
+      if (mounted) setState(() => _interpretationError = 'AI 해석 실패: $e');
+    } finally {
+      if (mounted) setState(() => _isInterpretationLoading = false);
     }
   }
 
@@ -613,6 +688,18 @@ class _StaticResultScreenState extends State<StaticResultScreen>
         },
       ),
     );
+
+    // ── AI 임상 해석 페이지 (결과 탭과 분석된 방향 탭 사이에 배치) ──
+    if (_interpretation != null) {
+      pdf.addPage(
+        pw.MultiPage(
+          pageTheme: pageTheme,
+          header: (pw.Context context) => _buildPdfHeader(context, theme, l10n, localizedTitle, qrCodeImage, genderDisplay),
+          footer: (pw.Context context) => _buildPdfFooter(context, theme),
+          build: (pw.Context context) => _buildPdfAiInterpretationWidgets(ttf),
+        ),
+      );
+    }
 
     if (widget.result.viewDataList.isNotEmpty) {
       pdf.addPage(
@@ -770,6 +857,163 @@ class _StaticResultScreenState extends State<StaticResultScreen>
         ));
       }
     }
+    return widgets;
+  }
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  AI 임상 해석 PDF 페이지
+  //  — 결과 탭과 분석된 방향 탭 사이에 출력되는 독립 페이지
+  // ══════════════════════════════════════════════════════════════════════
+  List<pw.Widget> _buildPdfAiInterpretationWidgets(pw.Font ttf) {
+    final r = _interpretation!;
+    final widgets = <pw.Widget>[];
+
+    final titleStyle = pw.TextStyle(font: ttf, fontSize: 16, fontWeight: pw.FontWeight.bold, color: PdfColors.deepPurple);
+    final sectionStyle = pw.TextStyle(font: ttf, fontSize: 12, fontWeight: pw.FontWeight.bold, color: PdfColors.deepPurple800);
+    final bodyStyle = pw.TextStyle(font: ttf, fontSize: 10, lineSpacing: 2);
+    final itemStyle = pw.TextStyle(font: ttf, fontSize: 9.5, lineSpacing: 1.5);
+    final linkStyle = pw.TextStyle(
+      font: ttf, fontSize: 8.5, color: PdfColors.blue700,
+      decoration: pw.TextDecoration.underline,
+    );
+
+    // 헤더
+    widgets.add(pw.Row(children: [
+      pw.Text('AI 임상 해석', style: titleStyle),
+      pw.SizedBox(width: 8),
+      pw.Container(
+        padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        decoration: pw.BoxDecoration(
+          color: PdfColors.deepPurple50,
+          borderRadius: pw.BorderRadius.circular(4),
+        ),
+        child: pw.Text(_llmProviderLabel,
+            style: pw.TextStyle(font: ttf, fontSize: 8, color: PdfColors.deepPurple)),
+      ),
+    ]));
+    widgets.add(pw.SizedBox(height: 6));
+    widgets.add(pw.Divider(color: PdfColors.deepPurple200, thickness: 1));
+    widgets.add(pw.SizedBox(height: 10));
+
+    // 패턴 분류 뱃지
+    if (r.patternClassification.isNotEmpty) {
+      widgets.add(pw.Container(
+        padding: const pw.EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: pw.BoxDecoration(
+          color: PdfColors.deepPurple,
+          borderRadius: pw.BorderRadius.circular(16),
+        ),
+        child: pw.Text(r.patternClassification,
+            style: pw.TextStyle(font: ttf, fontSize: 11, color: PdfColors.white, fontWeight: pw.FontWeight.bold)),
+      ));
+      widgets.add(pw.SizedBox(height: 12));
+    }
+
+    // 한국어 요약
+    if (r.summaryKo.isNotEmpty) {
+      widgets.add(pw.Text('임상 요약', style: sectionStyle));
+      widgets.add(pw.SizedBox(height: 4));
+      widgets.add(pw.Text(r.summaryKo, style: bodyStyle));
+      widgets.add(pw.SizedBox(height: 10));
+    }
+
+    // 영어 요약
+    if (r.summaryEn.isNotEmpty) {
+      widgets.add(pw.Text('Clinical Summary (EN)', style: sectionStyle));
+      widgets.add(pw.SizedBox(height: 4));
+      widgets.add(pw.Text(r.summaryEn, style: bodyStyle));
+      widgets.add(pw.SizedBox(height: 10));
+    }
+
+    // 핵심 소견
+    if (r.keyFindings.isNotEmpty) {
+      widgets.add(pw.Text('핵심 소견', style: sectionStyle));
+      widgets.add(pw.SizedBox(height: 4));
+      for (final f in r.keyFindings) {
+        widgets.add(pw.Padding(
+          padding: const pw.EdgeInsets.only(left: 8, bottom: 2),
+          child: pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              pw.Text('• ', style: itemStyle),
+              pw.Expanded(child: pw.Text(f, style: itemStyle)),
+            ],
+          ),
+        ));
+      }
+      widgets.add(pw.SizedBox(height: 10));
+    }
+
+    // 재활 우선순위 + YouTube 링크
+    if (r.rehabilitationPriorities.isNotEmpty) {
+      widgets.add(pw.Text('재활 우선순위 (5단계)', style: sectionStyle));
+      widgets.add(pw.SizedBox(height: 4));
+      for (int i = 0; i < r.rehabilitationPriorities.length; i++) {
+        final priority = r.rehabilitationPriorities[i];
+        final link = (i < r.rehabilitationYoutubeLinks.length)
+            ? r.rehabilitationYoutubeLinks[i]
+            : '';
+        widgets.add(pw.Padding(
+          padding: const pw.EdgeInsets.only(bottom: 6),
+          child: pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              pw.Container(
+                width: 14, height: 14, margin: const pw.EdgeInsets.only(top: 1, right: 6),
+                decoration: const pw.BoxDecoration(
+                    color: PdfColors.deepPurple, shape: pw.BoxShape.circle),
+                child: pw.Center(
+                  child: pw.Text('${i + 1}',
+                      style: pw.TextStyle(font: ttf, fontSize: 8, color: PdfColors.white, fontWeight: pw.FontWeight.bold)),
+                ),
+              ),
+              pw.Expanded(
+                child: pw.Column(
+                  crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  children: [
+                    pw.Text(priority, style: itemStyle),
+                    if (link.isNotEmpty)
+                      pw.UrlLink(
+                        destination: link,
+                        child: pw.Text('▶ YouTube 교육영상: $link', style: linkStyle),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ));
+      }
+      widgets.add(pw.SizedBox(height: 10));
+    }
+
+    // 재평가 권고
+    if (r.reassessmentNote.isNotEmpty) {
+      widgets.add(pw.Container(
+        padding: const pw.EdgeInsets.all(8),
+        decoration: pw.BoxDecoration(
+          color: PdfColors.amber50,
+          borderRadius: pw.BorderRadius.circular(6),
+          border: pw.Border.all(color: PdfColors.amber300, width: 0.8),
+        ),
+        child: pw.Row(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            pw.Text('재평가 권고: ',
+                style: pw.TextStyle(font: ttf, fontSize: 10, fontWeight: pw.FontWeight.bold, color: PdfColors.orange800)),
+            pw.Expanded(child: pw.Text(r.reassessmentNote, style: bodyStyle)),
+          ],
+        ),
+      ));
+    }
+
+    // 디스클레이머
+    widgets.add(pw.SizedBox(height: 16));
+    widgets.add(pw.Text(
+      '본 AI 해석은 임상 의사결정을 보조하는 참고자료이며, 의료 진단이 아닙니다.',
+      style: pw.TextStyle(font: ttf, fontSize: 8, color: PdfColors.grey600, fontStyle: pw.FontStyle.italic),
+    ));
+
     return widgets;
   }
 
@@ -986,6 +1230,40 @@ class _StaticResultScreenState extends State<StaticResultScreen>
       appBar: AppBar(
         title: Text('${widget.result.patientName} ($genderDisplay) - $localizedTitle'),
         actions: [
+          // AI 임상 해석 버튼 (자세분석 / 오버헤드스쿼트 + Pro 전용)
+          if (widget.result.analysisTypeKey == 'posture' ||
+              widget.result.analysisTypeKey == 'overheadSquat')
+            if (_isInterpretationLoading)
+              const Padding(
+                padding: EdgeInsets.all(12),
+                child: SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2)),
+              )
+            else
+              FutureBuilder<bool>(
+                future: _checkApiKeyConfigured(),
+                builder: (ctx, snap) {
+                  final hasKey = snap.data ?? false;
+                  return Tooltip(
+                    message: hasKey
+                        ? 'AI 임상 해석'
+                        : '설정 화면에서 AI API 키를 먼저 입력하세요',
+                    child: IconButton(
+                      icon: Icon(
+                        Icons.psychology,
+                        color: !hasKey
+                            ? Colors.grey
+                            : (_interpretation != null
+                                ? Colors.deepPurple
+                                : null),
+                      ),
+                      onPressed: hasKey ? _requestAiInterpretation : null,
+                    ),
+                  );
+                },
+              ),
           IconButton(icon: const Icon(Icons.download), onPressed: _isProcessing ? null : _saveToDevice, tooltip: l10n.saveToDevice),
           IconButton(icon: const Icon(Icons.share), onPressed: _isProcessing ? null : _shareResult, tooltip: l10n.shareResult),
         ],
@@ -999,14 +1277,178 @@ class _StaticResultScreenState extends State<StaticResultScreen>
   }
 
   Widget _buildDiagnosisTab(AppLocalizations l10n) {
+    Widget diagnosisContent;
     if (_diagnoses.isEmpty) {
-      return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [const Icon(Icons.check_circle_outline, color: Colors.green, size: 80), const SizedBox(height: 16), Text(l10n.normalState, style: Theme.of(context).textTheme.headlineMedium), Text(l10n.allAnglesNormal)]));
-    }
-    if (_diagnoses.first is SquatAnalysisResult) {
-      return _buildSquatDiagnosisTab(l10n, _diagnoses.cast<SquatAnalysisResult>());
+      diagnosisContent = Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [const Icon(Icons.check_circle_outline, color: Colors.green, size: 80), const SizedBox(height: 16), Text(l10n.normalState, style: Theme.of(context).textTheme.headlineMedium), Text(l10n.allAnglesNormal)]));
+    } else if (_diagnoses.first is SquatAnalysisResult) {
+      diagnosisContent = _buildSquatDiagnosisTab(l10n, _diagnoses.cast<SquatAnalysisResult>());
     } else {
-      return _buildStaticDiagnosisTab(l10n, _diagnoses.cast<AnalysisResult>());
+      diagnosisContent = _buildStaticDiagnosisTab(l10n, _diagnoses.cast<AnalysisResult>());
     }
+
+    // AI 해석 결과가 있거나 에러가 있으면 진단 탭 하단에 추가
+    final bool showAiSection = (widget.result.analysisTypeKey == 'posture' ||
+        widget.result.analysisTypeKey == 'overheadSquat') &&
+        (_interpretation != null || _interpretationError != null);
+
+    if (!showAiSection) return diagnosisContent;
+
+    return Column(
+      children: [
+        Expanded(child: diagnosisContent),
+        _buildAiResultPanel(l10n),
+      ],
+    );
+  }
+
+  /// AI 해석 결과 패널 (진단 탭 하단 고정)
+  Widget _buildAiResultPanel(AppLocalizations l10n) {
+    return Container(
+      constraints: const BoxConstraints(maxHeight: 480),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Colors.deepPurple.shade50, Colors.indigo.shade50],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        border: Border(top: BorderSide(color: Colors.deepPurple.shade200, width: 1.5)),
+      ),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // 헤더
+            Row(children: [
+              const Icon(Icons.auto_awesome, size: 16, color: Colors.deepPurple),
+              const SizedBox(width: 6),
+              const Text('AI 임상 해석',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.deepPurple)),
+              const SizedBox(width: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.deepPurple.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(_llmProviderLabel,
+                    style: const TextStyle(fontSize: 10, color: Colors.deepPurple)),
+              ),
+            ]),
+            const SizedBox(height: 10),
+
+            if (_interpretationError != null)
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.red.shade50,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: Colors.red.shade200),
+                ),
+                child: Row(children: [
+                  const Icon(Icons.error_outline, color: Colors.red, size: 16),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text(_interpretationError!,
+                      style: const TextStyle(color: Colors.red, fontSize: 12))),
+                ]),
+              ),
+
+            if (_interpretation != null) ...[
+              // 패턴 뱃지
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                    color: Colors.deepPurple, borderRadius: BorderRadius.circular(20)),
+                child: Text(_interpretation!.patternClassification,
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+              ),
+              const SizedBox(height: 8),
+              // 한국어 요약
+              Text(_interpretation!.summaryKo,
+                  style: const TextStyle(fontSize: 12, height: 1.6)),
+              if (_interpretation!.keyFindings.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Row(children: [
+                  const Icon(Icons.search, size: 13, color: Colors.deepPurple),
+                  const SizedBox(width: 4),
+                  const Text('핵심 소견',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.deepPurple)),
+                ]),
+                const SizedBox(height: 4),
+                ..._interpretation!.keyFindings.map((f) => Padding(
+                  padding: const EdgeInsets.only(bottom: 2),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    const Text('• ', style: TextStyle(color: Colors.deepPurple)),
+                    Expanded(child: Text(f, style: const TextStyle(fontSize: 11, height: 1.4))),
+                  ]),
+                )),
+              ],
+              if (_interpretation!.rehabilitationPriorities.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Row(children: [
+                  const Icon(Icons.fitness_center, size: 13, color: Colors.deepPurple),
+                  const SizedBox(width: 4),
+                  const Text('재활 우선순위',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.deepPurple)),
+                ]),
+                const SizedBox(height: 4),
+                ..._interpretation!.rehabilitationPriorities.asMap().entries.map((e) {
+                  final links = _interpretation!.rehabilitationYoutubeLinks;
+                  final url = (e.key < links.length) ? links[e.key] : '';
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Container(
+                        width: 16, height: 16,
+                        margin: const EdgeInsets.only(top: 1, right: 5),
+                        decoration: const BoxDecoration(color: Colors.deepPurple, shape: BoxShape.circle),
+                        child: Center(child: Text('${e.key + 1}',
+                            style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold))),
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(e.value, style: const TextStyle(fontSize: 11, height: 1.4)),
+                            if (url.isNotEmpty)
+                              InkWell(
+                                onTap: () async {
+                                  final uri = Uri.tryParse(url);
+                                  if (uri != null) {
+                                    await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                  }
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.only(top: 1),
+                                  child: Row(children: [
+                                    const Icon(Icons.play_circle_outline,
+                                        size: 12, color: Colors.redAccent),
+                                    const SizedBox(width: 4),
+                                    Flexible(
+                                      child: Text(
+                                        'YouTube 교육영상 보기',
+                                        style: TextStyle(
+                                          fontSize: 10,
+                                          color: Colors.blue.shade800,
+                                          decoration: TextDecoration.underline,
+                                        ),
+                                      ),
+                                    ),
+                                  ]),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ]),
+                  );
+                }),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
   }
 
   // [New Modified] 정적 분석 운동 버튼 노출 버그 완벽 수정

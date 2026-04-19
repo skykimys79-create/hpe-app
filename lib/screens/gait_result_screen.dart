@@ -558,7 +558,8 @@ class _GaitResultScreenState extends State<GaitResultScreen>
             child: pw.Table.fromTextArray(
               headers: [l10n.measurementItem, l10n.measuredAngle],
               data: tableData,
-              headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 7),
+              headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 7, color: PdfColors.white),
+              headerDecoration: const pw.BoxDecoration(color: PdfColors.blueGrey),
               cellStyle: const pw.TextStyle(fontSize: 7),
               border: pw.TableBorder.all(color: PdfColors.grey200, width: 0.5),
               columnWidths: {0: const pw.FlexColumnWidth(2), 1: const pw.FlexColumnWidth(1)},

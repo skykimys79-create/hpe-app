@@ -46,30 +46,31 @@ class _DesktopMainScreenState extends State<DesktopMainScreen> {
             minWidth: 72,
             minExtendedWidth: 200,
             leading: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(vertical: 6),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   // 로고
                   Image.asset(
                     'assets/images/logo.png',
-                    width: 48,
-                    height: 48,
+                    width: 44,
+                    height: 44,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
                   const Text(
                     'H.P.E.',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      fontSize: 16,
+                      fontSize: 15,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
                   // 서버 연결 상태 표시
                   _buildServerStatus(serverStatus, l10n),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 4),
                   // 라이선스 상태 표시
                   _buildLicenseStatus(licenseProvider, l10n),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
                   // 다국어 선택 드롭다운
                   _buildLanguageDropdown(context, l10n),
                 ],

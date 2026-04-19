@@ -18,7 +18,6 @@ import 'package:provider/provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:open_filex/open_filex.dart';
-import 'package:video_thumbnail/video_thumbnail.dart';
 
 import 'package:hpe/l10n/app_localizations.dart';
 import 'package:hpe/utils/angle_calculator.dart';
@@ -115,6 +114,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
   StaticInterpretationResult? _interpretation;
   bool _isInterpretationLoading = false;
   String? _interpretationError;
+  String _llmProviderLabel = 'Claude Haiku'; // 설정 화면 프로바이더에 따라 갱신
 
   // 랜드마크 데이터
   Map<int, Offset>? _currentLandmarks;
@@ -151,8 +151,26 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
     super.initState();
     final serverService = context.read<ServerConnectionService>();
     _poseService = PoseServiceDesktop(serverUrl: serverService.serverUrl);
-    // 분석 타입에 따른 기본 뷰 설정
     _selectedViewType = _getAvailableViewTypes().first['key']!;
+    _loadLlmProviderLabel();
+  }
+
+  Future<void> _loadLlmProviderLabel() async {
+    final provider = await ClaudeApiConfig.getProvider();
+    if (!mounted) return;
+    String label;
+    switch (provider) {
+      case LlmProvider.gemini:
+        final gm = await ClaudeApiConfig.getGeminiModel();
+        label = gm.isNotEmpty ? gm : ClaudeApiConfig.defaultGeminiModel;
+      case LlmProvider.openai:
+        final om = await ClaudeApiConfig.getOpenAiModel();
+        label = om.isNotEmpty ? om : ClaudeApiConfig.defaultOpenAiModel;
+      case LlmProvider.claude:
+        final cm = await ClaudeApiConfig.getModel();
+        label = cm.isNotEmpty ? cm : ClaudeApiConfig.defaultModel;
+    }
+    if (mounted) setState(() => _llmProviderLabel = label);
   }
 
   @override
@@ -453,24 +471,6 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
     }
   }
 
-  Future<void> _ensureVideoThumbnailAvailable(String videoPath) async {
-    try {
-      final testBytes = await VideoThumbnail.thumbnailData(
-        video: videoPath,
-        imageFormat: ImageFormat.JPEG,
-        maxWidth: 32,
-        timeMs: 0,
-        quality: 30,
-      );
-      if (testBytes == null) {
-        throw StateError('video_thumbnail returned no data.');
-      }
-    } on MissingPluginException {
-      throw StateError(
-          'video_thumbnail plugin is required for video analysis.');
-    }
-  }
-
   // =========================================================================
   // 포즈 분석 (서버 통신)
   // =========================================================================
@@ -525,8 +525,6 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
             ? List<AnalysisResult>.from(_diagnosisResults!)
             : null;
       } else {
-        await _ensureVideoThumbnailAvailable(_loadedFile!.path);
-
         final result = await _poseService.detectPoseVideo(
           _loadedFile!.path,
           fps: widget.analysisMode == DesktopAnalysisMode.golf ? 10 : 5,
@@ -1326,14 +1324,6 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
       );
     });
 
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${currentView['label']} saved'),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    }
   }
 
   // =========================================================================
@@ -2164,6 +2154,10 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
       final Map<String, double?> combinedAngles = {};
       for (final v in viewsToInclude) { combinedAngles.addAll(v.angles); }
       final diagnoses = DiagnosisService.diagnose(combinedAngles, l10n, isCorrected: true, correctedLandmarks: _currentLandmarks);
+      // overheadSquat 전용: squat 보상 패턴 진단 (PDF2와 동일한 포맷 출력용)
+      final sqDiagnoses = widget.analysisType == 'overheadSquat'
+          ? DiagnosisService.diagnoseOverheadSquat(combinedAngles, l10n)
+          : null;
 
       // 체형 분류 박스와 기타 진단 분리
       AnalysisResult? postureTypeResult;
@@ -2304,7 +2298,60 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
           final widgets = <pw.Widget>[];
           widgets.add(pw.Header(level: 1, text: l10n.diagnosisResult));
 
-          if (diagnoses.isEmpty) {
+          if (sqDiagnoses != null) {
+            // ── overheadSquat 전용: PDF2(static_result_screen)와 동일한 포맷 ──
+            if (sqDiagnoses.isEmpty) {
+              widgets.add(pw.Center(child: pw.Column(children: [
+                pw.Text(l10n.normalState, style: pw.TextStyle(font: ttf, fontSize: 16, fontWeight: pw.FontWeight.bold)),
+                pw.Text(l10n.allAnglesNormal, style: pw.TextStyle(font: ttf, fontSize: 12)),
+              ])));
+            } else {
+              // 1) 보상 패턴 테이블 (진단 / 값 / 과활성 / 저활성)
+              widgets.add(pw.TableHelper.fromTextArray(
+                headers: [l10n.diagnosis, l10n.measurementValue, l10n.overactiveMuscles, l10n.underactiveMuscles],
+                data: sqDiagnoses.map((d) => [
+                  '${d.compensation}\n(View: ${d.view})',
+                  d.value?.toStringAsFixed(1) ?? 'N/A',
+                  d.overactiveMuscles.join(',\n'),
+                  d.underactiveMuscles.join(',\n'),
+                ]).toList(),
+                headerStyle: pw.TextStyle(font: ttf, fontWeight: pw.FontWeight.bold, fontSize: 9, color: PdfColors.white),
+                headerDecoration: const pw.BoxDecoration(color: PdfColors.blueGrey),
+                cellStyle: pw.TextStyle(font: ttf, fontSize: 8),
+                cellAlignment: pw.Alignment.centerLeft,
+                border: pw.TableBorder.all(color: PdfColors.grey300, width: 1),
+                columnWidths: {
+                  0: const pw.FlexColumnWidth(1.5), 1: const pw.FlexColumnWidth(0.5),
+                  2: const pw.FlexColumnWidth(2.0), 3: const pw.FlexColumnWidth(2.0),
+                },
+              ));
+              // 2) OHSA 상세 측정 지표 테이블 (같은 페이지)
+              widgets.add(pw.SizedBox(height: 20));
+              widgets.add(pw.Header(
+                level: 2,
+                text: l10n.ohsaDetailedMetrics,
+                textStyle: pw.TextStyle(font: ttf, fontWeight: pw.FontWeight.bold, fontSize: 12),
+              ));
+              final ohsaInline = _generateOhsaReportDesktop(combinedAngles, l10n);
+              widgets.add(pw.TableHelper.fromTextArray(
+                headers: [l10n.measurementItem, l10n.measurementValue, l10n.normalRange, l10n.diagnosisResult],
+                data: ohsaInline.map((d) => [
+                  d['item'] as String, d['measured'] as String,
+                  d['normal'] as String, d['status'] as String,
+                ]).toList(),
+                border: pw.TableBorder.all(color: PdfColors.grey400, width: 0.5),
+                headerStyle: pw.TextStyle(font: ttf, fontSize: 9, fontWeight: pw.FontWeight.bold, color: PdfColors.white),
+                headerDecoration: const pw.BoxDecoration(color: PdfColors.blueGrey),
+                cellStyle: pw.TextStyle(font: ttf, fontSize: 8),
+                cellPadding: const pw.EdgeInsets.symmetric(horizontal: 4, vertical: 5),
+                cellAlignment: pw.Alignment.centerLeft,
+                columnWidths: {
+                  0: const pw.FlexColumnWidth(2.5), 1: const pw.FlexColumnWidth(1.2),
+                  2: const pw.FlexColumnWidth(1.5), 3: const pw.FlexColumnWidth(2.5),
+                },
+              ));
+            }
+          } else if (diagnoses.isEmpty) {
             widgets.add(pw.Center(child: pw.Column(children: [
               pw.Text(l10n.normalState, style: pw.TextStyle(font: ttf, fontSize: 16, fontWeight: pw.FontWeight.bold)),
               pw.Text(l10n.allAnglesNormal, style: pw.TextStyle(font: ttf, fontSize: 12)),
@@ -2460,64 +2507,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
           },
         ));
       }
-      // ── OHSA(오버헤드 스쿼트) 상세측정지표 페이지 ──────────────────────────
-      if (widget.analysisType == 'overheadSquat') {
-        final ohsaReport = _generateOhsaReportDesktop(combinedAngles, l10n);
-        if (ohsaReport.isNotEmpty) {
-          pdf.addPage(pw.MultiPage(
-            pageTheme: pageTheme,
-            header: buildHeader,
-            footer: buildFooter,
-            build: (pw.Context ctx) {
-              return [
-                pw.Header(
-                  level: 1,
-                  text: l10n.ohsaDetailedMetrics,
-                  textStyle: pw.TextStyle(
-                      font: ttf, fontSize: 16, fontWeight: pw.FontWeight.bold),
-                ),
-                pw.SizedBox(height: 10),
-                pw.TableHelper.fromTextArray(
-                  headers: [
-                    l10n.measurementItem,
-                    l10n.measurementValue,
-                    l10n.normalRange,
-                    l10n.diagnosisResult,
-                  ],
-                  data: ohsaReport
-                      .map((d) => [
-                            d['item'] as String,
-                            d['measured'] as String,
-                            d['normal'] as String,
-                            d['status'] as String,
-                          ])
-                      .toList(),
-                  headerStyle: pw.TextStyle(
-                      font: ttf,
-                      fontWeight: pw.FontWeight.bold,
-                      fontSize: 10,
-                      color: PdfColors.white),
-                  headerDecoration:
-                      const pw.BoxDecoration(color: PdfColors.blueGrey),
-                  cellStyle: pw.TextStyle(font: ttf, fontSize: 9),
-                  cellPadding: const pw.EdgeInsets.symmetric(
-                      horizontal: 6, vertical: 6),
-                  cellAlignment: pw.Alignment.centerLeft,
-                  cellAlignments: {1: pw.Alignment.centerRight},
-                  border:
-                      pw.TableBorder.all(color: PdfColors.grey300, width: 0.5),
-                  columnWidths: {
-                    0: const pw.FlexColumnWidth(2.0),
-                    1: const pw.FlexColumnWidth(1.2),
-                    2: const pw.FlexColumnWidth(1.5),
-                    3: const pw.FlexColumnWidth(2.0),
-                  },
-                ),
-              ];
-            },
-          ));
-        }
-      }
+      // ── OHSA 상세측정지표는 페이지1에 통합되어 별도 페이지 불필요 ──────────
 
       } // end else (static mode)
 
@@ -2569,20 +2559,8 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
       );
       await DatabaseService.instance.create(staticReport);
 
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(l10n.pdfSaved(file.path)),
-          duration: const Duration(seconds: 5),
-          action: SnackBarAction(label: 'Open', onPressed: () => OpenFilex.open(file.path)),
-        ));
-      }
     } catch (e) {
       debugPrint('PDF generation failed: $e');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.pdfSaveFailed(e.toString()))),
-        );
-      }
     } finally {
       if (mounted) setState(() => _isProcessing = false);
     }
@@ -2912,15 +2890,6 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
             const SizedBox(height: 16),
           ],
 
-          // ── A+C Hybrid: AI 임상 해석 버튼 ──
-          if (_angles != null &&
-              widget.analysisMode == DesktopAnalysisMode.static &&
-              (widget.analysisType == 'posture' ||
-                  widget.analysisType == 'overheadSquat')) ...[
-            _buildAiInterpretationSection(l10n),
-            const SizedBox(height: 16),
-          ],
-
           // PDF 생성 버튼
           if ((_angles != null && _angles!.isNotEmpty) ||
               _viewResults.isNotEmpty) ...[
@@ -3180,8 +3149,8 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
                 color: Colors.deepPurple.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Text('Claude Haiku',
-                  style: TextStyle(fontSize: 10, color: Colors.deepPurple)),
+              child: Text(_llmProviderLabel,
+                  style: const TextStyle(fontSize: 10, color: Colors.deepPurple)),
             ),
           ],
         ),
@@ -3383,26 +3352,7 @@ class _DesktopAnalysisScreenState extends State<DesktopAnalysisScreen> {
     final hasConfig =
         (apiKey?.isNotEmpty == true) || (proxyUrl?.isNotEmpty == true);
 
-    if (!hasConfig && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text(
-              'Claude AI 키가 설정되지 않았습니다. 설정 화면에서 API 키를 입력해주세요.'),
-          backgroundColor: Colors.orange[800],
-          duration: const Duration(seconds: 4),
-          action: SnackBarAction(
-            label: '설정으로 이동',
-            textColor: Colors.white,
-            onPressed: () {
-              // 좌측 NavigationRail 설정 탭(index 11)으로 이동
-              // desktop_main_screen 의 _selectedIndex 를 직접 변경할 수 없으므로
-              // 스낵바 안내로 충분히 전달
-            },
-          ),
-        ),
-      );
-      return;
-    }
+    if (!hasConfig) return;
 
     setState(() {
       _isInterpretationLoading = true;

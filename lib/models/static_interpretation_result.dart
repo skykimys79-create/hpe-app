@@ -1,33 +1,24 @@
 // lib/models/static_interpretation_result.dart
 //
-// A+C Hybrid — 정적 분석(자세분석 / 오버헤드스쿼트) Claude Haiku 해석 결과 모델.
-//
-// Algorithm(DiagnosisService) 이 개별 소견을 생성한 뒤,
-// Haiku 가 소견을 종합하여 패턴 분류 + 임상 요약 + 재활 우선순위를 반환한다.
+// A+C Hybrid — 정적 분석(자세분석 / 오버헤드스쿼트) LLM 해석 결과 모델.
 
 import 'dart:convert';
 
 class StaticInterpretationResult {
-  /// 패턴 분류 (예: "Upper Cross Syndrome", "Lower Cross Syndrome",
-  ///   "OHSA — Knee Valgus + Heel Rise Complex" 등)
   final String patternClassification;
-
-  /// 한국어 임상 요약 (2~3문장)
   final String summaryKo;
-
-  /// 영문 임상 요약
   final String summaryEn;
-
-  /// 종합 핵심 소견 (3~5 bullet)
   final List<String> keyFindings;
 
-  /// 재활 우선순위 (3~5 bullet, 1번이 가장 우선)
+  /// 재활 우선순위 5개 (1=가장 우선).
+  /// 관례적으로 4번=통합운동, 5번=중심안정화 운동.
   final List<String> rehabilitationPriorities;
 
-  /// 재평가 권고
-  final String reassessmentNote;
+  /// 재활 우선순위 각 항목에 대응되는 YouTube 교육 링크 5개.
+  /// 인덱스는 [rehabilitationPriorities] 와 1:1 매칭.
+  final List<String> rehabilitationYoutubeLinks;
 
-  /// LLM 원본 JSON (디버깅용)
+  final String reassessmentNote;
   final Map<String, dynamic>? rawJson;
 
   const StaticInterpretationResult({
@@ -36,6 +27,7 @@ class StaticInterpretationResult {
     required this.summaryEn,
     required this.keyFindings,
     required this.rehabilitationPriorities,
+    required this.rehabilitationYoutubeLinks,
     required this.reassessmentNote,
     this.rawJson,
   });
@@ -53,6 +45,7 @@ class StaticInterpretationResult {
       summaryEn: (json['summary_en'] ?? '').toString(),
       keyFindings: toStrList(json['key_findings']),
       rehabilitationPriorities: toStrList(json['rehab_priorities']),
+      rehabilitationYoutubeLinks: toStrList(json['rehab_youtube_links']),
       reassessmentNote: (json['reassessment_note'] ?? '').toString(),
       rawJson: json,
     );
@@ -64,6 +57,7 @@ class StaticInterpretationResult {
         'summary_en': summaryEn,
         'key_findings': keyFindings,
         'rehab_priorities': rehabilitationPriorities,
+        'rehab_youtube_links': rehabilitationYoutubeLinks,
         'reassessment_note': reassessmentNote,
       };
 

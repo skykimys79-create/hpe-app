@@ -396,7 +396,8 @@ class _GolfResultScreenState extends State<GolfResultScreen>
       pw.Table.fromTextArray(
         headers: headers,
         data: data,
-        headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
+        headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9, color: PdfColors.white),
+        headerDecoration: const pw.BoxDecoration(color: PdfColors.blueGrey),
         cellStyle: const pw.TextStyle(fontSize: 8),
         columnWidths: {0: const pw.FlexColumnWidth(1.2), 1: const pw.FlexColumnWidth(1.5), 2: const pw.FlexColumnWidth(1.0), 3: const pw.FlexColumnWidth(1.2), 4: const pw.FlexColumnWidth(3.0)},
       ),
@@ -538,7 +539,8 @@ class _GolfResultScreenState extends State<GolfResultScreen>
             child: pw.Table.fromTextArray(
                 headers: [l10n.measurementItem, l10n.measuredAngle],
                 data: tableData,
-                headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: fontSize),
+                headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: fontSize, color: PdfColors.white),
+                headerDecoration: const pw.BoxDecoration(color: PdfColors.blueGrey),
                 cellStyle: pw.TextStyle(fontSize: fontSize),
                 cellAlignment: pw.Alignment.centerLeft,
                 cellAlignments: { 1: pw.Alignment.centerRight }

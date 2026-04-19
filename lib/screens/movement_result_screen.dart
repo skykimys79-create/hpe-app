@@ -567,7 +567,8 @@ class _MovementResultScreenState extends State<MovementResultScreen>
           pw.Table.fromTextArray(
             headers: headers,
             data: data,
-            headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+            headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9, color: PdfColors.white),
+            headerDecoration: const pw.BoxDecoration(color: PdfColors.blueGrey),
             cellStyle: const pw.TextStyle(fontSize: 10),
             cellAlignment: pw.Alignment.centerLeft,
             cellAlignments: {

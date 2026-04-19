@@ -90,7 +90,7 @@ class _DesktopSlsScreenState extends State<DesktopSlsScreen> {
                   children: [
                     _buildServerStatusCard(),
                     const SizedBox(height: 12),
-                    _buildClaudeConfigCard(),
+                    _buildAiStatusCard(),
                     const SizedBox(height: 20),
                     _sectionLabel('환자 정보'),
                     TextFormField(
@@ -272,47 +272,48 @@ class _DesktopSlsScreenState extends State<DesktopSlsScreen> {
     );
   }
 
-  Widget _buildClaudeConfigCard() {
-    return FutureBuilder<(String?, String?)>(
-      future: _loadClaudeConfig(),
+  /// AI 설정 상태 표시 카드 (읽기 전용).
+  /// 편집은 설정 화면(⚙️)에서만 가능 — SLS 화면에 중복 설정 UI 없음.
+  Widget _buildAiStatusCard() {
+    return FutureBuilder<(LlmProvider, bool)>(
+      future: _loadAiStatus(),
       builder: (context, snap) {
-        final apiKey = snap.data?.$1;
-        final proxyUrl = snap.data?.$2;
-        final configured =
-            (apiKey != null && apiKey.isNotEmpty) ||
-                (proxyUrl != null && proxyUrl.isNotEmpty);
+        final provider   = snap.data?.$1 ?? LlmProvider.claude;
+        final configured = snap.data?.$2 ?? false;
+
+        final providerLabel = switch (provider) {
+          LlmProvider.gemini => 'Gemini',
+          LlmProvider.openai => 'OpenAI',
+          LlmProvider.claude => 'Claude',
+        };
+        final statusColor = configured ? Colors.deepPurple : Colors.orange;
+
         return Container(
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
-            color: (configured ? Colors.blue : Colors.orange).withOpacity(0.08),
+            color: statusColor.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-                color: configured ? Colors.blue : Colors.orange),
+            border: Border.all(color: statusColor.withValues(alpha: 0.4)),
           ),
           child: Row(
             children: [
               Icon(
-                configured ? Icons.vpn_key : Icons.warning_amber,
-                color: configured ? Colors.blue : Colors.orange,
-                size: 18,
+                configured ? Icons.auto_awesome : Icons.warning_amber,
+                color: statusColor,
+                size: 16,
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   configured
-                      ? 'Claude API 설정됨'
-                      : 'Claude API 키 미설정 — 우측 버튼으로 설정',
+                      ? 'AI 설정됨 ($providerLabel)'
+                      : 'AI 미설정 — 좌측 메뉴 ⚙️ 설정에서 API 키를 입력하세요',
                   style: TextStyle(
-                      fontSize: 12,
-                      color: configured
-                          ? Colors.blue.shade800
-                          : Colors.orange.shade900),
+                    fontSize: 12,
+                    color: statusColor.withValues(alpha: 0.9),
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-              ),
-              IconButton(
-                tooltip: 'API 설정',
-                icon: const Icon(Icons.settings, size: 18),
-                onPressed: _openClaudeConfigDialog,
               ),
             ],
           ),
@@ -321,10 +322,16 @@ class _DesktopSlsScreenState extends State<DesktopSlsScreen> {
     );
   }
 
-  Future<(String?, String?)> _loadClaudeConfig() async {
-    final k = await ClaudeApiConfig.getApiKey();
-    final p = await ClaudeApiConfig.getProxyUrl();
-    return (k, p);
+  Future<(LlmProvider, bool)> _loadAiStatus() async {
+    final provider = await ClaudeApiConfig.getProvider();
+    final configured = switch (provider) {
+      LlmProvider.gemini => (await ClaudeApiConfig.getGeminiApiKey())?.isNotEmpty == true,
+      LlmProvider.openai => (await ClaudeApiConfig.getOpenAiApiKey())?.isNotEmpty == true,
+      LlmProvider.claude =>
+        (await ClaudeApiConfig.getApiKey())?.isNotEmpty == true ||
+        (await ClaudeApiConfig.getProxyUrl())?.isNotEmpty == true,
+    };
+    return (provider, configured);
   }
 
   Widget _buildSegmented<T>({
@@ -494,77 +501,6 @@ class _DesktopSlsScreenState extends State<DesktopSlsScreen> {
     });
   }
 
-  Future<void> _openClaudeConfigDialog() async {
-    final keyCtrl = TextEditingController(
-        text: (await ClaudeApiConfig.getApiKey()) ?? '');
-    final proxyCtrl = TextEditingController(
-        text: (await ClaudeApiConfig.getProxyUrl()) ?? '');
-    final modelCtrl = TextEditingController(text: await ClaudeApiConfig.getModel());
-
-    if (!mounted) return;
-    await showDialog<void>(
-      context: context,
-      builder: (dialogCtx) {
-        return AlertDialog(
-          title: const Text('Claude API 설정'),
-          content: SizedBox(
-            width: 440,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(
-                  controller: keyCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Anthropic API Key (sk-ant-…)',
-                    border: OutlineInputBorder(),
-                  ),
-                  obscureText: true,
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: proxyCtrl,
-                  decoration: const InputDecoration(
-                    labelText: '서버 프록시 URL (선택, API 키 대신)',
-                    hintText: 'https://hpe-app.up.railway.app/api/llm/sls-proxy',
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: modelCtrl,
-                  decoration: const InputDecoration(
-                    labelText: '모델 (선택, 기본 claude-sonnet-4-5)',
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  '주의: API 키는 로컬 저장됩니다. 팀·다수 사용자 환경에서는 서버 프록시 사용을 권장합니다.',
-                  style: TextStyle(fontSize: 11, color: Colors.orange),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogCtx),
-              child: const Text('취소'),
-            ),
-            FilledButton(
-              onPressed: () async {
-                await ClaudeApiConfig.setApiKey(keyCtrl.text.trim());
-                await ClaudeApiConfig.setProxyUrl(proxyCtrl.text.trim());
-                await ClaudeApiConfig.setModel(modelCtrl.text.trim());
-                if (dialogCtx.mounted) Navigator.pop(dialogCtx);
-                if (mounted) setState(() {}); // config card refresh
-              },
-              child: const Text('저장'),
-            ),
-          ],
-        );
-      },
-    );
-  }
 
   Future<void> _runAnalysis() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;

@@ -69,7 +69,22 @@
       "Bash(not exist *)",
       "Bash(New-Item -ItemType Directory -Force -Path \"C:\\\\hpe\\\\assets\\\\videos\")",
       "Bash(Out-Null)",
-      "Bash(Write-Output \"created\")"
+      "Bash(Write-Output \"created\")",
+      "Bash(git stash:*)",
+      "Bash(git push:*)",
+      "Bash(rm -f HPE-Windows-v1.0.0.zip)",
+      "Bash(zip -r /c/hpe/HPE-Windows-v1.0.0.zip .)",
+      "Bash(gh release:*)",
+      "Bash(git commit:*)",
+      "Bash(railway variables:*)",
+      "Bash(railway login:*)",
+      "Bash(python -c \"import ast; ast.parse\\(open\\(''main.py'',''r'',encoding=''utf-8''\\).read\\(\\)\\); print\\(''Syntax OK''\\)\")",
+      "Read(//mnt/c/hpe/**)",
+      "Bash(python3 -c \"import ast; ast.parse\\(open\\(''main.py'',''r'',encoding=''utf-8''\\).read\\(\\)\\); print\\(''Syntax OK''\\)\")",
+      "Bash(Remove-Item 'C:\\\\hpe\\\\license-server\\\\.git\\\\index.lock' -Force)",
+      "Bash(git -C \"C:/hpe/license-server\" add *)",
+      "Bash(git -C \"C:/hpe/license-server\" status)",
+      "Bash(git -C:*)"
     ]
   }
 }

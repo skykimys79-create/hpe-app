@@ -18,31 +18,44 @@ class SettingScreen extends StatefulWidget {
 }
 
 class _SettingScreenState extends State<SettingScreen> {
-  // Claude API 설정 캐시 (화면 진입 시 1회 로드)
+  // LLM 설정 캐시
+  LlmProvider _llmProvider = LlmProvider.claude;
   String? _claudeApiKey;
-  String? _claudeProxyUrl;
   String? _claudeModel;
-  bool _claudeConfigLoaded = false;
+  String? _geminiApiKey;
+  String? _geminiModel;
+  String? _openAiApiKey;
+  String? _openAiModel;
+  bool _llmConfigLoaded = false;
 
   @override
   void initState() {
     super.initState();
-    _loadClaudeConfig();
+    _loadLlmConfig();
   }
 
-  Future<void> _loadClaudeConfig() async {
-    final key = await ClaudeApiConfig.getApiKey();
-    final proxy = await ClaudeApiConfig.getProxyUrl();
-    final model = await ClaudeApiConfig.getModel();
+  Future<void> _loadLlmConfig() async {
+    final provider    = await ClaudeApiConfig.getProvider();
+    final claudeKey   = await ClaudeApiConfig.getApiKey();
+    final claudeModel = await ClaudeApiConfig.getModel();
+    final geminiKey   = await ClaudeApiConfig.getGeminiApiKey();
+    final geminiModel = await ClaudeApiConfig.getGeminiModel();
+    final openAiKey   = await ClaudeApiConfig.getOpenAiApiKey();
+    final openAiModel = await ClaudeApiConfig.getOpenAiModel();
     if (mounted) {
       setState(() {
-        _claudeApiKey = key;
-        _claudeProxyUrl = proxy;
-        _claudeModel = model;
-        _claudeConfigLoaded = true;
+        _llmProvider    = provider;
+        _claudeApiKey   = claudeKey;
+        _claudeModel    = claudeModel;
+        _geminiApiKey   = geminiKey;
+        _geminiModel    = geminiModel;
+        _openAiApiKey   = openAiKey;
+        _openAiModel    = openAiModel;
+        _llmConfigLoaded = true;
       });
     }
   }
+
 
   Future<void> _launchUrl(String urlString) async {
     final Uri url = Uri.parse(urlString);
@@ -57,8 +70,11 @@ class _SettingScreenState extends State<SettingScreen> {
     final subscriptionProvider = Provider.of<SubscriptionProvider>(context);
     final isPro = subscriptionProvider.isProUser;
     final isDesktop = Platform.isWindows || Platform.isMacOS || Platform.isLinux;
-    final bool claudeConfigured = (_claudeApiKey?.isNotEmpty == true) ||
-        (_claudeProxyUrl?.isNotEmpty == true);
+    final bool claudeConfigured = switch (_llmProvider) {
+      LlmProvider.claude => _claudeApiKey?.isNotEmpty == true,
+      LlmProvider.gemini => _geminiApiKey?.isNotEmpty == true,
+      LlmProvider.openai => _openAiApiKey?.isNotEmpty == true,
+    };
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -186,18 +202,32 @@ class _SettingScreenState extends State<SettingScreen> {
   }
 
   // =========================================================================
-  // Claude AI 설정 섹션 (데스크톱 전용)
+  // AI 설정 섹션 (Claude / Gemini 통합, 데스크톱 전용)
   // =========================================================================
 
   Widget _buildClaudeApiSection(BuildContext context, bool configured) {
     final statusColor = configured ? Colors.deepPurple : Colors.orange;
-    final statusIcon = configured ? Icons.vpn_key : Icons.warning_amber_rounded;
-    final statusText = configured ? 'Claude AI 설정됨' : 'Claude AI 미설정';
-    final subtitleText = configured
-        ? (_claudeProxyUrl?.isNotEmpty == true
-            ? '서버 프록시 사용 중'
-            : 'API 키 설정됨 (직접 연결)')
-        : 'AI 임상 해석 기능을 사용하려면 API 키를 입력하세요.';
+    final statusIcon  = configured ? Icons.vpn_key : Icons.warning_amber_rounded;
+
+    final (statusText, subtitleText, modelText) = switch (_llmProvider) {
+      LlmProvider.gemini => (
+        configured ? 'Gemini AI 설정됨' : 'Gemini AI 미설정',
+        configured ? 'Google Gemini API 키 설정됨' : 'AI 임상 해석 기능을 사용하려면 Gemini API 키를 입력하세요.',
+        _geminiModel?.isNotEmpty == true ? _geminiModel! : ClaudeApiConfig.defaultGeminiModel,
+      ),
+      LlmProvider.openai => (
+        configured ? 'OpenAI 설정됨' : 'OpenAI 미설정',
+        configured ? 'OpenAI API 키 설정됨' : 'AI 임상 해석 기능을 사용하려면 OpenAI API 키를 입력하세요.',
+        _openAiModel?.isNotEmpty == true ? _openAiModel! : ClaudeApiConfig.defaultOpenAiModel,
+      ),
+      LlmProvider.claude => (
+        configured ? 'Claude AI 설정됨' : 'Claude AI 미설정',
+        configured
+            ? 'Anthropic API 키 설정됨'
+            : 'AI 임상 해석 기능을 사용하려면 API 키를 입력하세요.',
+        _claudeModel?.isNotEmpty == true ? _claudeModel! : ClaudeApiConfig.defaultModel,
+      ),
+    };
 
     return Container(
       color: Colors.grey[50],
@@ -212,11 +242,44 @@ class _SettingScreenState extends State<SettingScreen> {
                 const Icon(Icons.auto_awesome, size: 14, color: Colors.deepPurple),
                 const SizedBox(width: 6),
                 Text(
-                  'Claude AI (자세분석 · SLS · 오버헤드스쿼트)',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey[600],
-                    fontWeight: FontWeight.w600,
+                  'AI 임상 해석 (자세분석 · SLS · 오버헤드스쿼트)',
+                  style: TextStyle(fontSize: 12, color: Colors.grey[600], fontWeight: FontWeight.w600),
+                ),
+              ],
+            ),
+          ),
+          // 프로바이더 선택 — 3개 버튼
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: Row(
+              children: [
+                const Text('AI 제공사:', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+                const SizedBox(width: 12),
+                SegmentedButton<LlmProvider>(
+                  segments: const [
+                    ButtonSegment(
+                      value: LlmProvider.claude,
+                      label: Text('Claude'),
+                      icon: Icon(Icons.psychology, size: 15),
+                    ),
+                    ButtonSegment(
+                      value: LlmProvider.gemini,
+                      label: Text('Gemini'),
+                      icon: Icon(Icons.auto_awesome, size: 15),
+                    ),
+                    ButtonSegment(
+                      value: LlmProvider.openai,
+                      label: Text('OpenAI'),
+                      icon: Icon(Icons.smart_toy, size: 15),
+                    ),
+                  ],
+                  selected: {_llmProvider},
+                  onSelectionChanged: (s) async {
+                    await ClaudeApiConfig.setProvider(s.first);
+                    await _loadLlmConfig();
+                  },
+                  style: const ButtonStyle(
+                    visualDensity: VisualDensity.compact,
                   ),
                 ),
               ],
@@ -224,20 +287,13 @@ class _SettingScreenState extends State<SettingScreen> {
           ),
           // 현재 상태 타일
           ListTile(
-            leading: !_claudeConfigLoaded
-                ? const SizedBox(
-                    width: 24, height: 24,
-                    child: CircularProgressIndicator(strokeWidth: 2))
+            leading: !_llmConfigLoaded
+                ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
                 : Icon(statusIcon, color: statusColor, size: 28),
-            title: Text(
-              statusText,
-              style: TextStyle(
-                  fontWeight: FontWeight.bold, color: statusColor),
-            ),
-            subtitle: Text(
-              subtitleText,
-              style: const TextStyle(fontSize: 12, color: Colors.grey),
-            ),
+            title: Text(statusText,
+                style: TextStyle(fontWeight: FontWeight.bold, color: statusColor)),
+            subtitle: Text(subtitleText,
+                style: const TextStyle(fontSize: 12, color: Colors.grey)),
             trailing: FilledButton.icon(
               icon: const Icon(Icons.edit, size: 16),
               label: const Text('설정'),
@@ -245,147 +301,272 @@ class _SettingScreenState extends State<SettingScreen> {
                 backgroundColor: Colors.deepPurple,
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               ),
-              onPressed: () => _openClaudeConfigDialog(context),
+              onPressed: () => _openLlmConfigDialog(context),
             ),
           ),
           // 모델 정보
-          if (_claudeConfigLoaded && configured) ...[
+          if (_llmConfigLoaded && configured)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Text(
-                '모델: ${(_claudeModel?.isEmpty == true || _claudeModel == null) ? ClaudeApiConfig.defaultModel : _claudeModel}',
-                style: const TextStyle(fontSize: 11, color: Colors.grey),
-              ),
+              child: Text('모델: $modelText',
+                  style: const TextStyle(fontSize: 11, color: Colors.grey)),
             ),
-          ],
         ],
       ),
     );
   }
 
-  /// Claude API 설정 다이얼로그.
-  Future<void> _openClaudeConfigDialog(BuildContext context) async {
-    final keyCtrl =
-        TextEditingController(text: _claudeApiKey ?? '');
-    final proxyCtrl =
-        TextEditingController(text: _claudeProxyUrl ?? '');
-    final modelCtrl =
-        TextEditingController(text: _claudeModel ?? '');
+  /// LLM 설정 다이얼로그 (Claude / Gemini / OpenAI 공통).
+  Future<void> _openLlmConfigDialog(BuildContext context) async {
+    // 컨트롤러
+    final claudeKeyCtrl   = TextEditingController(text: _claudeApiKey   ?? '');
+    final claudeModelCtrl = TextEditingController(text: _claudeModel    ?? '');
+    final geminiKeyCtrl   = TextEditingController(text: _geminiApiKey   ?? '');
+    final geminiModelCtrl = TextEditingController(text: _geminiModel    ?? '');
+    final openAiKeyCtrl   = TextEditingController(text: _openAiApiKey   ?? '');
+    final openAiModelCtrl = TextEditingController(text: _openAiModel    ?? '');
+
+    final (dialogTitle, dialogIcon, dialogContent) = switch (_llmProvider) {
+      LlmProvider.gemini => (
+        'Gemini AI 설정',
+        Icons.auto_awesome,
+        _buildGeminiFields(geminiKeyCtrl, geminiModelCtrl),
+      ),
+      LlmProvider.openai => (
+        'OpenAI 설정',
+        Icons.smart_toy,
+        _buildOpenAiFields(openAiKeyCtrl, openAiModelCtrl),
+      ),
+      LlmProvider.claude => (
+        'Claude AI 설정',
+        Icons.psychology,
+        _buildClaudeFields(claudeKeyCtrl, claudeModelCtrl),
+      ),
+    };
 
     await showDialog<void>(
       context: context,
       builder: (dialogCtx) {
         return AlertDialog(
-          title: const Row(
+          title: Row(
             children: [
-              Icon(Icons.auto_awesome, color: Colors.deepPurple, size: 20),
-              SizedBox(width: 8),
-              Text('Claude AI 설정'),
+              Icon(dialogIcon, color: Colors.deepPurple, size: 20),
+              const SizedBox(width: 8),
+              Text(dialogTitle),
             ],
           ),
-          content: SizedBox(
-            width: 460,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // API 키 입력
-                TextField(
-                  controller: keyCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Anthropic API Key (sk-ant-…)',
-                    hintText: '직접 API 키를 사용할 경우 입력',
-                    border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.vpn_key_outlined),
-                  ),
-                  obscureText: true,
-                ),
-                const SizedBox(height: 12),
-                // 프록시 URL
-                TextField(
-                  controller: proxyCtrl,
-                  decoration: const InputDecoration(
-                    labelText: '서버 프록시 URL (API 키 대신 사용)',
-                    hintText: 'https://hpe-app.up.railway.app/api/llm/sls-proxy',
-                    border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.cloud_outlined),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                // 모델 선택
-                TextField(
-                  controller: modelCtrl,
-                  decoration: InputDecoration(
-                    labelText: '모델 (비워두면 기본값 사용)',
-                    hintText: ClaudeApiConfig.defaultModel,
-                    border: const OutlineInputBorder(),
-                    prefixIcon: const Icon(Icons.model_training_outlined),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                // 안내 메시지
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Colors.blue.shade50,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.blue.shade200),
-                  ),
-                  child: const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '💡 권장 방식',
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold, fontSize: 12),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        '• API 키: Anthropic Console에서 발급 (개인 테스트용)\n'
-                        '• 서버 프록시: 구독 서비스 배포 시 사용 (API 키 불필요)\n'
-                        '• 두 값이 모두 있으면 서버 프록시 우선 사용',
-                        style: TextStyle(fontSize: 11, color: Colors.blueGrey),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  '⚠️ API 키는 이 기기에만 로컬 저장됩니다.',
-                  style: TextStyle(fontSize: 11, color: Colors.orange),
-                ),
-              ],
-            ),
-          ),
+          content: SizedBox(width: 460, child: dialogContent),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogCtx),
               child: const Text('취소'),
             ),
-            // 초기화 버튼
             TextButton(
               onPressed: () async {
-                await ClaudeApiConfig.setApiKey(null);
-                await ClaudeApiConfig.setProxyUrl(null);
-                await ClaudeApiConfig.setModel(null);
+                await ClaudeApiConfig.resetAll();
+                await ClaudeApiConfig.setProvider(_llmProvider);
                 if (dialogCtx.mounted) Navigator.pop(dialogCtx);
-                await _loadClaudeConfig();
+                await _loadLlmConfig();
               },
               child: const Text('초기화', style: TextStyle(color: Colors.red)),
             ),
             FilledButton(
               onPressed: () async {
-                await ClaudeApiConfig.setApiKey(keyCtrl.text.trim());
-                await ClaudeApiConfig.setProxyUrl(proxyCtrl.text.trim());
-                await ClaudeApiConfig.setModel(modelCtrl.text.trim());
+                switch (_llmProvider) {
+                  case LlmProvider.gemini:
+                    await ClaudeApiConfig.setGeminiApiKey(geminiKeyCtrl.text.trim());
+                    await ClaudeApiConfig.setGeminiModel(geminiModelCtrl.text.trim());
+                  case LlmProvider.openai:
+                    await ClaudeApiConfig.setOpenAiApiKey(openAiKeyCtrl.text.trim());
+                    await ClaudeApiConfig.setOpenAiModel(openAiModelCtrl.text.trim());
+                  case LlmProvider.claude:
+                    await ClaudeApiConfig.setApiKey(claudeKeyCtrl.text.trim());
+                    await ClaudeApiConfig.setModel(claudeModelCtrl.text.trim());
+                }
                 if (dialogCtx.mounted) Navigator.pop(dialogCtx);
-                await _loadClaudeConfig(); // UI 갱신
+                await _loadLlmConfig();
               },
               child: const Text('저장'),
             ),
           ],
         );
       },
+    );
+  }
+
+  Widget _buildGeminiFields(
+    TextEditingController keyCtrl,
+    TextEditingController modelCtrl,
+  ) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: keyCtrl,
+          decoration: const InputDecoration(
+            labelText: 'Google Gemini API Key (AIza…)',
+            hintText: 'Google AI Studio에서 발급',
+            border: OutlineInputBorder(),
+            prefixIcon: Icon(Icons.vpn_key_outlined),
+          ),
+          obscureText: true,
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: modelCtrl,
+          decoration: InputDecoration(
+            labelText: '모델 (비워두면 기본값 사용)',
+            hintText: ClaudeApiConfig.defaultGeminiModel,
+            border: const OutlineInputBorder(),
+            prefixIcon: const Icon(Icons.model_training_outlined),
+          ),
+        ),
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: Colors.blue.shade50,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: Colors.blue.shade200),
+          ),
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('💡 Gemini API 키 발급',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+              SizedBox(height: 4),
+              Text(
+                '• aistudio.google.com → Get API Key\n'
+                '• 기본 모델: gemini-1.5-pro\n'
+                '• 무료 티어: 분당 15회 요청 가능',
+                style: TextStyle(fontSize: 11, color: Colors.blueGrey),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        const Text('⚠️ API 키는 이 기기에만 로컬 저장됩니다.',
+            style: TextStyle(fontSize: 11, color: Colors.orange)),
+      ],
+    );
+  }
+
+  Widget _buildOpenAiFields(
+    TextEditingController keyCtrl,
+    TextEditingController modelCtrl,
+  ) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: keyCtrl,
+          decoration: const InputDecoration(
+            labelText: 'OpenAI API Key (sk-…)',
+            hintText: 'OpenAI Platform에서 발급',
+            border: OutlineInputBorder(),
+            prefixIcon: Icon(Icons.vpn_key_outlined),
+          ),
+          obscureText: true,
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: modelCtrl,
+          decoration: InputDecoration(
+            labelText: '모델 (비워두면 기본값 사용)',
+            hintText: ClaudeApiConfig.defaultOpenAiModel,
+            border: const OutlineInputBorder(),
+            prefixIcon: const Icon(Icons.model_training_outlined),
+          ),
+        ),
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: Colors.green.shade50,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: Colors.green.shade200),
+          ),
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('💡 OpenAI API 키 발급 및 권장 모델',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+              SizedBox(height: 4),
+              Text(
+                '• platform.openai.com → API Keys → Create new secret key\n'
+                '• gpt-4o-mini  : 가성비 최고 (기본값, 빠르고 저렴)\n'
+                '• gpt-4o       : 정확도 높음 (비용 약 20배)\n'
+                '• gpt-4-turbo  : 긴 컨텍스트 지원\n'
+                '• 무료 크레딧: 신규 계정 \$5 제공',
+                style: TextStyle(fontSize: 11, color: Colors.green),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        const Text('⚠️ API 키는 이 기기에만 로컬 저장됩니다.',
+            style: TextStyle(fontSize: 11, color: Colors.orange)),
+      ],
+    );
+  }
+
+  Widget _buildClaudeFields(
+    TextEditingController keyCtrl,
+    TextEditingController modelCtrl,
+  ) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: keyCtrl,
+          decoration: const InputDecoration(
+            labelText: 'Anthropic API Key (sk-ant-…)',
+            hintText: 'Anthropic Console에서 발급',
+            border: OutlineInputBorder(),
+            prefixIcon: Icon(Icons.vpn_key_outlined),
+          ),
+          obscureText: true,
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: modelCtrl,
+          decoration: InputDecoration(
+            labelText: '모델 (비워두면 기본값 사용)',
+            hintText: ClaudeApiConfig.defaultModel,
+            border: const OutlineInputBorder(),
+            prefixIcon: const Icon(Icons.model_training_outlined),
+          ),
+        ),
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: Colors.blue.shade50,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: Colors.blue.shade200),
+          ),
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('💡 Claude API 키 발급',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+              SizedBox(height: 4),
+              Text(
+                '• console.anthropic.com → API Keys → Create Key\n'
+                '• claude-haiku-4-5  : 빠르고 저렴 (기본값)\n'
+                '• claude-sonnet-4-5 : 정확도 높음',
+                style: TextStyle(fontSize: 11, color: Colors.blueGrey),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        const Text('⚠️ API 키는 이 기기에만 로컬 저장됩니다.',
+            style: TextStyle(fontSize: 11, color: Colors.orange)),
+      ],
     );
   }
 

@@ -208,12 +208,37 @@ Algorithm 이 계산한 정적 자세 분석 수치와 소견을 받아 종합 �
 위 $analysisName 소견을 바탕으로 다음 JSON을 반환하세요.
 **반드시 유효한 JSON 단일 객체만** 반환. 마크다운 펜스·설명 텍스트 없이.
 
+재활 우선순위(rehab_priorities)는 **정확히 5개** 항목으로 구성하세요:
+  1) 가장 우선되는 개별 기능 회복 (예: 경추 심부근 활성화, 고관절 가동성 등)
+  2) 두 번째 우선 (예: 단축근 이완·스트레칭)
+  3) 세 번째 우선 (예: 약화근 강화)
+  4) **통합운동을 위한 재활** (multi-joint/기능적 패턴 통합 운동)
+  5) **중심안정화 운동재활** (core·lumbopelvic stability)
+
+rehab_youtube_links 는 위 5개 각 항목에 대응되는 YouTube 교육 영상 검색 URL 5개.
+환각 방지를 위해 반드시 아래 형식(YouTube 검색 URL)만 사용:
+  "https://www.youtube.com/results?search_query=<항목+핵심+키워드>"
+(예: "https://www.youtube.com/results?search_query=deep+neck+flexor+activation+rehab")
+
 {
   "pattern_classification": "패턴명 (예: Upper Cross Syndrome / Normal)",
   "summary_ko": "한국어 임상 요약 2~3문장",
   "summary_en": "English clinical summary 2-3 sentences",
   "key_findings": ["핵심 소견 1", "핵심 소견 2", "핵심 소견 3"],
-  "rehab_priorities": ["재활 우선순위 1", "재활 우선순위 2", "재활 우선순위 3"],
+  "rehab_priorities": [
+    "재활 우선순위 1",
+    "재활 우선순위 2",
+    "재활 우선순위 3",
+    "통합운동: ...",
+    "중심안정화: ..."
+  ],
+  "rehab_youtube_links": [
+    "https://www.youtube.com/results?search_query=...",
+    "https://www.youtube.com/results?search_query=...",
+    "https://www.youtube.com/results?search_query=...",
+    "https://www.youtube.com/results?search_query=...",
+    "https://www.youtube.com/results?search_query=..."
+  ],
   "reassessment_note": "재평가 권장 시기 또는 조건"
 }''';
 
@@ -235,7 +260,13 @@ Algorithm 이 계산한 정적 자세 분석 수치와 소견을 받아 종합 �
 
     if (response.parsedJson == null) {
       debugPrint('[StaticInterpretationService] Parse failed:\n${response.text}');
-      throw StateError('AI 응답을 파싱할 수 없습니다. 재시도해주세요.\n${response.text.substring(0, response.text.length.clamp(0, 200))}');
+      final truncated = response.stopReason.toUpperCase().contains('MAX_TOKENS') ||
+          response.stopReason.toUpperCase() == 'LENGTH';
+      final hint = truncated
+          ? 'AI 응답이 출력 한도에 도달해 잘렸습니다. 모델의 maxTokens를 늘려주세요.'
+          : 'AI 응답을 파싱할 수 없습니다. 재시도해주세요.';
+      throw StateError('$hint\n(stop=${response.stopReason})\n'
+          '${response.text.substring(0, response.text.length.clamp(0, 300))}');
     }
 
     return StaticInterpretationResult.fromJson(response.parsedJson!);

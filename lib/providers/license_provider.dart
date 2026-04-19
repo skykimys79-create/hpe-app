@@ -77,6 +77,10 @@ class LicenseProvider with ChangeNotifier {
   String? get userName => _userName;
   int get trialDaysRemaining => _trialDaysRemaining;
   LicenseStatus get licenseStatus => _licenseStatus;
+
+  /// 유료 구독 사용자 (monthly / yearly / lifetime).
+  /// Trial 사용자는 false — AI 임상 해석 등 유료 기능 비활성화.
+  bool get isPro => _isLicensed && !_isTrial;
   String get planDisplayName {
     switch (_licenseStatus.plan) {
       case 'trial':
